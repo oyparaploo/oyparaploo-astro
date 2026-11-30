@@ -1,0 +1,24 @@
+/* The Marks companion pictures (SITE-ORDER\COMPANIONS-BUILD, November 29, 2026).
+   The picture that opens a page, above its title: centred inside the 24-pixel edges, never larger than its own
+   pixels (the image carries its own width and height, and max-width only ever shrinks it). A whole picture stands
+   no taller than half the window (45 per cent on phones), so the title shows on the first screen and the writing
+   still leads (as in the 2024 variety test, NOTES.md, November 29, 2026). Its catalogue number under it. */
+.cmp { margin: 32px var(--chrome-edge, 24px) 0; padding: 0; text-align: center; }
+.cmp-a { display: inline-block; max-width: 100%; line-height: 0; vertical-align: top; }
+.cmp-img { display: block; width: auto; height: auto; max-width: 100%; margin: 0 auto; }
+.cmp-whole .cmp-img { max-height: 50vh; }
+.cmp-num { margin: 10px 0 0; font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.4;
+  color: var(--ink-soft, #555); font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) {
+  .cmp { margin: 20px 20px 0; }
+  .cmp-whole .cmp-img { max-height: 45vh; }
+}
+
+/* The picture's own page: the pages it opens, one to a line, its kind beside it in Soft ink. */
+.cmp-list { list-style: none; margin: 0; padding: 0; columns: 2 24em; column-gap: 32px; }
+.cmp-list li { break-inside: avoid; margin: 0 0 10px; font-family: 'Inter', sans-serif; font-size: 18px; line-height: 1.45; }
+.cmp-list a { color: var(--ink, #111); text-decoration: none; }
+.cmp-list a:hover, .cmp-list a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.cmp-kind { margin-left: 10px; font-size: 16px; color: var(--ink-soft, #555); }
+.cmp-kind::before { content: "\00B7"; margin-right: 10px; }
+.cmp-credit { max-width: 40em; line-height: 1.5; }
