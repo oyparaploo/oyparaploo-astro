@@ -263,7 +263,7 @@ window.PARAPLOO_WALKS = {
      "href": "/words/2026-variety/oyparaploo-on-mammalian-senses/?walk=the-senses",
      "time": "2 minutes",
      "kind": "writing",
-     "name": "Oyparaploo on Mammalian Senses",
+     "name": "Paraploo on Mammalian Senses",
      "half": "at least nine distinct senses for one large cup of coffee",
      "pic": {
       "n": "01083",
