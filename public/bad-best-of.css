@@ -210,3 +210,53 @@ html[data-theme="light"] .bb-hero { background: oklch(from var(--bb-hero) 0.94 c
   html:not([data-theme="dark"]) .bb-hero { background: oklch(from var(--bb-hero) 0.94 clamp(0.006, calc(c * 0.5), 0.03) h); }
 }
 }
+
+/* Each writing tile shows only its opening (Reach, December 1, 2026: "perfect" on HTML DOCS\PREVIEWS\BAD-BEST-OF-OPENINGS-WHOLE-2026-12-01;
+   made by SITE-ORDER\BAD-BEST-OF-BUILD\OPENINGS): the opening large, with its kind and title at the tile's foot; the whole tile is the
+   link. The seats' colours, the words of every writing and the pictures are unchanged. The opening wears the large lines' cut,
+   weight 500, as every large line on the site does. */
+.bbo-row { margin-bottom: 104px; }
+.bb-tile.bbo-tile { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(40px, 3.5vw, 56px); overflow: visible; }
+.bbo-open {
+  display: block; margin: 0;
+  font-family: 'Archivo', sans-serif; font-weight: 500; font-stretch: 112%;
+  font-size: clamp(24px, 1.9vw, 32px); line-height: 1.42; letter-spacing: var(--cut-spacing);
+  color: var(--ink-title, var(--bb-seat-ink)); overflow-wrap: break-word; text-wrap: pretty;
+  transition: color 0.3s ease;
+}
+.bbo-foot { display: flex; flex-direction: column; gap: 6px; }
+.bbo-kind { font-family: 'Inter', sans-serif; font-weight: 400; font-size: 18px; line-height: 1.35; color: var(--ink-title, var(--bb-seat-ink)); transition: color 0.3s ease; }
+.bbo-title { font-family: 'Inter', sans-serif; font-weight: 600; font-size: clamp(20px, 1.45vw, 24px); line-height: 1.25; letter-spacing: -0.01em; color: var(--ink-title, var(--bb-seat-ink)); text-wrap: balance; transition: color 0.3s ease; }
+@media (hover: hover) {
+  .bb-cell:hover .bbo-open, .bb-cell:hover .bbo-kind, .bb-cell:hover .bbo-title, .bb-feature:hover .bbo-open { color: var(--seat); }
+}
+/* the feature: the opening alone on its large seat; the kind, the title and the button beside it, level with its foot */
+.bb-ftile.bbo-ftile { padding: 80px 88px; overflow: visible; }
+.bbo-ftile .bbo-open { font-size: clamp(30px, 2.9vw, 48px); max-width: 17em; }
+.bbo-ftext { justify-content: flex-end; gap: 32px; padding: 0; }
+.bbo-ftext .bb-fname { margin-top: 14px; }
+/* narrower windows: two across, the third tile of each row wide beneath them */
+@media (max-width: 1440px) and (min-width: 601px) {
+  .bbo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--column-gap); }
+  .bbo-row > li:nth-child(3) { grid-column: 1 / -1; }
+  .bbo-row > li:nth-child(3) .bbo-tile { aspect-ratio: 2.1 / 1; }
+  .bb-ftile.bbo-ftile { padding: 64px 64px; }
+}
+@media (max-width: 1000px) and (min-width: 601px) {
+  .bb-tile.bbo-tile, .bbo-row > li:nth-child(3) .bbo-tile { aspect-ratio: auto; flex: 1 1 auto; min-height: 340px; }
+}
+@media (max-width: 600px) {
+  .bbo-row { row-gap: 24px; margin-bottom: 72px; }
+  .bb-tile.bbo-tile { aspect-ratio: auto; min-height: 340px; padding: 40px 36px 36px; gap: 40px; }
+  .bbo-open { font-size: 26px; }
+  .bb-ftile.bbo-ftile { aspect-ratio: auto; min-height: 320px; padding: 44px 36px; }
+  .bbo-ftile .bbo-open { font-size: 28px; }
+}
+.bbo-nb { white-space: nowrap; }
+/* With less motion, and with Still (the build writes it a second time under html.pp-still), the opening's colour changes at once. */
+@media (prefers-reduced-motion: reduce) {
+  .bbo-open, .bbo-kind, .bbo-title { transition: none !important; }
+}
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .bbo-open, html.pp-still.bbo-open, html.pp-still .bbo-kind, html.pp-still.bbo-kind, html.pp-still .bbo-title, html.pp-still.bbo-title { transition: none !important; }
+
