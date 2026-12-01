@@ -10,7 +10,7 @@
   var phone = window.matchMedia('(max-width: 768px)');
 
   /* The panel sits under the header while the header shows, and rises to the top when it slides away. */
-  var header = document.querySelector('header.site-header');
+  var header = document.querySelector('header.site-header, header.pp-head');
   function follow() {
     var on = header && header.classList.contains('is-pinned') && !header.classList.contains('is-hidden');
     split.style.setProperty('--top', on ? header.offsetHeight + 'px' : '0px');

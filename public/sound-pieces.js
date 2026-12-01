@@ -119,7 +119,7 @@
   }
 
   /* when the site's header slides back in on a scroll up, the play row sits just under it instead of behind it */
-  var header=document.querySelector('header.site-header');
+  var header=document.querySelector('header.site-header, header.pp-head');
   if(header&&'MutationObserver' in window){
     var place=function(){
       var up=header.classList.contains('is-pinned')&&!header.classList.contains('is-hidden');

@@ -16,7 +16,7 @@
   var row = doc.getElementById('section-row');
   if (!row) return;
   var slot = row.parentNode, track = row.querySelector('.section-row-in');
-  var header = doc.querySelector('header.site-header');
+  var header = doc.querySelector('header.site-header, header.pp-head');
   var calm = win.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* The names and the sections they lead to. A section that is not showing (Brought Back Up ... on a day with

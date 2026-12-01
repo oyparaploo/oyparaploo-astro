@@ -1,695 +1,202 @@
 /* ==========================================================================
-   WORLD OF BOOKS MENU  (spec confirmed September 29, 2026)
-   Under Writings, Marks, Placings and Collage a solid full-width panel
-   opens over the page. Writings: the eight kinds down the left side, the
-   shelves of the kind being shown to the right. The other three: bold
-   Lora headings over plain lists. Text colours are the site's named
-   colours only (Ink, Soft ink, Accent). Lora and Inter only. Nothing
-   under 16 pixels. No pictures in the panels. Phones under 800 pixels
-   get no panels: the words go straight to their pages.
+   THE NEW NAVIGATION: the shared chrome (the one whole-site build of the new navigation, part one, November 30, 2026).
+   Ported from HTML DOCS\PREVIEWS\EVERY-ROOM-WHOLE-2026-11-28\made-with\nav.css, the preview that carries every ruled preview of
+   the new navigation (the header of NAVIGATION-WHOLE-2026-11-26, the panels of HEADER-PANELS-WHOLE-2026-11-27, the counts off).
+   The named colours, the four grounds and the faces are chrome.css's own; the few names here are the navigation's.
+   Written by SITE-ORDER\NAVIGATION-BUILD\nav_chrome.py at every build. Change it there.
    ========================================================================== */
 :root {
-  --wob-ground: #faf6f0;
-  --wob-rule: #c0b8b0;
-  --wob-shadow: 0 22px 44px rgba(45, 30, 15, 0.13), 0 3px 8px rgba(45, 30, 15, 0.06);
+  --face-head: 'Archivo', 'Inter', sans-serif; --pp-edge: 24px; --pp-line: rgba(28, 25, 23, 0.22);
+  --pp-find-rest: #E4CFC4; --pp-find-1: #D4D0F1; --pp-find-2: #F5DAA3; --pp-find-3: #CCDCC1; --pp-find-4: #F9C8B6; --pp-find-5: #C9DFDE; --pp-find-6: #EDC9DC;
 }
 html[data-theme="dark"] {
-  --wob-ground: #1a1511;
-  --wob-rule: #3a3430;
-  --wob-shadow: 0 24px 56px rgba(0, 0, 0, 0.55), 0 3px 8px rgba(0, 0, 0, 0.35);
+  --pp-line: rgba(188, 179, 163, 0.26);
+  --pp-find-rest: #2b2120; --pp-find-1: #1e1a38; --pp-find-2: #312610; --pp-find-3: #1f281a; --pp-find-4: #2e2225; --pp-find-5: #192928; --pp-find-6: #361828;
 }
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) {
-    --wob-ground: #1a1511;
-    --wob-rule: #3a3430;
-    --wob-shadow: 0 24px 56px rgba(0, 0, 0, 0.55), 0 3px 8px rgba(0, 0, 0, 0.35);
+    --pp-line: rgba(188, 179, 163, 0.26);
+    --pp-find-rest: #2b2120; --pp-find-1: #1e1a38; --pp-find-2: #312610; --pp-find-3: #1f281a; --pp-find-4: #2e2225; --pp-find-5: #192928; --pp-find-6: #361828;
   }
 }
+.pp-skip { position: absolute; left: -9999px; }
+.pp-skip:focus { left: 24px; top: 12px; z-index: 100; background: var(--ink); color: var(--ground); padding: 10px 14px; border-radius: 5px; font: 600 16px/1.2 'Inter', sans-serif; }
 
-/* The header carries the panels and lies above the page */
-body > .site-header.wob-host:not(.is-pinned) { position: relative; z-index: 30 !important; }
-.site-header.wob-host nav a.wob-open {
-  color: var(--ink);
-  opacity: 1;
-  font-weight: 700;
-}
-.site-header.wob-host nav a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-  border-radius: 2px;
-}
+/* ---------- The header: the wordmark, four plain words, then Find ---------- */
+.pp-head { position: sticky; top: 0; z-index: 60; background: var(--ground); border-bottom: 1px solid var(--pp-line); transition: transform 0.3s ease; box-sizing: border-box; text-align: left; letter-spacing: normal; }
+.pp-head *, .pp-foot *, .find * { box-sizing: border-box; }
+.pp-head.is-away { transform: translateY(-101%); }
+.pp-head-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; column-gap: 34px; padding: 0 var(--pp-edge); min-height: 72px; }
+.pp-mark { font-family: 'Lora', serif; font-weight: 600; font-size: 32px; line-height: 1; letter-spacing: normal; color: var(--ink); text-decoration: none; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; }
+.pp-words { display: flex; align-items: center; gap: 38px; margin: 0; padding: 0; }
+.pp-words a, .pp-find-btn { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 20px; line-height: 1; letter-spacing: normal; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.pp-find-btn { gap: 9px; border: 0; background: none; padding: 0 0 0 34px; margin: 0; cursor: pointer; border-left: 1px solid var(--pp-line); border-radius: 0; }
+.pp-find-btn svg { width: 19px; height: 19px; flex: 0 0 auto; }
+.pp-words a:focus-visible, .pp-find-btn:focus-visible, .pp-mark:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 3px; }
+.pp-head a:hover, .pp-head a:focus, .pp-head a:visited, .pp-foot a:hover, .pp-foot a:visited, .find a:hover, .find a:visited { color: var(--ink); }
+/* One line under the header when a word is pointed at. Nothing drops down and nothing below moves. */
+.pp-line { position: absolute; left: 0; right: 0; top: 100%; margin: 1px 0 0; background: var(--ground); border-bottom: 1px solid var(--pp-line); padding: 13px var(--pp-edge) 14px; text-align: right; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 18px; line-height: 1.35; letter-spacing: normal; color: var(--ink); opacity: 0; visibility: hidden; transition: opacity 0.18s ease, visibility 0s linear 0.18s; pointer-events: none; }
+.pp-line.is-on { opacity: 1; visibility: visible; transition: opacity 0.18s ease; }
+.pp-arr { display: inline-block; transition: transform 0.25s ease; }
+a:hover > .pp-arr, a:hover .pp-arr, button:hover .pp-arr { transform: translateX(5px); }
 
-/* The panel */
-.wob-panel {
-  position: absolute;
-  left: 0; right: 0; top: 100%;
-  z-index: 5;
-  background: var(--wob-ground);
-  border-top: 1px solid var(--wob-rule);
-  border-bottom: 1px solid var(--wob-rule);
-  box-shadow: var(--wob-shadow);
-  max-height: var(--wob-max, 70vh);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  color: var(--ink);
-  font-family: 'Inter', sans-serif;
-  text-align: left;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.15s ease, visibility 0s linear 0.15s;
-}
-.wob-panel.is-open {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.15s ease, visibility 0s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .wob-panel, .wob-panel.is-open { transition: none; }
-}
-/* The Still switch: the same calm when the visitor pressed Still. */
-html.pp-still .wob-panel, html.pp-still.wob-panel, html.pp-still .wob-panel.is-open, html.pp-still.wob-panel.is-open { transition: none; }
+/* ---------- The trail: where am I (NAVIGATION-WHOLE-2026-11-26; part three, December 1, 2026) ----------
+   Under the header on every page below a lobby, each part but the last a link back up (nav_trails.py). */
+.pp-trail { padding: 16px var(--pp-edge) 0; font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.4; font-weight: 500; letter-spacing: normal; text-align: left; text-transform: none; color: var(--ink-soft); background: transparent; }
+.pp-trail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
+.pp-trail li { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; margin: 0; padding: 0; }
+.pp-trail li + li::before { content: "\203A"; color: var(--ink-faint); font-size: 18px; line-height: 1; }
+.pp-trail a { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; }
+.pp-trail a:hover, .pp-trail a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.pp-trail a:visited { color: var(--ink); }
+.pp-trail [aria-current] { color: var(--ink-soft); }
+/* One next step, where a page below a lobby has none (nav_trails.py): the words ruled on Every room and the lobby pages. */
+.pp-next[data-pp-next] { margin: 96px var(--pp-edge) 0; padding: 26px 0 72px; border-top: 1px solid var(--pp-line); text-align: right; font-family: 'Inter', sans-serif; letter-spacing: normal; text-transform: none; clear: both; }
+.pp-next[data-pp-next] .pp-next-small { display: block; font-size: 18px; font-weight: 500; line-height: 1.4; color: var(--ink); margin: 0 0 2px; }
+.pp-next[data-pp-next] a { font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: clamp(40px, 5.4vw, 68px); line-height: 1.1; color: var(--ink-title, var(--ink)); text-decoration: none; }
+.pp-next[data-pp-next] a:hover, .pp-next[data-pp-next] a:visited { color: var(--ink-title, var(--ink)); }
+@media (max-width: 640px) { .pp-next[data-pp-next] { margin-top: 56px; padding-bottom: 48px; } }
 
-html.rm .wob-panel, html.rm .wob-panel.is-open { transition: none; }
-@media (max-width: 799px) {
-  .wob-panel { display: none !important; }
-}
-
-.wob-inner { max-width: 1280px; margin: 0 auto; padding: 32px 40px 40px; }
-
-.wob-panel a { display: inline; text-decoration: none; }
-.wob-panel a:hover {
-  color: var(--ink);
-}
-.wob-panel a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 2px;
-}
-.wob-panel a.wob-h {
-  display: block;
-  font-family: 'Archivo', sans-serif; font-stretch: 112%;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 1.3;
-  color: var(--ink-title, var(--ink)); letter-spacing: var(--cut-spacing);
-}
-.wob-panel a.wob-h:hover, .wob-panel a.wob-all:hover { color: var(--accent); }
-.wob-list { list-style: none; margin: 12px 0 0; padding: 0; }
-.wob-list li { margin: 0; padding: 0; font-size: 16px; line-height: 1.5; }
-.wob-panel .wob-list a { color: var(--ink-soft); }
-.wob-panel .wob-list a:hover { color: var(--ink); }
-.wob-panel .wob-list .wob-more a,
-.wob-panel a.wob-all { color: var(--accent); }
-.wob-panel a.wob-all { font-weight: 600; font-size: 16px; line-height: 1.5; }
-
-.wob-cols {
-  display: grid;
-  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-  column-gap: 32px;
-  align-items: start;
-}
-.wob-cols.wob-narrow { grid-template-columns: repeat(var(--n), minmax(0, 300px)); }
-.wob-group { margin: 0 0 20px; }
-.wob-solo { margin: 0 0 8px; }
-.wob-solo + .wob-group { margin-top: 12px; }
-.wob-col > :last-child { margin-bottom: 0; }
-.wob-col > :first-child { margin-top: 0; }
-.wob-cont .wob-list { margin-top: 0; }
-.wob-first { margin-bottom: 0; }
-
-.wob-foot { display: flex; justify-content: flex-end; margin-top: 20px; }
-.wob-go { display: inline-block; transition: transform 0.15s ease; }
-.wob-panel a:hover .wob-go { transform: translateX(3px); }
-
-/* Placings: one heading, then five columns of fourteen */
-.wob-panel a.wob-wide-h { margin: 0 0 12px; }
-/* Placed Outside ... alone at the top of the Placings panel, with air under it (October 16, 2026) */
-.wob-panel .wob-lead-placings { margin: 0 0 20px; }
-
-/* Writings: the eight kinds down the left, shelves to the right */
-.wob-books {
-  display: grid;
-  grid-template-columns: 230px 1px minmax(0, 1fr);
-  column-gap: 32px;
-}
-.wob-divider { background: var(--wob-rule); }
-.wob-kinds { list-style: none; margin: 0; padding: 0; }
-.wob-panel a.wob-kind {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 6px 0;
-  font-family: 'Archivo', sans-serif; font-stretch: 112%;
-  font-weight: 500;
-  font-size: 22px;
-  line-height: 1.3;
-  color: var(--ink-soft); letter-spacing: var(--cut-spacing);
-}
-.wob-panel a.wob-kind:hover { color: var(--ink); text-decoration: none; }
-.wob-panel a.wob-kind.is-active { color: var(--ink); }
-.wob-arrow {
-  font-family: 'Inter', sans-serif;
-  font-weight: 600;
-  font-size: 20px;
-  color: var(--accent);
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-.wob-kind.is-active .wob-arrow { opacity: 1; transform: none; }
-html.rm .wob-arrow, html.rm .wob-go { transition: none; }
-@media (prefers-reduced-motion: reduce) { .wob-arrow, .wob-go { transition: none; } }
-/* The Still switch: the same calm when the visitor pressed Still. */
-html.pp-still .wob-arrow, html.pp-still.wob-arrow, html.pp-still .wob-go, html.pp-still.wob-go { transition: none; }
-
-.wob-panel a.wob-railfoot { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--wob-rule); }
-.wob-shelves { display: grid; }
-.wob-kindset { grid-area: 1 / 1; visibility: hidden; }
-.wob-kindset.is-active { visibility: inherit; }
-
-/* ==========================================================================
-   THE WRITINGS MENU, WHOLE (preview, October 16, 2026)
-   What this adds to nav.css. Everything else is the live nav.css, which
-   already carries the ruled September 29 spec: the eight kinds down the
-   left, the shelves of the kind being shown to the right.
-   ========================================================================== */
-/* Where to begin: the six doors in one line across the top */
-.wob-begin {
-  display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 40px; row-gap: 8px;
-  padding: 0 0 24px; margin: 0 0 28px; border-bottom: 1px solid var(--wob-rule);
-}
-.wob-begin a.wob-h { flex: none; }
-.wob-doors { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: 32px; row-gap: 8px; }
-.wob-doors li { font-size: 18px; line-height: 1.4; }
-.wob-panel .wob-doors a { color: var(--ink); font-weight: 500; }
-.wob-panel .wob-doors a:hover { color: var(--accent); }
-
-/* The rail: Types, then Subjects and The Book under a line */
-.wob-railhead {
-  margin: 0 0 6px; font-family: var(--face-head, 'Archivo', sans-serif); font-stretch: 112%;
-  font-weight: 500; font-size: 19px; line-height: 1.3; color: var(--ink-title, var(--ink)); letter-spacing: var(--cut-spacing);
-}
-.wob-panel a.wob-kind { padding: 4px 0; justify-content: flex-start; text-align: left; }
-.wob-rail { text-align: left; }
-.wob-kinds-more { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--wob-rule); }
-
-/* The right side: the kind's own line, then its shelves in columns */
-.wob-line { margin: 31px 0 14px; font-size: 18px; line-height: 1.4; color: var(--ink-soft); max-width: 640px; }
-.wob-list.wob-shelfcols { columns: 3; column-gap: 32px; margin: 0; }
-/* the sixteen subjects: three columns of six, six, four, so no name wraps */
-.wob-list.wob-subjectcols { display: grid; grid-auto-flow: column; grid-template-rows: repeat(6, auto); grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; margin: 31px 0 0; }
-.wob-shelfcols li, .wob-subjectcols li { break-inside: avoid; font-size: 17px; line-height: 1.75; }
-.wob-bookcols { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); column-gap: 32px; margin-top: 31px; }
-.wob-bookcols .wob-list { margin: 0; }
-.wob-bookcols li { font-size: 17px; line-height: 1.75; }
-.wob-panel a.wob-setall { display: inline-block; margin-top: 14px; }
-
-/* A type with three shelves or fewer: each shelf with its three newest titles under it */
-.wob-shelfgroups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; row-gap: 20px; }
-.wob-panel a.wob-shelfname { display: block; font-size: 17px; line-height: 1.4; font-weight: 600; color: var(--ink); }
-.wob-panel a.wob-shelfname:hover { color: var(--accent); }
-.wob-list.wob-newest { margin: 6px 0 0; }
-.wob-newest li { font-size: 16px; line-height: 1.6; }
-
-/* The foot: See all Writings on the right, under a line */
-.wob-foot.wob-foot-split {
-  justify-content: flex-end; align-items: baseline;
-  margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--wob-rule);
-}
-
-/* ==========================================================================
-   THE WRITINGS MENU, REWORKED (preview, October 16, 2026)
-   Added after the first preview's menu-additions.css.
-   ========================================================================== */
-/* The rail: each type's name with its one line under it, so the rail itself says
-   what each type is. Subjects and The Book stand as names alone. */
-.wob-books { grid-template-columns: 360px 1px minmax(0, 1fr); }  /* wide enough that no line wraps */
-.wob-panel a.wob-kind { display: block; padding: 5px 0; }
-.wob-kindname { display: flex; align-items: baseline; gap: 10px; }
-.wob-kindline {
-  display: block; margin-top: 1px; max-width: 350px;
-  font-family: 'Inter', sans-serif; font-stretch: 100%; font-weight: 400; letter-spacing: 0;
-  font-size: 16px; line-height: 1.35; color: var(--ink-soft);
-}
-.wob-panel a.wob-kind.is-active .wob-kindline { color: var(--ink); }
-
-/* The right side: the shelves start level with the first name in the rail */
-.wob-kindset { padding-top: 5px; }
-
-/* Every type: its shelves, names only, each the door to that shelf. Three columns, as the
-   Writings page lists them; Essays in its four groups across. */
-.wob-list.wob-names { margin: 0; }
-.wob-names li { font-size: 17px; line-height: 1.75; }
-.wob-list.wob-names-cols { columns: 3; column-gap: 32px; }
-.wob-names-cols li { break-inside: avoid; }
-/* Essays' four groups in two columns and two rows: four across ran wider than the panel */
-.wob-groups { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 72px; row-gap: 22px; }
-.wob-groups .wob-group li, .wob-groups .wob-group .wob-groupname { white-space: nowrap; }
-.wob-groupname { margin: 0 0 6px; font-size: 17px; line-height: 1.4; font-weight: 600; color: var(--ink); }
-
-/* Subjects and The Book: their lists start level with the rail too */
-.wob-kindset[data-kind="Subjects"] .wob-subjectcols,
-.wob-kindset[data-kind="The Book"] .wob-bookcols { margin-top: 0; }
-
-/* A type with three shelves or fewer (Reach, October 16, 2026, evening: "How do we deal with these having
-   so few to choose from?"): each shelf stands larger, one under another, with one plain line under it,
-   as the types do in the rail. The name in Archivo, the line in Inter, Soft ink; the arrow slides in. */
-.wob-shelfstack { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 26px; }
-.wob-shelfstack a { display: block; text-decoration: none; color: var(--ink); padding: 2px 0; }
-.wob-shelfname {
-  display: flex; align-items: baseline; gap: 12px;
-  font-family: 'Archivo', sans-serif; font-weight: 500; font-stretch: 112%; font-size: 26px; line-height: 1.15; letter-spacing: var(--cut-spacing);
-}
-.wob-shelfline {
-  display: block; margin-top: 6px; max-width: 34em;
-  font-family: 'Inter', sans-serif; font-weight: 400; font-size: 18px; line-height: 1.4; color: var(--ink-soft);
-}
-.wob-shelfstack .wob-arrow { opacity: 0; transform: translateX(-6px); transition: opacity 0.2s ease, transform 0.2s ease; }
+/* ---------- The header panels (HEADER-PANELS-WHOLE-2026-11-27): a click on Read, Look, Listen or Tour opens one calm panel ---------- */
+.pp-word { display: inline-flex; align-items: center; }
+.pp-panel { position: absolute; left: 0; right: 0; top: 100%; margin-top: 1px; box-sizing: border-box; max-height: calc(100vh - 74px); max-height: calc(100svh - 74px); overflow-y: auto; overscroll-behavior: contain; background: var(--ground); border-bottom: 1px solid var(--ink); color: var(--ink); font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 400; line-height: 1.4; letter-spacing: normal; text-align: left; opacity: 0; visibility: hidden; transition: opacity 0.18s ease, visibility 0s linear 0.18s; }
+.pp-panel.is-open { opacity: 1; visibility: visible; transition: opacity 0.18s ease; }
+.pn-in { padding: 20px var(--pp-edge) 30px; }
+.pp-head.has-panel .pp-line { opacity: 0; visibility: hidden; }
+.pp-veil { position: fixed; inset: 0; z-index: 55; background: var(--ground); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.18s ease, visibility 0s linear 0.18s; }
+.pp-veil.is-on { opacity: 0.66; visibility: visible; pointer-events: auto; transition: opacity 0.18s ease; }
+.pp-words .pp-panel a { display: inline; min-height: 0; font: inherit; letter-spacing: inherit; color: var(--ink); text-decoration: none; }
+.pp-words .pp-panel a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 3px; }
+.pp-panel ul, .pp-panel p, .pp-panel h3 { margin: 0; }
+.pn-top { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 40px; margin: 0; padding: 0 0 16px; border-bottom: 1px solid var(--pp-line); }
+.pp-words .pp-panel a.pn-word { font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 44px; line-height: 1.05; color: var(--ink-title, var(--ink)); white-space: nowrap; }
+.pn-line { font-size: 18px; font-weight: 500; line-height: 1.35; color: var(--ink); }
+.pn-cols { list-style: none; margin: 0; padding: 22px 0 0; display: grid; column-gap: 32px; row-gap: 0; }
+.pn-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pn-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pn-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pn-col { min-width: 0; display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+.pp-words .pp-panel a.pn-door { display: block; align-self: start; }
+.pn-name { display: block; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 22px; line-height: 1.18; color: var(--ink-title, var(--ink)); text-wrap: balance; }
+.pn-size { display: block; margin-top: 5px; font-size: 16px; font-weight: 500; line-height: 1.4; color: var(--ink-soft); }
+.pn-names { list-style: none; margin: 0; padding: 14px 0 0; }
+.pn-names li { margin: 0; min-width: 0; }
+.pp-words .pp-panel .pn-names a { display: inline-block; padding: 5px 0; font-size: 18px; font-weight: 400; line-height: 1.3; }
+.pn-by { color: var(--ink-soft); white-space: nowrap; }
+.pp-words .pp-panel a.pn-all { display: block; align-self: end; margin-top: 10px; padding: 13px 0 0; border-top: 1px solid var(--pp-line); font-size: 16px; font-weight: 600; line-height: 1.3; }
+.pp-panel .lob-last { white-space: nowrap; }
 @media (hover: hover) {
-  .wob-shelfstack a:hover .wob-arrow { opacity: 1; transform: none; }
-  .wob-shelfstack a:hover .wob-shelfline { color: var(--ink); }
+  .pp-words .pp-panel .pn-names a:hover, .pp-words .pp-panel a.pn-all:hover, .pp-words .pp-panel a.pn-word:hover, .pn-door:hover .pn-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .pp-words .pp-panel a.pn-word:hover { text-decoration-thickness: 2px; text-underline-offset: 6px; }
 }
-.wob-shelfstack a:focus-visible .wob-arrow { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .wob-shelfstack .wob-arrow { transition: none; } }
-/* The Still switch: the same calm when the visitor pressed Still. */
-html.pp-still .wob-shelfstack .wob-arrow, html.pp-still.wob-shelfstack .wob-arrow { transition: none; }
-
-
-/* ==========================================================================
-   DIRECTORY FOOTER (the shared footer file carries this part)
-   Every room in the house, never a single picture or writing.
-   Ground one step above the page: cream #faf6f0 / dark #1a1511.
-   Type: labels Inter 600 18, ordinary words, Ink (the link); headings
-   Lora 600 20 (Ink); links Inter 16, line 1.5 (Soft ink, Ink on hover).
-   Grid: five columns of 214 px with 32 px between, inside 1,200 px.
-   ========================================================================== */
-:root { --df-ground: #faf6f0; --df-rule: #c0b8b0; }
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) { --df-ground: #1a1511; --df-rule: #3a3430; }
+.pn-tours { row-gap: 22px; }
+.pn-tours .pn-col { display: block; grid-row: auto; }
+.pn-lead, .pn-groups, .pn-foot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 32px; row-gap: 0; }
+.pn-lead { padding: 18px 0 16px; border-bottom: 1px solid var(--pp-line); }
+.pp-words .pp-panel .pn-lead a.pn-door { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; }
+.pn-lead .pn-size { margin-top: 0; grid-column: 2 / -1; }
+.pn-groups { padding: 18px 0 20px; }
+.pn-group { grid-column: span 2; min-width: 0; }
+.pn-label { margin: 0; font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 500; line-height: 1.35; letter-spacing: normal; color: var(--ink); }
+.pn-group .pn-names { padding-top: 6px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+.pn-foot { padding: 14px 0 0; border-top: 1px solid var(--pp-line); align-items: baseline; }
+.pn-foot .pn-names { grid-column: 2 / -1; padding: 0; display: grid; grid-template-columns: subgrid; }
+.pp-words .pp-panel .pn-group .pn-names a, .pp-words .pp-panel .pn-foot .pn-names a { font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 22px; line-height: 1.18; color: var(--ink-title, var(--ink)); padding: 6px 0; }
+@media (max-width: 1199px) {
+  .pn-cols, .pn-lead, .pn-groups, .pn-foot, .pn-group .pn-names { column-gap: 24px; }
+  .pn-name, .pp-words .pp-panel .pn-group .pn-names a, .pp-words .pp-panel .pn-foot .pn-names a { font-size: 20px; }
 }
-html[data-theme="dark"] { --df-ground: #1a1511; --df-rule: #3a3430; }
+/* no pointing, or no room: no panel; the word opens its page */
+@media (max-width: 899px), (hover: none) { .pp-panel, .pp-veil { display: none !important; } }
 
-.directory-footer {
-  background: var(--df-ground);
-  color: var(--ink);
-  border-top: 1px solid var(--df-rule);
-  padding: 48px 40px 40px;
-  font-family: 'Inter', sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
-  letter-spacing: normal;
+/* ---------- The short footer ---------- */
+.pp-foot { margin: 0; border-top: 1px solid var(--pp-line); background: var(--ground); color: var(--ink); font-family: 'Inter', sans-serif; font-size: 18px; line-height: 1.6; letter-spacing: normal; text-align: left; }
+.pp-foot a { color: var(--ink); text-decoration: none; }
+.pp-foot a:hover, .pp-foot a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.pp-foot-band { padding: 26px var(--pp-edge); border-bottom: 1px solid var(--pp-line); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 34px; margin: 0; }
+.pp-foot-band:last-child { border-bottom: 0; }
+.pp-foot-words a, .pp-foot-words button { font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 32px; line-height: 1.2; color: var(--ink-title, var(--ink)); display: inline-flex; align-items: center; min-height: 48px; }
+.pp-foot-words button { border: 0; background: none; padding: 0; margin: 0; cursor: pointer; gap: 10px; }
+.pp-foot-words button svg { width: 24px; height: 24px; }
+.pp-foot-words button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pp-foot-rooms a, .pp-foot-plain a, .pp-foot-plain span { font-size: 18px; font-weight: 500; line-height: 1.3; display: inline-flex; align-items: center; min-height: 44px; }
+.pp-foot-plain .pp-push { margin-left: auto; display: inline-flex; flex-wrap: wrap; gap: 0 22px; min-height: 0; }
+.pp-foot-last { font-size: 16px; font-weight: 500; }
+.pp-foot-last a, .pp-foot-last span { display: inline-flex; align-items: center; min-height: 44px; }
+.pp-foot-last .pp-push { margin-left: auto; }
+.pp-ring { flex-wrap: wrap; gap: 0 14px; }
+.pp-ring .pp-ring-icon { justify-content: center; min-width: 44px; }
+.pp-ring .pp-ring-icon svg { display: block; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 28; stroke-linecap: square; }
+.pp-ring .pp-ring-icon:hover, .pp-ring .pp-ring-icon:focus-visible { text-decoration: none; }
+.pp-ring-lead { white-space: nowrap; }
+.pp-modes { display: inline-flex; align-items: center; gap: 8px; }
+.pp-modes button { min-height: 40px; padding: 0 14px; margin: 0; border: 1px solid var(--ink); border-radius: 5px; background: transparent; color: var(--ink); font: 600 16px/1 'Inter', sans-serif; letter-spacing: normal; cursor: pointer; }
+.pp-modes button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+.pp-modes button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pp-modes i { display: inline-block; width: 1px; height: 26px; background: var(--pp-line); margin: 0 6px; }
+
+/* ---------- Find: one front desk, full screen, in the look of the Art menu ---------- */
+.find { --pp-find-now: var(--pp-find-rest); position: fixed; inset: 0; z-index: 2147483000; display: none; flex-direction: column; background: var(--pp-find-now); color: var(--ink); transition: background-color 0.45s ease; overflow-y: auto; overscroll-behavior: contain; outline: none; font-family: 'Inter', sans-serif; letter-spacing: normal; text-align: left; }
+.find.is-open { display: flex; animation: pp-find-in 0.25s ease both; }
+@keyframes pp-find-in { from { opacity: 0; } to { opacity: 1; } }
+html.find-locked, html.find-locked body { overflow: hidden; }
+.find-top { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 73px; padding: 12px 24px; }
+.find-search { display: flex; align-items: center; gap: 10px; margin: 0; width: min(420px, 62vw); border-bottom: 1px solid var(--ink); }
+.find-search svg { flex: 0 0 auto; width: 18px; height: 18px; }
+.find-search input { flex: 1 1 auto; min-width: 0; min-height: 44px; border: 0; background: transparent; color: var(--ink); font: 500 18px 'Inter', sans-serif; padding: 0; margin: 0; outline: none; box-shadow: none; -webkit-appearance: none; appearance: none; }
+.find-search input::placeholder { color: var(--ink); opacity: 1; }
+.find-search:focus-within { border-bottom-width: 2px; margin-bottom: -1px; }
+.find-close { flex: 0 0 auto; min-height: 44px; padding: 0 4px; margin: 0; border: 0; background: transparent; color: var(--ink); font: 600 20px 'Inter', sans-serif; cursor: pointer; border-radius: 5px; }
+.find-close:hover { font-weight: 700; }
+.find-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.find-list { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; list-style: none; margin: 0; padding: 0; }
+.find-list li { border-top: 1px solid var(--ink); margin: 0; }
+.find-list li:last-child { border-bottom: 1px solid var(--ink); }
+.find-list a { display: block; padding: clamp(8px, 1.5vh, 16px) 24px clamp(9px, 1.6vh, 17px); text-align: center; text-decoration: none; color: var(--ink); }
+.find-word { position: relative; display: inline-block; font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 500; font-size: clamp(30px, min(5.2vh, 5.6vw), 54px); line-height: 1.1; letter-spacing: -0.01em; }
+.find-arrow { position: absolute; left: 100%; top: 0; margin-left: 0.28em; font-style: normal; opacity: 0; transform: translateX(-0.3em); transition: opacity 0.2s ease, transform 0.25s ease; pointer-events: none; }
+.find-promise { display: block; margin-top: 3px; font: 500 18px/1.35 'Inter', sans-serif; letter-spacing: 0; color: var(--ink); }
+.find-list a:hover .find-word, .find-list a:focus-visible .find-word { font-style: italic; }
+.find-list a:hover .find-arrow, .find-list a:focus-visible .find-arrow { opacity: 1; transform: translateX(0); }
+.find-list a:focus-visible { outline: none; }
+.find-list a:focus-visible .find-word { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
+.find-foot { flex: 0 0 auto; display: flex; justify-content: center; padding: 18px 24px 22px; }
+@media (hover: none) { .find-arrow { position: static; display: inline; margin-left: 0.3em; opacity: 1; transform: none; font-size: 0.7em; } }
+
+/* The Still notice, at the foot of the window: the words still.js showed under the strip */
+.pp-note { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); z-index: 2147483600; max-width: min(560px, calc(100vw - 32px)); box-sizing: border-box; margin: 0; padding: 13px 18px; border-radius: 5px; background: var(--ink); color: var(--ground); font: 500 16px/1.4 'Inter', sans-serif; letter-spacing: normal; text-align: center; opacity: 0; visibility: hidden; transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s; cursor: pointer; }
+.pp-note.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity 0.2s ease, transform 0.2s ease; }
+
+/* ---------- Narrower windows ---------- */
+@media (max-width: 800px) {
+  .pp-foot-plain .pp-push, .pp-foot-last .pp-push { margin-left: 0; }
 }
-body.writing-page > .directory-footer { position: relative; z-index: 2; }
-.directory-footer a { color: inherit; text-decoration: none; }
-.df-in { max-width: 1200px; margin: 0 auto; }
-
-.df-wordmark {
-  margin: 0 0 40px;
-  font-family: 'Lora', serif; font-weight: 600; font-size: 26px; line-height: 1;
-  letter-spacing: normal; color: var(--ink);
-}
-.df-wordmark a { color: var(--ink); transition: opacity .25s; }
-.df-wordmark a:hover { opacity: .75; }
-
-/* A row: rule above, 40 px of space above and below its content */
-.df-row { padding: 40px 0; border-top: 1px solid var(--df-rule); }
-.df-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 20px; }
-.df-label {
-  margin: 0;
-  font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 600; line-height: 1.3;
-  letter-spacing: normal; text-transform: none;
-  color: var(--ink);
-}
-.df-label a { color: var(--ink); }
-.df-label a:hover { font-weight: 700; }
-.df-label.df-plain { color: var(--ink-title, var(--ink)); }
-
-/* The columns */
-.df-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 32px; row-gap: 28px; }
-.df-col { min-width: 0; }
-.df-block { margin: 0 0 28px; }
-.df-block:last-child { margin-bottom: 0; }
-.df-h {
-  display: block; margin: 0 0 12px;
-  font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 500; font-size: 20px; line-height: 1.3;
-  letter-spacing: var(--cut-spacing); color: var(--ink-title, var(--ink));
-}
-a.df-h:hover { color: var(--accent); }
-.df-h.df-cont { color: var(--ink-soft); }
-.df-list { list-style: none; margin: 0; padding: 0; }
-.df-list li { margin: 0; padding: 0; }
-.df-list a { display: inline-block; font-size: 16px; line-height: 1.5; color: var(--ink-soft); }
-.df-list a:hover { color: var(--ink); }
-/* A group inside a kind: its name in Inter 16 bold Ink, 20 px before and after the group */
-.df-entry + .df-group, .df-group + .df-entry, .df-group + .df-group { margin-top: 20px; }
-.df-group > a.df-g { display: inline-block; font-weight: 600; color: var(--ink); line-height: 1.5; }
-.df-group > a.df-g:hover { color: var(--accent); }
-
-/* Favorite Songs */
-.df-song .df-line {
-  margin: 0 0 12px; max-width: 760px;
-  font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 500; font-size: 22px; line-height: 1.3;
-  letter-spacing: var(--cut-spacing); color: var(--ink-title, var(--ink));
-}
-.df-rooms { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.5; color: var(--ink-soft); }
-.df-rooms li:not(:last-child)::after { content: "\00b7"; padding: 0 12px; color: var(--ink-soft); }
-.df-rooms a { color: var(--ink-soft); }
-.df-rooms a:hover { color: var(--ink); }
-
-/* Ways In and Contact Us */
-.df-last .df-ways { grid-column: span 2; }
-.df-last .df-contact { grid-column: span 3; }
-.df-last .df-label { margin-bottom: 10px; }
-.df-contact p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-soft); }
-.df-contact p a { color: var(--ink-soft); }
-.df-contact p a:hover { color: var(--ink); }
-.df-contact .df-write {
-  display: inline-flex; align-items: center; gap: 8px; margin-top: 10px;
-  font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 600; letter-spacing: normal; text-transform: none; line-height: 1.3;
-  color: var(--ink);
-}
-.df-contact .df-write svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .2s; }
-.df-contact .df-write:hover svg { transform: translateX(3px); }
-
-/* The bottom lines */
-.df-legal { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--df-rule); text-align: center; font-size: 16px; line-height: 1.5; color: var(--ink-soft); }
-.df-legal p { margin: 0 0 4px; }
-.df-legal a { color: var(--ink-soft); }
-.df-legal a:hover { color: var(--ink); }
-.df-legal span { margin: 0 8px; }
-
-/* The fold, at every width (ruled November 12, 2026, Reach: "perfect"; preview FOOTER-FOLD-WHOLE-2026-11-12,
-   build folder FOOTER-FOLD-BUILD). Writings, Marks, Placings and Collage start folded on computers as they
-   already do on phones, and the + opens one. Art, Favorite Songs, the footer rooms, Ways In and
-   Contact Us are never folded. The phone rules further down are untouched. */
-.df-foldable:not(.is-open) .df-cols { display: none; }
-.df-foldable:not(.is-open) .df-head { margin-bottom: 0; }
-.df-foldable .df-head { cursor: pointer; }
-.df-fold {
-  display: inline-flex; align-items: center; justify-content: center; flex: none;
-  width: 44px; height: 44px; margin: 0; padding: 0;
-  background: none; border: 0; border-radius: 5px; cursor: pointer; color: var(--ink); position: relative;
-}
-.df-fold::before, .df-fold::after { content: ""; position: absolute; background: currentColor; }
-.df-fold::before { width: 20px; height: 2px; }
-.df-fold::after { width: 2px; height: 20px; transition: transform .2s; }
-.df-foldable.is-open .df-fold::after { transform: scaleY(0); }
-.df-fold:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* Pointed at, the + turns solid, the site's reversal: Ink behind it, the footer's ground for the sign.
-   Pointing at the section's name leaves it plain, because the name leads to the section's own page. */
-@media (hover: hover) {
-  .df-foldable .df-head:hover .df-fold { background: var(--ink); color: var(--df-ground); }
-  .df-foldable .df-head .df-label:hover ~ .df-fold { background: none; color: var(--ink); }
+/* Phones: the wordmark and Find on the first line, the four words across the second. One header, the same words. */
+@media (max-width: 640px) {
+  :root { --pp-edge: 16px; }
+  .pp-head-row { grid-template-columns: 1fr auto; grid-template-areas: "mark find" "words words"; column-gap: 12px; min-height: 0; }
+  .pp-mark { grid-area: mark; font-size: 26px; min-height: 52px; }
+  .pp-find-btn { grid-area: find; font-size: 18px; min-height: 52px; padding-left: 0; border-left: 0; }
+  .pp-words { grid-area: words; justify-content: space-between; gap: 0; border-top: 1px solid var(--pp-line); margin: 0 calc(-1 * var(--pp-edge)); padding: 0 var(--pp-edge); }
+  .pp-words a { font-size: 18px; min-height: 48px; padding: 0 2px; }
+  .pp-line { text-align: left; font-size: 16px; }
+  .pp-foot-band { padding: 20px var(--pp-edge); gap: 2px 26px; }
+  .pp-foot-words a, .pp-foot-words button { font-size: 28px; }
+  .find-search { width: min(240px, 58vw); }
+  .find-word { font-size: clamp(28px, 4.4vh, 38px); }
+  .find-promise { font-size: 16px; }
 }
 
-@media (max-width: 1023px) {
-  .df-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .df-last .df-ways { grid-column: span 1; }
-  .df-last .df-contact { grid-column: span 2; }
-}
-@media (max-width: 799px) {
-  .directory-footer { padding: 40px 20px 32px; }
-  .df-row { padding: 28px 0; }
-  .df-foldable:not(.is-open) .df-cols { display: none; }
-  .df-foldable:not(.is-open) .df-head { margin-bottom: 0; }
-  .df-fold {
-    display: inline-flex; align-items: center; justify-content: center; flex: none;
-    width: 44px; height: 44px; margin: -10px -10px -10px 0; padding: 0;
-    background: none; border: 0; cursor: pointer; color: var(--ink); position: relative;
-  }
-  .df-fold::before, .df-fold::after { content: ""; position: absolute; background: currentColor; }
-  .df-fold::before { width: 16px; height: 2px; }
-  .df-fold::after { width: 2px; height: 16px; transition: transform .2s; }
-  .df-foldable.is-open .df-fold::after { transform: scaleY(0); }
-  .df-legal { margin-top: 28px; }
-}
-@media (max-width: 767px) {
-  .df-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .df-last .df-ways, .df-last .df-contact { grid-column: span 1; }
-}
-@media (max-width: 479px) {
-  .df-cols { grid-template-columns: minmax(0, 1fr); }
-}
+/* Visitors who ask for less motion get none; Still does the same on every device */
 @media (prefers-reduced-motion: reduce) {
-  .df-fold::after, .df-wordmark a, .df-contact .df-write svg { transition: none; }
+  .pp-head, .pp-line, .pp-arr, .find, .find-arrow, .pp-note, .pp-panel, .pp-veil { transition: none !important; }
+  .find.is-open { animation: none; }
 }
 /* The Still switch: the same calm when the visitor pressed Still. */
-html.pp-still .df-fold::after, html.pp-still.df-fold::after, html.pp-still .df-wordmark a, html.pp-still.df-wordmark a, html.pp-still .df-contact .df-write svg, html.pp-still.df-contact .df-write svg { transition: none; }
+html.pp-still .pp-head, html.pp-still.pp-head, html.pp-still .pp-line, html.pp-still.pp-line, html.pp-still .pp-arr, html.pp-still.pp-arr, html.pp-still .find, html.pp-still.find, html.pp-still .find-arrow, html.pp-still.find-arrow, html.pp-still .pp-note, html.pp-still.pp-note, html.pp-still .pp-panel, html.pp-still.pp-panel, html.pp-still .pp-veil, html.pp-still.pp-veil { transition: none !important; }
+html.pp-still .find.is-open, html.pp-still.find.is-open { animation: none; }
 
-html.rm .df-fold::after, html.rm .df-wordmark a, html.rm .df-contact .df-write svg { transition: none; }
-
-/* ==========================================================================
-   STEP 6 (October 2, 2026): the footer as Reach set it, from grief-and-loss-THREE.html,
-   the header words larger, and The Book's footer dark. Made by
-   SITE-ORDER\STEP-6\make-step-6.py.
-   ========================================================================== */
-/* Reach, October 2, 2026, evening.
-   1) A row pointed at takes a light veil of ink (8 per cent); its words stay black and
-      the drawing shows through the veil.
-   2) The footer:
-      - section names (Writings, Marks, Placings, Collage, Favorite Songs, Ways In,
-        Contact Us) in Archivo, the face of the page's own big heading, 36 pixels
-        (28 on phones);
-      - the category names over each column (By year, The Book, Most Recent, Smooth Beh
-        Laye and the rest) in Archivo too, 20 pixels, each section in its own deep
-        colour, so the eye sees at once where one section ends and the next begins:
-        Writings wine, Marks ink blue, Placings umber, Collage green, Favorite Songs
-        plum. Each passes 7 to 1 on the footer's ground, with a lighter partner in Dark;
-      - the links one pixel smaller, 17 pixels at weight 500, in full Ink, line height 1.8;
-      - every footer link underlined when pointed at. */
-@media (hover: hover) {
-}
-.df-label { font-family: 'Archivo', sans-serif; font-weight: 500; font-stretch: 112%; font-size: 36px; line-height: 1.15; letter-spacing: var(--cut-spacing); } :where(.df-label) { color: var(--ink-title); }
-@media (max-width: 700px) { .df-label { font-size: 28px; } }
-.df-h, .df-group > a.df-g { font-family: 'Archivo', sans-serif; font-weight: 500; font-stretch: 112%; font-size: 20px; line-height: 1.3; margin-bottom: 8px; letter-spacing: var(--cut-spacing); }
-.df-list a, .df-rooms, .df-rooms a, .df-contact p, .df-contact p a { font-size: 17px; font-weight: 500; line-height: 1.8; color: var(--ink); }
-.df-rooms li:not(:last-child)::after { color: var(--ink); }
-:root { --df-writings: #7A2E3A; --df-marks: #1F3F66; --df-placings: #6B4A2B; --df-collage: #2F5A3C; --df-song: #5A3A6B; }
-html[data-theme="dark"] { --df-writings: #E8A3AE; --df-marks: #A8C3E6; --df-placings: #D9B48C; --df-collage: #A6D1B2; --df-song: #CDB2E0; }
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) { --df-writings: #E8A3AE; --df-marks: #A8C3E6; --df-placings: #D9B48C; --df-collage: #A6D1B2; --df-song: #CDB2E0; }
-}
-.df-writings .df-h, .df-writings .df-h:hover, .df-writings .df-g, .df-writings .df-g:hover { color: var(--df-writings); }
-.df-marks .df-h, .df-marks .df-h:hover, .df-marks .df-g, .df-marks .df-g:hover { color: var(--df-marks); }
-.df-placings .df-h, .df-placings .df-h:hover, .df-placings .df-g, .df-placings .df-g:hover { color: var(--df-placings); }
-.df-collage .df-h, .df-collage .df-h:hover, .df-collage .df-g, .df-collage .df-g:hover { color: var(--df-collage); }
-.df-song .df-h, .df-song .df-h:hover, .df-song .df-g, .df-song .df-g:hover { color: var(--df-song); }
-.df-list a:hover, .df-rooms a:hover, .df-contact p a:hover, .df-legal a:hover,
-.df-group > a.df-g:hover, a.df-h:hover, .df-label a:hover {
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
-}
-.df-list a:hover, .df-rooms a:hover, .df-contact p a:hover, .df-legal a:hover, .df-label a:hover { color: var(--ink); }
-/* Marks in the footer: Most Recent stands first on its own line; the groups after it run left to right, newest to oldest. Newest Patterns is folded into Most Recent. */
-.df-cols-dated .df-lead { grid-column: 1 / -1; margin-bottom: 8px; }
-.df-lead .df-lead-link { display: inline-block; margin-bottom: 0; }
-/* Many Variations beside Most Recent, and under it where the line is too narrow for both (October 16, 2026) */
-.df-cols-dated .df-lead { display: flex; flex-wrap: wrap; column-gap: 32px; }
-/* Placed Outside ... first on the Placings line, across the columns (October 16, 2026) */
-#df-placings-cols .df-lead { grid-column: 1 / -1; margin-bottom: 8px; }
-/* Placed By Material ... beside Placed Outside ..., and under it where the line is too narrow for both (October 29, 2026) */
-#df-placings-cols .df-lead { display: flex; flex-wrap: wrap; column-gap: 32px; }
-.df-lead .df-lead-link span { display: inline-block; transition: transform .2s; }
-.df-lead .df-lead-link:hover span { transform: translateX(4px); }
-.df-lead-line { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.6; color: var(--ink); }
-@media (prefers-reduced-motion: reduce) { .df-lead .df-lead-link span { transition: none; } }
-/* The Still switch: the same calm when the visitor pressed Still. */
-html.pp-still .df-lead .df-lead-link span, html.pp-still.df-lead .df-lead-link span { transition: none; }
-
-/* Four Marks groups in the deep-bodied palette Reach chose (Ivory, Ocean, Olive, Plum, Terracotta; Ivory is too light for words): Smooth Beh Laye deep Ochre #86641C (added by Claude, Reach asked for a fifth), Fast Thin Dues Ocean #326075, Pages for Baby Divine Plum #673751 (Reach: purple), Gog Guldah Variations Olive (one step deeper, #6E6E47, so it reads at 4.5 to 1), Handwritten Every Which Way Terracotta #A45C36; lighter partners in Dark. */
-:root { --df-ocean: #326075; --df-olive: #6E6E47; --df-plum: #673751; --df-terracotta: #A45C36; --df-ochre: #86641C; }
-html[data-theme="dark"] { --df-ocean: #9CC3D3; --df-olive: #C9C99A; --df-plum: #D9A7C0; --df-terracotta: #E6A585; --df-ochre: #E3C27A; }
-@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { --df-ocean: #9CC3D3; --df-olive: #C9C99A; --df-plum: #D9A7C0; --df-terracotta: #E6A585; --df-ochre: #E3C27A; } }
-.df-marks .df-grp-fast-thin-dues .df-h, .df-marks .df-grp-fast-thin-dues .df-h:hover { color: var(--df-ocean); }
-.df-marks .df-grp-pages-for-baby-divine .df-h, .df-marks .df-grp-pages-for-baby-divine .df-h:hover { color: var(--df-plum); }
-.df-marks .df-grp-gog-guldah-variations .df-h, .df-marks .df-grp-gog-guldah-variations .df-h:hover { color: var(--df-ochre); }
-.df-marks .df-grp-smooth-beh-laye .df-h, .df-marks .df-grp-smooth-beh-laye .df-h:hover { color: var(--df-olive); }
-.df-marks .df-grp-handwritten .df-h, .df-marks .df-grp-handwritten .df-h:hover { color: var(--df-terracotta); }
-/* Reach, October 2, 2026, late evening (second ruling): the big word Collage stays in the footer, because it
-   matches the header word. The first item under it, Collage Work, reads "Pieces Together" in the footer only, so the
-   heading and the item do not repeat (the Part A and Part B precedent); the folder name, the page address and the
-   header's menu panel keep Collage Work. The names under Collage stay one pixel larger, 21 pixels, and black
-   (full Ink, so Dark mode still reads). */
-.df-collage .df-h, .df-collage .df-h:hover, .df-collage .df-g, .df-collage .df-g:hover { color: var(--ink); font-size: 21px; }
-/* The Book is dark in every mode, so its footer is too: the dark ground and the light partners of the deep colours. */
-html.always-dark {
-  --df-ground: #1a1511; --df-rule: #3a3430;
-  --df-writings: #E8A3AE; --df-marks: #A8C3E6; --df-placings: #D9B48C; --df-collage: #A6D1B2; --df-song: #CDB2E0;
-  --df-ocean: #9CC3D3; --df-olive: #C9C99A; --df-plum: #D9A7C0; --df-terracotta: #E6A585; --df-ochre: #E3C27A;
-}
-/* The header words larger (Reach's yes, October 2, 2026, night): the menu words at 20 pixels and the wordmark
-   at 32; phones under 600 pixels keep the menu at 18 and take the wordmark at 26. Written strongly enough to
-   hold on every page, whatever the page's own styles say. */
-html:root body .site-header nav a { font-size: 20px; }
-html:root body .site-header .wordmark { font-size: 32px; }
-@media (max-width: 600px) {
-  html:root body .site-header nav a { font-size: 18px; }
-  html:root body .site-header .wordmark { font-size: 26px; }
-}
-/* The five footer rooms (Reach, October 11, 2026: where it was proposed October 10): one row of their own, after
-   Favorite Songs and before Ways In; no heading, no sentence; the names in Archivo 24 pixels, full ink; one under
-   another on phones, never folded. */
-.df-five { padding: 40px 0; }
-.df-five-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: 48px; row-gap: 12px; }
-.df-five-list a { font-family: "Archivo", sans-serif; font-weight: 500; font-stretch: 112%; font-size: 24px; line-height: 1.3; color: var(--ink-title, var(--ink)); text-decoration: none; letter-spacing: var(--cut-spacing); }
-.df-five-list a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-@media (max-width: 799px) { .df-five { padding: 28px 0; } .df-five-list { flex-direction: column; row-gap: 10px; } .df-five-list a { font-size: 22px; } }
-/* the sixth room in the footer's own row: its name as the five, and by day its closed line under it */
-.df-five-list { align-items: baseline; }
-.df-five-night { display: flex; flex-direction: column; }
-.df-five-shut { margin-top: 4px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 16px; line-height: 1.5; color: var(--ink-soft); }
-html[data-night="open"] .df-five-shut { display: none; }
-
-/* ==========================================================================
-   THE FOOTER MIRRORS THE HEADER, WHOLE (October 22, 2026; SITE-ORDER\FOOTER-MIRROR-BUILD)
-   Preview: HTML DOCS\PREVIEWS\FOOTER-MIRROR-WHOLE-2026-10-22 (NOTES.md there).
-   ========================================================================== */
-/* Writings: Where to begin and its six doors across the top, on one line where they fit */
-.df-writings-whole .df-begin {
-  grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline;
-  column-gap: 32px; row-gap: 4px; margin-bottom: 8px;
-}
-.df-writings-whole .df-begin .df-h { margin: 0; }
-.df-doors { display: flex; flex-wrap: wrap; column-gap: 28px; row-gap: 0; }
-/* Essays' four groups: each group's name an ordinary word in full ink, the shelves under it */
-.df-group + .df-group { margin-top: 14px; }
-.df-gname { margin: 4px 0 2px; font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 600; line-height: 1.5; color: var(--ink); }
-/* The Book: its four doors, then the six rooms under a little air */
-.df-rooms-list { margin-top: 14px; }
-/* "All of Collage Work": its arrow slides on hover, as the arrow links do */
-.df-more a span { display: inline-block; transition: transform .2s; }
-.df-more a:hover span { transform: translateX(4px); }
-/* Art: its own row, the Art menu's words in one line, never folded */
-.df-art-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: 40px; row-gap: 10px; }
-.df-art-list a {
-  font-family: 'Archivo', sans-serif; font-weight: 500; font-stretch: 112%; font-size: 22px; line-height: 1.3;
-  color: var(--ink-title, var(--ink)); text-decoration: none; letter-spacing: var(--cut-spacing);
-}
-.df-art-list a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-@media (max-width: 799px) { .df-art-list { column-gap: 28px; } .df-art-list a { font-size: 20px; } }
-/* Email: the link still opens the mail program; it also copies the address and says so for two seconds */
-.df-write-line { margin: 0; }
-.df-copied { display: none; margin-left: 12px; font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 500; line-height: 1.8; color: var(--ink); }
-.df-copied.is-on { display: inline; }
-@media (prefers-reduced-motion: reduce) { .df-more a span { transition: none; } }
-/* The Still switch: the same calm when the visitor pressed Still. */
-html.pp-still .df-more a span, html.pp-still.df-more a span { transition: none; }
-
-html.rm .df-more a span { transition: none; }
-
-/* ==========================================================================
-   THE FACES (charter section 5; the previews Reach called perfect, October 12, 2026)
-   The menu panels' headings, and the Favorite Songs line in the footer, in
-   Archivo 600, width 112. The wordmark stays Lora 600.
-   ========================================================================== */
-:root { --face-head: 'Archivo', 'Inter', sans-serif; }
-.wob-panel a.wob-h, .wob-panel a.wob-kind {
-  font-family: var(--face-head); font-weight: 500; font-stretch: 112%; letter-spacing: var(--cut-spacing);
-}
-.wob-panel a.wob-h { font-size: 19px; }
-.wob-panel a.wob-kind { font-size: 21px; }
-.df-song .df-line {
-  font-family: var(--face-head); font-weight: 500; font-stretch: 112%;
-  font-size: 21px; line-height: 1.3; letter-spacing: var(--cut-spacing);
-} :where(.df-song .df-line) { color: var(--ink-title); }
-
-/* ==========================================================================
-   THE MENU WORDS WHEN POINTED AT, AFTER KANAL (the fifteenth cleanup; Reach's yes, October 26, 2026)
-   Looked at on kanal.brussels, October 26, 2026: Kanal's menu words never change weight or colour when
-   pointed at. A word in an open menu draws a thin line under itself, 1.5 pixels in its own colour, from left
-   to right in a third of a second, and the line slides away to the right when the pointer leaves. Here every
-   menu word does that: the header words and the words in the panels. The header words no longer turn bold,
-   so nothing beside them moves. Links with a sliding arrow keep the arrow and take no line, and the Writings
-   rail keeps its arrow and its chosen word. Less motion: the line shows at once. Touch: while pressed.
-   ========================================================================== */
-html:root body .site-header nav a,
-html:root body .site-header nav a:hover,
-html:root body .site-header nav a.wob-open { font-weight: 600; }
-.wob-panel a.wob-h { width: fit-content; }
-html:root body .site-header nav a,
-.wob-panel a:not(.wob-kind):not(:has(.wob-go)):not(:has(.wob-arrow)) {
-  text-decoration: none;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat;
-  background-position: right 0 bottom 0;
-  background-size: 0 1.5px;
-  transition: background-size 0.33s ease-out;
-}
-html:root body .site-header nav a { background-position: right 0 bottom 4px; }
-html:root body .site-header nav a:focus-visible,
-.wob-panel a:not(.wob-kind):not(:has(.wob-go)):not(:has(.wob-arrow)):focus-visible {
-  background-position: left 0 bottom 0; background-size: 100% 1.5px;
-}
-html:root body .site-header nav a:focus-visible { background-position: left 0 bottom 4px; }
-@media (hover: hover) {
-  html:root body .site-header nav a:hover { background-position: left 0 bottom 4px; background-size: 100% 1.5px; }
-  .wob-panel a:not(.wob-kind):not(:has(.wob-go)):not(:has(.wob-arrow)):hover {
-    background-position: left 0 bottom 0; background-size: 100% 1.5px;
-  }
-}
-@media (hover: none) {
-  html:root body .site-header nav a:active { background-position: left 0 bottom 4px; background-size: 100% 1.5px; }
-  .wob-panel a:not(.wob-kind):not(:has(.wob-go)):not(:has(.wob-arrow)):active {
-    background-position: left 0 bottom 0; background-size: 100% 1.5px;
-  }
-}
-/* No word changes colour when pointed at: each keeps its own. */
-.wob-panel a.wob-h:hover { color: var(--ink); }
-.wob-panel .wob-list a:hover { color: var(--ink-soft); }
-.wob-panel .wob-doors a:hover { color: var(--ink); }
-.wob-panel a.wob-shelfname:hover { color: var(--ink); }
-.wob-panel a.wob-all:hover, .wob-panel .wob-list .wob-more a:hover { color: var(--accent); }
-@media (prefers-reduced-motion: reduce) {
-  html:root body .site-header nav a, .wob-panel a { transition: none; }
-}
-/* The Still switch: the same calm when the visitor pressed Still. */
-html.pp-still:root body .site-header nav a, html.pp-still .wob-panel a, html.pp-still.wob-panel a { transition: none; }
-
-html.rm body .site-header nav a, html.rm .wob-panel a { transition: none; }
-
-/* The footer symbols (preview, November 14, 2026). One quiet row, centred under "© 2026 Paraploo".
-   40 pixels tall on a computer, 36 on phones under 600; 16 pixels apart (28 until the sixth round, November 14, 2026); the line 2 pixels at both sizes;
-   The footer's Ink, so Light and Dark follow by themselves.
-   Nothing moves, so Still and less motion need no rule of their own. */
-.df-symbols {
-  display: flex; justify-content: center; align-items: center; flex-wrap: nowrap;
-  gap: 16px; margin: 24px 0 0; color: var(--ink);
-  pointer-events: none; user-select: none;
-}
-.df-symbols .df-sym { display: block; height: 40px; width: auto; flex: none; overflow: visible; }
-.df-symbols .df-sym path { vector-effect: non-scaling-stroke; }
-@media (max-width: 599px) {
-  .df-symbols .df-sym { height: 36px; }
-}
-
-/* The rings (Reach, November 18, 2026: "perfect", on HTML DOCS\PREVIEWS\WEBRINGS-WHOLE-2026-11-18; SITE-ORDER\WEBRINGS-BUILD).
-   One quiet line at the top of the footer's legal strip, above "Your privacy · Legal notice": the XXIIVV ring's
-   own icon (held until a place opens in that ring), then the Hotline Webring between its two arrows.
-   16 pixels, Soft ink, Ink when pointed at, as the legal links are. The icon is the ring's own mark at its own
-   weight, 28 pixels, drawn in currentColor so Light and Dark follow by themselves. Each link has a 44-pixel box for touch.
-   The arrows slide 3 pixels outward when pointed at; less motion keeps them still, and the build gives Still the same rule. */
-.df-legal .df-rings {
-  display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
-  gap: 4px 12px; margin: 0 0 8px;
-}
-.df-legal .df-rings a {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-width: 44px; min-height: 44px; color: var(--ink-soft); text-decoration: none;
-}
-.df-legal .df-rings a:hover, .df-legal .df-rings a:focus-visible { color: var(--ink); text-decoration: none; }
-.df-legal .df-ring-icon svg {
-  display: block; width: 28px; height: 28px;
-  fill: none; stroke: currentColor; stroke-width: 28; stroke-linecap: square;
-}
-.df-legal .df-hotline { display: inline-flex; align-items: center; margin: 0; }
-.df-legal .df-hotline .df-ring-name { margin: 0; }
-/* December 1, 2026 (SITE-ORDER\RINGS-TWO-BUILD): "Neighbor sites ..." leads the line, in the same Soft ink. */
-.df-legal .df-ring-lead { color: var(--ink-soft); white-space: nowrap; }
-.df-legal .df-ring-prev, .df-legal .df-ring-next { font-size: 18px; transition: transform 0.2s ease-out; }
-.df-legal .df-ring-prev:hover { transform: translateX(-3px); }
-.df-legal .df-ring-next:hover { transform: translateX(3px); }
-@media (prefers-reduced-motion: reduce) {
-  .df-legal .df-ring-prev, .df-legal .df-ring-next { transition: none; transform: none !important; }
-}
-/* The Still switch: the same calm when the visitor pressed Still. */
-html.pp-still .df-legal .df-ring-prev, html.pp-still.df-legal .df-ring-prev, html.pp-still .df-legal .df-ring-next, html.pp-still.df-legal .df-ring-next { transition: none; transform: none !important; }
-
+html.pp-still .pp-head, html.pp-still .pp-line, html.pp-still .pp-arr, html.pp-still .find, html.pp-still .find-arrow, html.pp-still .pp-note, html.pp-still .pp-panel, html.pp-still .pp-veil { transition: none !important; }
+html.pp-still .find.is-open { animation: none; }
+html.pp-still .pp-arr, html.pp-still a:hover .pp-arr { transform: none !important; }
+@media print { .pp-head, .pp-foot, .find, .pp-veil, .pp-note, .pp-skip { display: none !important; } }

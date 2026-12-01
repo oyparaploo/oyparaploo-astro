@@ -1,0 +1,1010 @@
+/* ==========================================================================
+   THE NEW NAVIGATION, part two: the new and remade pages (Look, Listen, the Laughs room, Read and the three pages behind
+   it, Tour, Placings and All the sets, Collage and All the galleries, Every room). Ported from
+   HTML DOCS\PREVIEWS\EVERY-ROOM-WHOLE-2026-11-28\made-with\nav.css, the preview that carries every ruled preview of the
+   new navigation, with the shared chrome left out (it is nav.css, from nav_chrome.py). Loaded only by those pages.
+   The named colours, the four grounds and the faces are chrome.css's and nav.css's own; the few names below map the
+   preview's names onto them. Written at every build from SITE-ORDER\NAVIGATION-BUILD\nav-pages\rooms.css. Change it there.
+   ========================================================================== */
+:root {
+  --line: var(--pp-line); --lob-band: var(--pp-find-rest);
+  --find-1: var(--pp-find-1); --find-2: var(--pp-find-2); --find-3: var(--pp-find-3); --find-4: var(--pp-find-4); --find-5: var(--pp-find-5); --find-6: var(--pp-find-6);
+  --df-writings: #7A2E3A; --df-marks: #1F3F66; --df-placings: #6B4A2B; --df-collage: #2F5A3C; --df-song: #5A3A6B;
+  --df-ocean: #326075; --df-olive: #6E6E47; --df-plum: #673751; --df-terracotta: #A45C36; --df-ochre: #86641C;
+}
+html[data-theme="dark"] {
+  --df-writings: #E8A3AE; --df-marks: #A8C3E6; --df-placings: #D9B48C; --df-collage: #A6D1B2; --df-song: #CDB2E0;
+  --df-ocean: #9CC3D3; --df-olive: #C9C99A; --df-plum: #D9A7C0; --df-terracotta: #E6A585; --df-ochre: #E3C27A;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    --pl-seat: rgba(168, 200, 224, 0.045); --pl-seat-on: rgba(168, 200, 224, 0.12); --pl-edge-line: #AFBFCC;
+    --col-seat: rgba(224, 196, 228, 0.05); --col-seat-on: rgba(224, 196, 228, 0.12);
+    --df-writings: #E8A3AE; --df-marks: #A8C3E6; --df-placings: #D9B48C; --df-collage: #A6D1B2; --df-song: #CDB2E0;
+    --df-ocean: #9CC3D3; --df-olive: #C9C99A; --df-plum: #D9A7C0; --df-terracotta: #E6A585; --df-ochre: #E3C27A;
+  }
+}
+/* The pages' own body, as the previews have it */
+body.pp-room { margin: 0; background: var(--ground); color: var(--ink); font-family: 'Inter', sans-serif; font-size: 18px; line-height: 1.6; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+.pp-room-main { display: block; }
+/* ==========================================================================
+   LISTEN-WHOLE-2026-11-26 : the style sheet of NAVIGATION-WHOLE-2026-11-26, the preview Reach called perfect,
+   with the Listen page's few lines added (marked below). Nothing else is changed.
+   NAVIGATION-WHOLE-2026-11-26 : the new navigation for paraploo.com, as one preview.
+   Ruled header: Read · Look · Listen · Tour, then Find (claude/NAVIGATION-RULED-2026-11-26.md).
+   The named colours, the four grounds and the faces are the site's own, as the
+   Dark and Light build writes them (BUILD\dark_light.py, November 21, 2026).
+   ========================================================================== */
+/* ---------- The header: the wordmark, four plain words, then Find ---------- */
+/* One line under the header when a word is pointed at. Nothing drops down and nothing below moves. */
+/* ---------- The trail: where am I ---------- */
+/* ---------- Shared small parts ---------- */
+.pp-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 0 18px; border: 1px solid var(--ink); border-radius: 5px; background: transparent; color: var(--ink); font: 600 16px/1 'Inter', sans-serif; text-decoration: none; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+.pp-btn:hover, .pp-btn:focus-visible { background: var(--ink); color: var(--ground); outline: none; }
+.pp-arr { display: inline-block; transition: transform 0.25s ease; }
+a:hover > .pp-arr, a:hover .pp-arr, button:hover .pp-arr { transform: translateX(5px); }
+.pp-next { margin: 96px var(--pp-edge) 0; padding: 26px 0 72px; border-top: 1px solid var(--line); text-align: right; }
+.pp-next-small { display: block; font-size: 18px; font-weight: 500; color: var(--ink); margin: 0 0 2px; }
+.pp-next a { font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: clamp(40px, 5.4vw, 68px); line-height: 1.1; color: var(--ink-title, var(--ink)); text-decoration: none; }
+/* ---------- The Look page: five doors, each one makes a promise ---------- */
+.lob-band { background: var(--lob-band); padding: 44px var(--pp-edge) 40px; }
+.lob-band h1 { margin: 0; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: clamp(84px, 13vw, 168px); line-height: 0.95; color: var(--ink); }
+.lob-band p { margin: 18px 0 0; max-width: 750px; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: clamp(24px, 2.7vw, 36px); line-height: 1.18; color: var(--ink); }
+.lob-doors { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 32px; padding: 56px var(--pp-edge) 0; margin: 0; list-style: none; }
+.lob-doors li { min-width: 0; }
+.lob-door { display: block; color: var(--ink); text-decoration: none; }
+.lob-pic { height: 230px; display: flex; align-items: flex-end; justify-content: flex-start; margin: 0 0 18px; }
+.lob-pic img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.lob-door h2 { margin: 0 0 8px; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 30px; line-height: 1.12; color: var(--ink-title, var(--ink)); }
+.lob-door h2 .pp-arr { opacity: 0; transform: translateX(-6px); transition: opacity 0.2s ease, transform 0.25s ease; }
+.lob-door:hover h2 .pp-arr, .lob-door:focus-visible h2 .pp-arr { opacity: 1; transform: translateX(0); }
+.lob-door:focus-visible { outline: 2px solid var(--ink); outline-offset: 8px; border-radius: 3px; }
+.lob-what { margin: 0 0 10px; font-size: 18px; line-height: 1.45; color: var(--ink); }
+.lob-what b { font-weight: 600; }
+.lob-size { margin: 0; font-size: 16px; line-height: 1.4; font-weight: 500; color: var(--ink-soft); }
+.lob-other { margin: 72px var(--pp-edge) 0; padding-top: 22px; border-top: 1px solid var(--line); font-size: 18px; color: var(--ink); }
+.lob-other { line-height: 2.1; }
+.lob-other a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.lob-other a:hover { text-decoration: none; }
+@media (hover: none) {
+  .lob-door h2 .pp-arr { opacity: 1; transform: none; }
+}
+/* ---------- The Listen page (LISTEN-WHOLE-2026-11-26): the same doors, three across. Two of its doors have no photograph
+   behind them, so their picture is the work itself: the Sound room's drawn lines, and words from a writing made for its sound. */
+.lob-doors-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lob-lines { align-items: stretch; }
+.lob-lines svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.lob-lines path { fill: none; stroke: var(--ink-soft); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; transition: stroke 0.2s ease; }
+.lob-door:hover .lob-lines path, .lob-door:focus-visible .lob-lines path { stroke: var(--accent); }
+.lob-words span { max-width: 15.5em; font-family: var(--face-head); font-stretch: 112%; font-style: italic; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 26px; line-height: 1.22; color: var(--ink-soft); }
+.lob-words-short { display: none; }
+.lob-last { white-space: nowrap; }
+/* ---------- The Placings set page, Hanging Holes Frame, as it stands live ---------- */
+/* ---------- The short footer ---------- */
+/* ---------- Find: one front desk, full screen, in the look of the Art menu ---------- */
+@keyframes find-in { from { opacity: 0; } to { opacity: 1; } }
+/* The small notice for doors that are not part of this preview */
+/* ---------- Narrower windows ---------- */
+@media (max-width: 1100px) {
+  .lob-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; }
+}
+/* Phones: the wordmark and Find on the first line, the four words across the second. One header, the same words. */
+@media (max-width: 640px) {
+  .lob-band { padding: 28px var(--pp-edge) 26px; }
+  .lob-doors { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 8px; }
+  .lob-doors li { border-bottom: 1px solid var(--line); }
+  .lob-doors li:last-child { border-bottom: 0; }
+  .lob-door { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; padding: 22px 0; align-items: start; }
+  .lob-pic { grid-row: 1 / span 3; height: auto; margin: 4px 0 0; }
+  .lob-door h2 { font-size: 26px; margin-bottom: 6px; }
+  .lob-what { margin-bottom: 6px; }
+  .lob-other { margin-top: 28px; }
+  .lob-lines { height: 100px; }
+  .lob-words span { font-size: 17px; line-height: 1.25; }
+  .lob-words-long { display: none; }
+  .lob-words-short { display: block; }
+  .pp-next { margin-top: 56px; padding-bottom: 48px; }
+}
+/* Visitors who ask for less motion get none; Still does the same on every device */
+@media (prefers-reduced-motion: reduce) {
+  .pp-btn, .pp-arr, .lob-door h2 .pp-arr, .lob-lines path { transition: none !important; }
+}
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .pp-btn, html.pp-still.pp-btn, html.pp-still .pp-arr, html.pp-still.pp-arr, html.pp-still .lob-door h2 .pp-arr, html.pp-still.lob-door h2 .pp-arr, html.pp-still .lob-lines path, html.pp-still.lob-lines path { transition: none !important; }
+
+html.pp-still .pp-btn, html.pp-still .pp-arr, html.pp-still .lob-door h2 .pp-arr, html.pp-still .lob-lines path { transition: none !important; }
+html.pp-still .pp-arr, html.pp-still a:hover .pp-arr { transform: none !important; }
+/* Preview only: the same preview shown at a phone's width, for looking at it from a computer (address ending #phone-view) */
+/* ==========================================================================
+   LAUGHS-WHOLE-2026-11-26 : the Laughs room (paraploo.com/laughs), added to the style sheet above. Nothing above is changed.
+   One funny line at a time on a colour band, in the homepage laugh's own type. The band wears the colour of the writing the
+   line comes from: the four grounds ruled November 20, 2026 (a Blue, b Purple, c Green, d Brown) in the lobby band's palette.
+   ========================================================================== */
+.lf-band { --lf-now: var(--lob-band); background: var(--lf-now); padding: 34px var(--pp-edge) 64px; min-height: 66svh; box-sizing: border-box; transition: background-color 0.45s ease; }
+.lf-band[data-c="a"] { --lf-now: var(--find-1); }
+.lf-band[data-c="b"] { --lf-now: var(--find-6); }
+.lf-band[data-c="c"] { --lf-now: var(--find-3); }
+.lf-band[data-c="d"] { --lf-now: var(--lob-band); }
+.lf-top h1 { margin: 0; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: clamp(30px, 3.4vw, 40px); line-height: 1.1; color: var(--ink); }
+.lf-say { margin: 10px 0 0; max-width: 750px; font-size: 18px; font-weight: 500; line-height: 1.45; color: var(--ink); }
+.lf-size { margin: 6px 0 0; font-size: 16px; font-weight: 500; line-height: 1.5; color: var(--ink); }
+.lf-size button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; border-radius: 3px; }
+.lf-size button:hover { text-decoration: none; }
+.lf-size button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.lf-size button[aria-current="true"] { text-decoration: none; cursor: default; }
+.lf-deal { max-width: 1000px; margin: 46px 0 0; }
+.lf-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 0 0 14px; border-bottom: 1px solid var(--ink); }
+.lf-at { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.3; color: var(--ink); font-variant-numeric: tabular-nums; }
+.lf-step { display: flex; gap: 10px; flex: 0 0 auto; }
+.lf-step[hidden] { display: none; }
+.lf-step .pp-btn { font-size: 18px; padding: 0 16px; }
+.lf-band .pp-btn:hover, .lf-band .pp-btn:focus-visible { background: var(--ink); color: var(--lf-now); }
+.lf-band .pp-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.lf-step .pp-btn[disabled] { opacity: 0.4; cursor: default; background: transparent; color: var(--ink); }
+.lf-show { padding-top: 34px; }
+.lf-line { margin: 0; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 44px; line-height: 1.1; color: var(--ink-title, var(--ink)); text-wrap: pretty; overflow-wrap: break-word; }
+.lf-line.is-long { font-size: 32px; line-height: 1.18; }
+.lf-line.is-longer { font-size: 26px; line-height: 1.26; }
+.lf-line strong { font-weight: inherit; }
+.lf-from { display: inline-block; margin-top: 28px; font-size: 18px; font-weight: 500; line-height: 1.4; color: var(--ink); text-decoration: none; }
+.lf-keep { white-space: nowrap; }
+.lf-from:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 3px; }
+@media (hover: hover) {
+  .lf-from:hover .lf-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+}
+.lf-show.is-dealt { animation: lf-fade 0.2s ease; }
+@keyframes lf-fade { from { opacity: 0; } to { opacity: 1; } }
+/* Under the band: three doors to whole writings, words only, in the lobby doors' own type */
+.lf-label { margin: 64px var(--pp-edge) 0; padding-top: 22px; border-top: 1px solid var(--line); font-size: 18px; font-weight: 500; line-height: 1.4; color: var(--ink); }
+.lf-doors { padding-top: 26px; }
+@media (max-width: 800px) {
+  .lf-line { font-size: 28px; line-height: 1.16; }
+  .lf-line.is-long { font-size: 22px; line-height: 1.3; }
+  .lf-line.is-longer { font-size: 19px; line-height: 1.38; }
+  .lf-from { margin-top: 22px; }
+}
+@media (max-width: 640px) {
+  .lf-band { padding: 22px var(--pp-edge) 44px; min-height: 0; }
+  .lf-deal { margin-top: 30px; }
+  .lf-bar { padding-bottom: 12px; }
+  .lf-at { font-size: 16px; }
+  .lf-step { gap: 8px; }
+  .lf-step .pp-btn { font-size: 16px; padding: 0 12px; }
+  .lf-show { padding-top: 24px; min-height: 250px; }
+  .lf-label { margin-top: 36px; }
+  .lf-doors { padding-top: 6px; }
+  .lf-doors .lob-door { display: block; padding: 20px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lf-band { transition: none !important; }
+  .lf-show.is-dealt { animation: none; }
+}
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .lf-band, html.pp-still.lf-band { transition: none !important; }
+html.pp-still .lf-show.is-dealt, html.pp-still.lf-show.is-dealt { animation: none; }
+
+html.pp-still .lf-band { transition: none !important; }
+html.pp-still .lf-show.is-dealt { animation: none; }
+/* ==========================================================================
+   READ-WHOLE-2026-11-27 : the Read page (paraploo.com/writings in the new navigation) and the homepage's door into the
+   Laughs room, added to the style sheet above. Nothing above is changed.
+   The Read page is the lobby look in words only: the band, then the first door set large, then doors under plain labels.
+   ========================================================================== */
+.rd-first { padding: 52px var(--pp-edge) 0; }
+.rd-first .lob-door { max-width: 1000px; }
+.rd-first h2 { font-size: clamp(40px, 5.4vw, 68px); line-height: 1.05; margin: 0 0 14px; }
+.rd-first h2 .pp-arr, .rd-first .lob-door:hover h2 .pp-arr, .rd-first .lob-door:focus-visible h2 .pp-arr { opacity: 1; transform: none; }
+.rd-first .lob-what { font-size: 22px; font-weight: 500; line-height: 1.35; margin-bottom: 8px; }
+.rd-first .lob-size { font-size: 18px; }
+@media (hover: hover) {
+  .rd-first .lob-door:hover h2 .pp-arr { transform: translateX(6px); }
+}
+.lob-doors-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rd-doors { row-gap: 44px; }
+.rd-doors .lob-door h2 { text-wrap: balance; }
+@media (max-width: 1100px) {
+  .lob-doors-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .rd-first { padding-top: 28px; }
+  .rd-first .lob-door { display: block; padding: 0; }
+  .rd-first h2 { font-size: 36px; margin-bottom: 10px; }
+  .rd-first .lob-what { font-size: 18px; }
+  .rd-first .lob-size { font-size: 16px; }
+  .lob-doors-4 { grid-template-columns: minmax(0, 1fr); }
+  .rd-doors { row-gap: 0; }
+}
+/* The homepage's first screen: the door into the Laughs room (confirmed by Reach, November 27, 2026). Bare words and an
+   arrow on the buttons' own row, 24 pixels after "Send this", in the "From" line's type; on a phone its own line under the
+   two buttons, 16 pixels below, 44 tall. The arrow slides 4 pixels when pointed at; never with Still or less motion. */
+@media (hover: hover) {
+}
+@media (max-width: 800px) {
+  .laugh-act:not([hidden]) { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-first .lob-door:hover h2 .pp-arr { transform: none; }
+}
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .rd-first .lob-door:hover h2 .pp-arr, html.pp-still.rd-first .lob-door:hover h2 .pp-arr { transform: none; }
+
+html.pp-still html.pp-still .rd-first .lob-door:hover h2 .pp-arr { transform: none; }
+/* ==========================================================================
+   READ-DOORS-WHOLE-2026-11-27 : the three pages behind Read's new doors (By subject, By year, Every writing), added to the
+   style sheet above. Nothing above is changed.
+   Each is one step below Read: the trail, one band in the lobby's colour holding the name, one plain line and a size
+   (in the type of Read's first door: 68, 22, 18), then doors in words only, or the list, then one next step.
+   ========================================================================== */
+.in-band { background: var(--lob-band); padding: 34px var(--pp-edge) 38px; margin-top: 12px; }
+.in-band h1 { margin: 0; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: clamp(40px, 5.4vw, 68px); line-height: 1.05; color: var(--ink); }
+.in-say { margin: 14px 0 0; max-width: 750px; font-size: 22px; font-weight: 500; line-height: 1.35; color: var(--ink); }
+.in-size { margin: 8px 0 0; font-size: 18px; font-weight: 500; line-height: 1.4; color: var(--ink); }
+.in-doors { padding-top: 52px; }
+@media (max-width: 640px) {
+  .in-band { padding: 22px var(--pp-edge) 24px; margin-top: 8px; }
+  .in-band h1 { font-size: 36px; }
+  .in-say { font-size: 18px; margin-top: 10px; }
+  .in-size { font-size: 16px; margin-top: 6px; }
+  .in-doors { padding-top: 6px; }
+  .in-doors .lob-door { display: block; padding: 20px 0; }
+}
+/* Every writing: the list and the shelf rail as the Writings page has them today. The rows are the Writings page's own row
+   (its rules as they stand in the built page: the name, the writing's first line, kind and reading time; pointed at, one
+   solid Ink bar with the words in the ground colour and an arrow), written here once without the layers they replaced. */
+.ev { --edge: var(--pp-edge); --rule: var(--ink); --gap-6: 32px; --gap-5: 20px; --column-gap: 32px; --reading: 750px; --sr-foot: 73px; padding: 48px var(--pp-edge) 0; }
+.ev .rows { display: flex; flex-direction: column; }
+.ev .rows a { display: grid; grid-template-columns: minmax(0, 1fr) auto 40px; column-gap: var(--column-gap); align-items: center; min-height: 76px; padding: 16px var(--edge); text-decoration: none; color: var(--ink); border-top: 1px solid var(--rule); transition: background-color 0.3s ease, color 0.3s ease; }
+.ev .rows a:last-child { border-bottom: 1px solid var(--rule); }
+@media (min-width: 1000px) {
+  .ev .rows a { min-height: 96px; }
+}
+.ev .row-name-wrap { justify-self: start; display: block; min-width: 0; max-width: 100%; }
+.ev .row-name { display: block; font-family: 'Archivo', sans-serif; font-weight: 500; font-stretch: 112%; font-size: 26px; line-height: 1.2; letter-spacing: var(--cut-spacing); color: var(--ink-title, var(--ink)); }
+.ev .row-first { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; margin-top: 6px; max-width: var(--reading); font-family: 'Inter', sans-serif; font-weight: 400; font-size: 18px; line-height: 1.45; color: var(--ink-soft); }
+.ev .row-side { justify-self: start; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 18px; line-height: 1.4; white-space: nowrap; }
+.ev .row-arrow { flex: none; justify-self: end; font-family: 'Inter', sans-serif; font-weight: 800; -webkit-text-stroke: 0.6px currentColor; font-size: 30px; line-height: 1; opacity: 0; transform: translateX(-10px); transition: opacity 0.25s ease, transform 0.25s ease; }
+.ev .rows a:active { background: var(--ink); color: var(--ground); }
+.ev .rows a:focus-visible { background: var(--ink); color: var(--ground); outline: 2px solid var(--ground); outline-offset: -4px; }
+.ev .rows a:active .row-name, .ev .rows a:active .row-first, .ev .rows a:focus-visible .row-name, .ev .rows a:focus-visible .row-first { color: inherit; }
+.ev .rows a:focus-visible .row-arrow { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .ev .rows a:hover { background: var(--ink); color: var(--ground); }
+  .ev .rows a:hover .row-name, .ev .rows a:hover .row-first { color: inherit; }
+  .ev .rows a:hover .row-arrow { opacity: 1; transform: none; }
+}
+@media (hover: none) {
+  .ev .row-arrow { opacity: 1; transform: none; }
+}
+@media (max-width: 999px) {
+  .ev .rows a { grid-template-columns: minmax(0, 1fr) 32px; row-gap: 6px; }
+  .ev .rows .row-name-wrap { grid-column: 1; }
+  .ev .rows .row-side { grid-column: 1; grid-row: 2; white-space: normal; }
+  .ev .rows .row-arrow { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 700px) {
+  .ev .row-name { font-size: 22px; }
+  .ev .row-side { font-size: 16px; }
+  .ev .row-arrow { font-size: 24px; }
+  .ev .row-first { -webkit-line-clamp: 2; line-clamp: 2; font-size: 17px; margin-top: 4px; }
+}
+@media (max-width: 640px) {
+  .ev { --sr-foot: 101px; padding-top: 24px; }
+}
+/* "Show more": the Writings page's own button, solid, turning into its outline when pointed at */
+.ev .btn { --btn-ink: var(--ink); --btn-ground: var(--ground); display: inline-flex; align-items: center; gap: 14px; min-height: 54px; padding: 8px 20px; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2; text-decoration: none; text-align: left; cursor: pointer; border: 1px solid var(--btn-ink); border-radius: 5px; transition: background-color 0.3s ease, color 0.3s ease; }
+.ev .btn-solid { background: var(--btn-ink); color: var(--btn-ground); }
+@media (hover: hover) {
+  .ev .btn-solid.solo:hover { background: transparent; color: var(--btn-ink); }
+}
+.ev .btn-solid.solo:active { background: transparent; color: var(--btn-ink); }
+.ev .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 700px) {
+  .ev .btn { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev .rows a, .ev .row-arrow, .ev .btn { transition: none !important; }
+  .ev .row-arrow { transform: none !important; }
+}
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .ev .rows a, html.pp-still.ev .rows a, html.pp-still .ev .row-arrow, html.pp-still.ev .row-arrow, html.pp-still .ev .btn, html.pp-still.ev .btn { transition: none !important; }
+html.pp-still .ev .row-arrow, html.pp-still.ev .row-arrow { transform: none !important; }
+
+html.pp-still .ev .rows a, html.pp-still .ev .row-arrow, html.pp-still .ev .btn { transition: none !important; }
+html.pp-still .ev .row-arrow { transform: none !important; }
+/* >>> the site's own /shelf-rail.css, as built on November 27, 2026, unchanged */
+/* ==========================================================================
+   THE SHELF RAIL on the Writings page
+   (preview WRITINGS-SHELF-RAIL-WHOLE-2026-11-02; spec claude/SHELF-RAIL-SPEC-2026-11-02.md,
+   from the Index page of awarewomenartists.com, its left filter column with counts)
+
+   A narrow column at the left of the list of every writing. Each type is a heading
+   with a plus at its right edge; opened (minus), it shows its shelves as plain
+   indented lines. Every heading and every shelf carries its count, a small raised
+   number in Soft ink, read from the shelf pages themselves. Pointing at a shelf
+   underlines it; choosing it narrows the list to that shelf and the underline
+   stays; choosing it again shows the whole list. Held still under the pinned
+   section row while the list goes by.
+   Phones: one full-width row reading "Shelves" with a plus; opened, the same rail
+   at full width. Nothing under 16 pixels.
+   ========================================================================== */
+.rail-sentence { margin: 0 0 var(--gap-6); max-width: var(--reading); font-size: 18px; line-height: 1.6; color: var(--ink); }
+.rail-wrap { display: grid; grid-template-columns: 224px minmax(0, 1fr); column-gap: var(--column-gap, 32px); align-items: start; }
+/* ---------- the rail ---------- */
+.rail {
+  position: sticky; top: calc(var(--sr-foot, 53px) + 24px);
+  max-height: calc(100vh - var(--sr-foot, 53px) - 48px);
+  overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: var(--ink-soft) transparent;
+  padding: 2px 6px 24px 2px; margin: -2px -6px 0 -2px;   /* room for the focus ring */
+}
+.rail-fold { display: none; }
+.rail-sec + .rail-sec { margin-top: 4px; }
+.rail-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 44px; padding: 6px 0;
+  font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.3;
+  color: var(--ink); text-decoration: none; cursor: pointer;
+}
+.rail-sign {
+  flex: none; width: 18px; text-align: center;
+  font-family: 'Inter', sans-serif; font-weight: 400; font-size: 22px; line-height: 1;
+}
+.rail-shelves { list-style: none; margin: 0 0 12px; padding: 0 0 0 16px; }
+.rail-shelves[hidden] { display: none; }
+.rail-shelf {
+  display: block; padding: 5px 0; min-height: 32px;
+  font-family: 'Inter', sans-serif; font-weight: 400; font-size: 17px; line-height: 1.4;
+  color: var(--ink); text-decoration: none; cursor: pointer;
+}
+.rail-name { text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+@media (hover: hover) {
+  .rail-shelf:hover .rail-name { text-decoration-line: underline; }
+}
+.rail-shelf[aria-pressed="true"] .rail-name { text-decoration-line: underline; }
+.rail-head:focus-visible, .rail-shelf:focus-visible, .rail-fold:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+/* The count: a small raised number right after the name, in Soft ink. 16 pixels, the site's floor. */
+.rail-n {
+  font-family: 'Inter', sans-serif; font-weight: 400; font-size: 16px; line-height: 1;
+  color: var(--ink-soft); vertical-align: 0.45em; margin-left: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.rail-tail { white-space: nowrap; }
+/* the last word and its count never part */
+/* ---------- the list beside it ---------- */
+.rail-list { min-width: 0; }
+.rail-list .rows { margin: 0 calc(-1 * var(--edge)) 0 0; }
+.rail-list .rows a { padding-left: 20px; }
+.rail-list .rows a:first-child { border-top: 1px solid var(--rule); }
+.rail-more { margin-top: var(--gap-6); }
+.rail-more[hidden] { display: none; }
+.rail-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* ---------- phones: the rail folds into one row ---------- */
+@media (max-width: 700px) {
+  .rail-wrap { display: block; }
+  .rail { position: static; max-height: none; overflow: visible; padding: 0; margin: 0 0 var(--gap-5); }
+  .rail-fold {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
+    min-height: 56px; padding: 8px 0;
+    border: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); border-radius: 0;
+    background: transparent; color: var(--ink); cursor: pointer; text-align: left;
+    font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.3;
+  }
+  .rail-fold-chosen { font-weight: 400; color: var(--ink-soft); }
+  .rail-in { padding: 8px 0 4px; border-bottom: 1px solid var(--rule); }
+  .rail-in[hidden] { display: none; }
+  .rail-head { min-height: 52px; }
+  .rail-shelf { padding: 9px 0; font-size: 18px; }
+  .rail-list .rows { margin: 0 calc(-1 * var(--edge)); }
+  .rail-list .rows a { padding-left: var(--edge); }
+}
+/* <<< shelf-rail.css */
+/* ==========================================================================
+   TOUR-WHOLE-2026-11-27 : the Tour page (paraploo.com/walks, the Walks page, kept). The lobby band above is the Look
+   page's own (.lob-band). Below it stand the Walks page's own sections, in the rules its two style sheets give them on
+   the site as built on November 27, 2026 (walks-room.css, written out here for the sections that stay, and walks-bands.css,
+   unchanged, below). The sky and the sign have no rules here because they are not on the page. The one new rule is the
+   plain line on each door (.w-walk-plain), at the foot.
+   ========================================================================== */
+.tr { --edge: var(--pp-edge); --ease: cubic-bezier(0.2, 0.7, 0.2, 1); --w-hair: var(--line); --w-air: 112px; color: var(--ink); overflow-x: clip; }
+.tr a { color: inherit; }
+.tr .w-label { margin: 0 0 24px; font-size: 18px; font-weight: 500; line-height: 1.4; color: var(--ink); }
+/* Start here: one tour, large */
+.tr .w-start { padding: 52px 0 0; }
+.tr .w-start .w-label { padding: 0 var(--edge); margin: 0; }
+.tr .w-start-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; padding: 24px var(--edge) 0; }
+.tr .w-start-name { font-family: var(--face-head); font-weight: 500; font-stretch: 112%; font-size: clamp(36px, 3.4vw, 54px); line-height: 1.05; letter-spacing: var(--cut-spacing); margin: 0; color: var(--ink-title, var(--ink)); }
+.tr .w-start-name a { text-decoration: none; }
+.tr .w-start-name a:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 3px; }
+.tr .w-start-line { font-size: 21px; line-height: 1.45; max-width: 26em; margin: 16px 0 0; }
+.tr .w-start-time { font-size: 18px; font-weight: 600; line-height: 1.3; margin: 14px 0 0; }
+.tr .w-start-para { font-size: 21px; line-height: 1.7; max-width: 34em; margin: 0; }
+/* "Begin": the site's own button, solid, turning into its outline when pointed at */
+.tr .btn { --btn-ink: var(--ink); --btn-ground: var(--ground); display: inline-flex; align-items: center; gap: 14px; min-height: 54px; box-sizing: border-box; padding: 8px 20px; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2; text-decoration: none; text-align: left; cursor: pointer; border: 1px solid var(--btn-ink); border-radius: 5px; transition: background-color 0.3s ease, color 0.3s ease; }
+.tr .btn-solid { background: var(--btn-ink); color: var(--btn-ground); }
+@media (hover: hover) {
+  .tr .btn-solid.solo:hover { background: transparent; color: var(--btn-ink); }
+  .tr .w-begin:hover .arr { transform: translateX(4px); }
+}
+.tr .btn-solid.solo:active { background: transparent; color: var(--btn-ink); }
+.tr .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.tr .w-begin { margin-top: 28px; }
+.tr .w-begin .arr { display: inline-block; transition: transform 0.2s ease; }
+/* How long do you have? The strip of choices between hairlines. A choice pointed at turns solid; the one chosen stays solid. */
+.tr .w-choose { padding: var(--w-air) 0 0; }
+.tr .w-choose .w-label { padding: 0 var(--edge); }
+.tr .w-strip { display: flex; border-top: 1px solid var(--w-hair); border-bottom: 1px solid var(--w-hair); padding: 0 var(--edge); }
+.tr .w-tab { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.3; color: var(--ink); background: transparent; cursor: pointer; border: 0; border-right: 1px solid var(--w-hair); border-radius: 0; padding: 20px 28px; min-height: 64px; transition: background-color 0.3s ease, color 0.3s ease; }
+.tr .w-tab:first-child { border-left: 1px solid var(--w-hair); }
+.tr .w-tab[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+@media (hover: hover) {
+  .tr .w-tab:hover { background: var(--ink); color: var(--ground); }
+}
+.tr .w-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: -6px; }
+/* Every tour: the heading over the twelve bands */
+.tr .w-every { padding: 0 var(--edge); }
+.tr .w-every-head { display: flex; justify-content: space-between; align-items: baseline; padding: 72px 0 24px; border-bottom: 1px solid var(--w-hair); }
+.tr .w-every-name { font-family: var(--face-head); font-weight: 500; font-stretch: 112%; font-size: clamp(30px, 2.6vw, 40px); line-height: 1.1; margin: 0; letter-spacing: var(--cut-spacing); color: var(--ink-title, var(--ink)); }
+/* The Come Sit passage, alone. Its air below is shorter than on the site, because the one next step follows it. */
+.tr .w-breathe { padding: 136px var(--edge) 40px; text-align: center; }
+.tr .w-passage { margin: 0; }
+.tr .w-passage p { font-family: var(--face-head); font-weight: 500; font-stretch: 112%; font-size: clamp(28px, 2.8vw, 44px); line-height: 1.2; max-width: 19em; margin: 0 auto; letter-spacing: var(--cut-spacing); color: var(--ink-title, var(--ink)); }
+.tr .w-from { margin: 36px 0 0; }
+.tr .w-from .go-link { color: var(--ink); font-size: 20px; font-weight: 500; text-decoration: none; display: inline-block; padding: 8px 0; }
+.tr .w-from .go-link:hover, .tr .w-from .go-link:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+/* arriving: the strip and the bands rise once as they come into view */
+.tr .w-rise { opacity: 0; transform: translateY(16px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.tr .w-rise.is-in { opacity: 1; transform: none; }
+@media (max-width: 1023px) {
+  .tr .w-start-body { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 600px) {
+  .tr { --w-air: 80px; }
+  .tr .w-start { padding-top: 32px; }
+  .tr .w-start-line, .tr .w-start-para { font-size: 19px; }
+  .tr .w-strip { flex-direction: column; padding: 0; }
+  .tr .w-tab { text-align: left; border-right: 0; border-left: 0; padding: 18px var(--edge); }
+  .tr .w-tab:first-child { border-left: 0; }
+  .tr .w-tab + .w-tab { border-top: 1px solid var(--w-hair); }
+  .tr .w-every-head { padding-top: 64px; }
+  .tr .w-breathe { padding: 96px var(--edge) 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tr .w-rise { opacity: 1; transform: none; transition: none; }
+  .tr .w-tab, .tr .btn, .tr .w-begin .arr { transition: none; }
+  .tr .w-begin:hover .arr { transform: none; }
+}
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .tr .w-rise, html.pp-still.tr .w-rise { opacity: 1; transform: none; transition: none; }
+html.pp-still .tr .w-tab, html.pp-still.tr .w-tab, html.pp-still .tr .btn, html.pp-still.tr .btn, html.pp-still .tr .w-begin .arr, html.pp-still.tr .w-begin .arr { transition: none; }
+html.pp-still .tr .w-begin:hover .arr, html.pp-still.tr .w-begin:hover .arr { transform: none; }
+
+html.pp-still .tr .w-rise { opacity: 1; transform: none; transition: none; }
+html.pp-still .tr .w-tab, html.pp-still .tr .btn, html.pp-still .tr .w-begin .arr { transition: none; }
+html.pp-still .tr .w-begin:hover .arr { transform: none; }
+/* >>> the site's own /walks-bands.css, as built on November 27, 2026, unchanged */
+/* ==========================================================================
+   The walks bands (piece two of claude/TWO-INFLUENCES-PLAN-2026-11-13.md; from Art21's Playlists page).
+   Spec confirmed by Reach November 13, 2026: claude/WALKS-BANDS-SPEC-2026-11-13.md.
+   Twelve wide bands in Reach's order take the place of the "Every walk" grid. Each band is one link: one
+   picture, whole, beside a panel with the walk's name, its sentence and its time. About 420 pixels tall on a
+   computer, the picture two thirds and the panel one third, the picture on the right in the first band and on
+   the left in the next. Each band is one flat colour, the walk's own (--mat), deep in Dark (--mat-d).
+   Nothing moves under the pointer: the name takes an underline. Phones: one column, the picture on top.
+   ========================================================================== */
+.w-bands { display: flex; flex-direction: column; gap: 24px; padding: 40px 0 0; }
+.w-walk {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-areas: "panel pic";
+  min-height: 420px;
+  background: var(--mat); color: var(--ink);
+  text-decoration: none;
+  border-radius: 0;
+  transition: opacity 0.45s var(--ease);
+}
+.w-walk:nth-child(even) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-areas: "pic panel"; }
+html[data-theme="dark"] .w-walk { background: var(--mat-d); }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .w-walk { background: var(--mat-d); }
+}
+/* the picture side: the picture whole, never cropped, resting on the walk's colour */
+.w-walk-pic {
+  grid-area: pic; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  padding: 32px 32px 44px;                          /* room at the foot for the catalogue number */
+  line-height: 0;
+}
+.w-walk-pic img { width: auto; height: auto; max-width: 100%; max-height: 344px; }
+.w-walk-num {
+  position: absolute; right: 16px; bottom: 10px;
+  font-size: 16px; line-height: 1.4; color: var(--ink);
+}
+.w-walk:nth-child(even) .w-walk-num { right: auto; left: 16px; }
+/* the panel: name, sentence, time */
+.w-walk-panel {
+  grid-area: panel;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 40px 40px 40px;
+}
+.w-walk-name {
+  font-family: 'Archivo', sans-serif; font-weight: 500; font-stretch: 112%;
+  font-size: clamp(30px, 2.5vw, 36px); line-height: 1.1; letter-spacing: var(--cut-spacing);
+  text-decoration: underline; text-decoration-color: transparent;
+  text-decoration-thickness: 2px; text-underline-offset: 0.14em;
+}
+:where(.w-walk-name) { color: var(--ink-title); }
+.w-walk-line { margin-top: 16px; font-size: 18px; line-height: 1.45; max-width: 26em; }
+.w-walk-time { margin-top: 16px; font-size: 16px; font-weight: 600; line-height: 1.4; }
+/* Pointed at: the name takes an underline. Nothing moves, nothing grows. */
+@media (hover: hover) {
+  .w-walk:hover .w-walk-name { text-decoration-color: currentColor; }
+}
+.w-walk:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.w-walk:focus-visible .w-walk-name { text-decoration-color: currentColor; }
+/* rising once as it comes into view, as the cards did (walks-room.js); the rise keeps its own pace */
+.w-walk.w-rise { transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+/* How long do you have? A walk that does not fit steps back, still readable (0.45; Reach, November 13, 2026, on
+   Claude's recommendation; the cards faded to 0.24). The order never changes. */
+.walks-room .w-walk.is-faded { opacity: 0.45; }
+/* narrower screens and phones: one column, the picture whole on top, the panel beneath */
+@media (max-width: 899px) {
+  .w-walk, .w-walk:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr); grid-template-areas: "pic" "panel"; min-height: 0;
+  }
+  .w-walk-pic { padding: 24px 24px 40px; }
+  .w-walk-pic img { max-height: min(60vh, 520px); }
+  .w-walk:nth-child(even) .w-walk-num { left: auto; right: 16px; }
+  .w-walk-panel { padding: 4px 24px 28px; }
+}
+@media (max-width: 600px) {
+  .w-bands { padding-top: 32px; }
+  .w-walk-name { font-size: 28px; }
+  .w-walk-line { margin-top: 12px; }
+  .w-walk-time { margin-top: 12px; }
+}
+/* less motion, and the Still switch: the fade is at once */
+@media (prefers-reduced-motion: reduce) {
+  .w-walk { transition: none; }
+}
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .w-walk, html.pp-still.w-walk { transition: none; }
+/* <<< walks-bands.css */
+/* The plain line: new on each door, under Reach's own sentence and above the time */
+.w-walk-plain { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 16px; font-weight: 500; line-height: 1.45; max-width: 29em; }
+@media (max-width: 600px) {
+  .w-walk-plain { margin-top: 12px; padding-top: 12px; }
+}
+/* ==========================================================================
+   PLACINGS-WHOLE-2026-11-27 : the Placings page, re-led (paraploo.com/physical), and the page "All 68 sets", added to the
+   style sheet above. Nothing above is changed.
+   The Placings page is one step below Look: the trail, the band of the pages behind a door (.in-band), three ways in as
+   doors in words (the lobby doors' own type), six sets three across, one row to all 68 sets, then the page's own passages.
+   Everything is set on even columns: three, three, one; then two halves; so the page reads level from left to right.
+   ========================================================================== */
+:root { --pl-seat: rgba(70, 110, 145, 0.07); --pl-seat-on: rgba(70, 110, 145, 0.16); --pl-edge-line: #6d8598; }
+html[data-theme="dark"] { --pl-seat: rgba(168, 200, 224, 0.045); --pl-seat-on: rgba(168, 200, 224, 0.12); --pl-edge-line: #AFBFCC; }
+/* A photograph's seat: three wide by two tall. The photograph sits whole inside it, never cut, never past its own dots. */
+.pl-seat { display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 2; background: var(--pl-seat); transition: background-color 0.3s ease; }
+.pl-seat img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; }
+.pl-keep { white-space: nowrap; }
+/* ---------- Three ways in: the lobby's doors in words. Name, line and size stand on shared rows, so the three sizes sit level. ---------- */
+@media (min-width: 641px) {
+  .pl-ways { row-gap: 0; }
+  .pl-ways > li, .pl-ways .lob-door { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+}
+/* ---------- Six sets to start with: three across, twice. Photograph, name, line and size stand on shared rows. ---------- */
+.pl-six { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; padding: 26px var(--pp-edge) 0; }
+.pl-set { display: grid; grid-template-rows: subgrid; grid-row: span 4; min-width: 0; color: var(--ink); text-decoration: none; }
+.pl-set-name { margin: 18px 0 0; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 26px; line-height: 1.15; color: var(--ink-title, var(--ink)); text-wrap: balance; }
+.pl-set-line { margin: 8px 0 0; font-size: 18px; line-height: 1.45; color: var(--ink); }
+.pl-set-size { margin: 10px 0 56px; font-size: 16px; line-height: 1.4; font-weight: 500; color: var(--ink-soft); }
+.pl-set:nth-last-child(-n+3) .pl-set-size { margin-bottom: 0; }
+.pl-set .pp-arr, .pl-card .pp-arr { opacity: 0; transform: translateX(-6px); transition: opacity 0.2s ease, transform 0.25s ease; }
+.pl-set:hover .pp-arr, .pl-set:focus-visible .pp-arr, .pl-card:hover .pp-arr, .pl-card:focus-visible .pp-arr { opacity: 1; transform: translateX(0); }
+.pl-set:hover .pl-seat, .pl-set:focus-visible .pl-seat, .pl-card:hover .pl-seat, .pl-card:focus-visible .pl-seat { background-color: var(--pl-seat-on); }
+.pl-set:focus-visible, .pl-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 8px; border-radius: 3px; }
+@media (hover: none) {
+  .pl-set .pp-arr { opacity: 1; transform: none; }
+  .pl-card .pp-arr { display: none; }
+}
+/* ---------- The row to all 68 sets: the Writings page's own row. Pointed at, it turns solid and its arrow slides in. ---------- */
+.pl-all { margin: 72px 0 0; }
+.pl-all a { display: grid; grid-template-columns: minmax(0, 1fr) 40px; column-gap: 32px; align-items: center; min-height: 112px; padding: 22px var(--pp-edge); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); color: var(--ink); text-decoration: none; transition: background-color 0.3s ease, color 0.3s ease; }
+.pl-all-name { display: block; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; color: var(--ink-title, var(--ink)); }
+.pl-all-line { display: block; margin-top: 8px; max-width: 750px; font-size: 18px; line-height: 1.45; color: var(--ink-soft); }
+.pl-all-arrow { justify-self: end; font-family: 'Inter', sans-serif; font-weight: 800; -webkit-text-stroke: 0.6px currentColor; font-size: 30px; line-height: 1; opacity: 0; transform: translateX(-10px); transition: opacity 0.25s ease, transform 0.25s ease; }
+.pl-all a:active, .pl-all a:focus-visible { background: var(--ink); color: var(--ground); }
+.pl-all a:focus-visible { outline: 2px solid var(--ground); outline-offset: -4px; }
+.pl-all a:active .pl-all-name, .pl-all a:active .pl-all-line, .pl-all a:focus-visible .pl-all-name, .pl-all a:focus-visible .pl-all-line { color: inherit; }
+.pl-all a:focus-visible .pl-all-arrow { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .pl-all a:hover { background: var(--ink); color: var(--ground); }
+  .pl-all a:hover .pl-all-name, .pl-all a:hover .pl-all-line { color: inherit; }
+  .pl-all a:hover .pl-all-arrow { opacity: 1; transform: none; }
+}
+@media (hover: none) {
+  .pl-all-arrow { opacity: 1; transform: none; }
+}
+/* ---------- The page's own passages, word for word, set on the middle line of the page ---------- */
+.pl-notice { box-sizing: border-box; width: min(750px, calc(100% - 2 * var(--pp-edge))); margin: 96px auto 0; padding: 22px 28px; background: var(--pl-seat); border-left: 2px solid var(--pl-edge-line); }
+.pl-notice p { margin: 0; font-size: 18px; line-height: 1.65; color: var(--ink-soft); }
+.pl-notice strong { font-weight: 600; color: var(--ink); }
+.pl-river { width: 1px; height: 120px; margin: 72px auto; background: linear-gradient(to bottom, transparent 0%, var(--ink) 50%, transparent 100%); opacity: 0.6; }
+.pl-featured { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: 0 var(--pp-edge); border-top: 1px solid var(--line); }
+.pl-featured-pic { margin: 0; padding-top: 40px; }
+.pl-pic { display: block; line-height: 0; }
+.pl-pic img { display: block; max-width: 100%; height: auto; }
+.pl-num { margin-top: 12px; font-size: 16px; line-height: 1.4; font-weight: 500; }
+.pl-num a { color: var(--ink); text-decoration: none; }
+.pl-num a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pl-featured-body { display: flex; flex-direction: column; justify-content: center; padding: 40px 0 40px 48px; }
+.pl-featured-body h2 { margin: 0 0 24px; max-width: 16em; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: clamp(28px, 2.6vw, 42px); line-height: 1.12; color: var(--ink-title, var(--ink)); text-wrap: balance; }
+.pl-featured-words { margin: 0 0 32px; max-width: 36em; font-size: 19px; line-height: 1.65; color: var(--ink-soft); }
+.pl-from { margin: 0; }
+.pl-from a { font-size: 20px; font-weight: 600; color: var(--ink); text-decoration: none; }
+/* The slate-blue band is the page's own and reads the same in Light and Dark, its words dark on it (ruled November 12, 2026). */
+.pl-quote { background: var(--band); color: var(--hand-black, #111); --cut-spacing: -0.01em; }
+.pl-quote-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.pl-quote-pic { margin: 0; padding: 72px 24px 64px var(--pp-edge); }
+.pl-quote .pl-num a { color: var(--hand-black, #111); --cut-spacing: -0.01em; }
+.pl-passage { margin: 0; padding: 72px var(--pp-edge) 72px 48px; }
+.pl-passage blockquote { margin: 0; }
+.pl-passage blockquote p { margin: 0; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: -0.015em; font-size: clamp(44px, 5.4vw, 92px); line-height: 1; color: var(--hand-black, #111); --cut-spacing: -0.01em; text-wrap: balance; }
+.pl-passage figcaption { margin-top: 32px; font-size: 20px; line-height: 1.4; color: var(--hand-black, #111); --cut-spacing: -0.01em; }
+.pl-passage figcaption a { color: var(--hand-black, #111); --cut-spacing: -0.01em; font-weight: 600; text-decoration: none; }
+.pl-quote :focus-visible { outline-color: #111111; }
+.pl-close { padding: 128px var(--pp-edge) 0; text-align: center; }
+.pl-close p { max-width: 750px; margin: 0 auto; font-size: 21px; line-height: 1.65; color: var(--ink-soft); text-wrap: pretty; }
+.pl-close + .pp-next { margin-top: 128px; }
+/* ---------- All 68 sets: four across, seventeen rows, every row full ---------- */
+.pl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; padding: 52px var(--pp-edge) 0; }
+.pl-card { display: grid; grid-template-rows: subgrid; grid-row: span 4; min-width: 0; color: var(--ink); text-decoration: none; }
+.pl-name { display: block; margin-top: 16px; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.3; color: var(--ink-title, var(--ink)); }
+.pl-made { display: block; margin-top: 6px; font-size: 16px; line-height: 1.45; color: var(--ink); }
+.pl-size { display: block; margin: 4px 0 56px; font-size: 16px; line-height: 1.4; font-weight: 500; color: var(--ink-soft); }
+.pl-card:nth-last-child(-n+4) .pl-size { margin-bottom: 0; }
+/* Grey photographs that come into colour (ruled November 14, 2026, for every door picture on the Placings page): on a
+   computer the door pictures show in grey and the one pointed at comes into colour over a quarter of a second; phones and
+   tablets keep colour; the two photographs in the passages stay in colour. */
+@media (hover: hover) and (pointer: fine) {
+  .pl-set .pl-seat img, .pl-card .pl-seat img { filter: grayscale(1); transition: filter 0.25s ease; }
+  .pl-set:hover .pl-seat img, .pl-set:focus-visible .pl-seat img, .pl-card:hover .pl-seat img, .pl-card:focus-visible .pl-seat img { filter: none; }
+}
+@media (max-width: 1000px) {
+  .pl-six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pl-set:nth-last-child(-n+3) .pl-set-size { margin-bottom: 56px; }
+  .pl-set:nth-last-child(-n+2) .pl-set-size { margin-bottom: 0; }
+  .pl-featured, .pl-quote-in { grid-template-columns: minmax(0, 1fr); }
+  .pl-featured-body { padding: 32px 0 8px; }
+  .pl-quote-pic { padding: 56px var(--pp-edge) 0; }
+  .pl-passage { padding: 40px var(--pp-edge) 64px; }
+}
+@media (max-width: 900px) {
+  .pl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+  .pl-card:nth-last-child(-n+4) .pl-size { margin-bottom: 44px; }
+  .pl-card:nth-last-child(-n+2) .pl-size { margin-bottom: 0; }
+  .pl-size { margin-bottom: 44px; }
+}
+@media (max-width: 640px) {
+  .pl-six { grid-template-columns: minmax(0, 1fr); padding-top: 18px; }
+  .pl-set-name { font-size: 24px; margin-top: 14px; }
+  .pl-set-size, .pl-set:nth-last-child(-n+2) .pl-set-size { margin-bottom: 40px; }
+  .pl-set:last-child .pl-set-size { margin-bottom: 0; }
+  .pl-all { margin-top: 44px; }
+  .pl-all a { min-height: 96px; grid-template-columns: minmax(0, 1fr) 32px; column-gap: 16px; }
+  .pl-all-name { font-size: 28px; }
+  .pl-all-arrow { font-size: 24px; }
+  .pl-notice { margin-top: 56px; padding: 20px; }
+  .pl-river { height: 96px; margin: 56px auto; }
+  .pl-passage blockquote p { font-size: 40px; }
+  .pl-close { padding-top: 88px; }
+  .pl-close p { font-size: 19px; }
+  .pl-close + .pp-next { margin-top: 88px; }
+  .pl-grid { padding-top: 26px; }
+  .pl-name { font-size: 18px; margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl-seat, .pl-seat img, .pl-set .pp-arr, .pl-card .pp-arr, .pl-all a, .pl-all-arrow { transition: none !important; }
+  .pl-all-arrow, .pl-set .pp-arr, .pl-card .pp-arr { transform: none !important; }
+}
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .pl-seat, html.pp-still.pl-seat, html.pp-still .pl-seat img, html.pp-still.pl-seat img, html.pp-still .pl-set .pp-arr, html.pp-still.pl-set .pp-arr, html.pp-still .pl-card .pp-arr, html.pp-still.pl-card .pp-arr, html.pp-still .pl-all a, html.pp-still.pl-all a, html.pp-still .pl-all-arrow, html.pp-still.pl-all-arrow { transition: none !important; }
+html.pp-still .pl-all-arrow, html.pp-still.pl-all-arrow, html.pp-still .pl-set .pp-arr, html.pp-still.pl-set .pp-arr, html.pp-still .pl-card .pp-arr, html.pp-still.pl-card .pp-arr { transform: none !important; }
+
+html.pp-still .pl-seat, html.pp-still .pl-seat img, html.pp-still .pl-set .pp-arr, html.pp-still .pl-card .pp-arr, html.pp-still .pl-all a, html.pp-still .pl-all-arrow { transition: none !important; }
+html.pp-still .pl-all-arrow, html.pp-still .pl-set .pp-arr, html.pp-still .pl-card .pp-arr { transform: none !important; }
+/* ==========================================================================
+   HEADER-PANELS-WHOLE-2026-11-27 : the header panels, and the same glimpse on the Look and Listen pages, added to the style
+   sheet above. Nothing above is changed.
+   A click on Read, Look, Listen or Tour opens one calm panel under the header (corrected November 27, 2026: pointing shows
+   only the word's one plain line, as the ruled header does; the panel opens on a click). It shows the layers in order: the word and its plain line, its doors in even columns (the heading face, with a
+   size under each), a few names under each door (the reading face), and one line to the rest. Only where there is a pointer
+   and room for it (900 pixels and wider); on a phone a tap on the word opens its page, which shows the same names.
+   ========================================================================== */
+/* the one line under the header waits while a panel is open: the panel's first line carries it */
+/* while a panel is open the page under it steps back behind a veil of its own ground colour; a click on the veil only closes the panel */
+/* every link in a panel starts from plain words; the header's own word style stops at the four words */
+/* the first layer: the word, which opens its page, and its plain line */
+/* the second layer: the doors, side by side in even columns; the third: a few names under each, then one line to the rest */
+/* Tour: its doors are the twelve tours, four across, three rows */
+/* Read: four even columns. Its first door alone on the first line; Where to begin and Types side by side, each two columns
+   wide; its last three doors on one line. Its doors wear the door face, as every door in a panel does. */
+/* no pointing, or no room: no panel; the word opens its page */
+/* ---------- the same glimpse on the Look and Listen pages, under each door ---------- */
+.lob-has-glimpse { row-gap: 0; }
+.lob-has-glimpse > li { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+.lob-glimpse { list-style: none; margin: 18px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; }
+.lob-glimpse .gl-all { margin-top: auto; }
+.lob-doors .lob-glimpse li { border: 0; min-width: 0; }
+.lob-glimpse a { display: inline-block; padding: 6px 0; font-size: 18px; font-weight: 400; line-height: 1.3; color: var(--ink); text-decoration: none; }
+.lob-glimpse .gl-all a { font-size: 16px; font-weight: 600; }
+.lob-glimpse a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
+@media (hover: hover) {
+  .lob-glimpse a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+}
+@media (max-width: 1100px) {
+  .lob-has-glimpse > li { padding-bottom: 48px; }
+  .lob-has-glimpse.lob-doors { row-gap: 0; }
+}
+@media (hover: none) {
+  .lob-glimpse a { padding: 10px 0; min-height: 44px; box-sizing: border-box; }
+}
+@media (max-width: 640px) {
+  .lob-has-glimpse > li { display: block; padding-bottom: 14px; }
+  .lob-has-glimpse .lob-door { padding-bottom: 14px; }
+  .lob-glimpse { margin: 0 0 0 128px; padding-top: 6px; }
+  .lob-glimpse a { display: block; padding: 10px 0; min-height: 44px; box-sizing: border-box; }
+}
+/* ==== COUNTS-OFF, November 27, 2026: the counts are off the menu system (Reach's rule; NOTES.md, "The counts come off"). ==== */
+/* The Laughs room: the line under its sentence is the two buttons, Laughs and Smiles, with a middle dot between them. */
+.lf-dot { display: inline-block; margin: 0 6px; }
+/* ==========================================================================
+   COLLAGE-WHOLE-2026-11-28 : the Collage page, re-led (paraploo.com/digital), and the page "All the galleries", added to the
+   style sheet above. Nothing above is changed.
+   The Collage page follows the Placings page: the trail, the band of the pages behind a door (.in-band), six kinds as doors in
+   words (the Read page's own doors), six galleries three across, one row (the Placings page's own), the page's own passage on
+   the middle line, one next step. All the galleries: every gallery under its kind, each kind opening with a tile of its name
+   and Reach's line, sized so every row is full. Pictures keep their colour (the grey of the Placings doors is Placings' alone).
+   ========================================================================== */
+:root { --col-seat: rgba(110, 70, 115, 0.07); --col-seat-on: rgba(110, 70, 115, 0.15); }
+html[data-theme="dark"] { --col-seat: rgba(224, 196, 228, 0.05); --col-seat-on: rgba(224, 196, 228, 0.12); }
+/* A picture's seat: three wide by two tall. The picture sits whole inside it, never cut, never past its own dots. */
+/* Upright pictures as well as wide ones: the picture is held inside the seat's own box, centred, so a tall one never stretches it.
+   The preview's script caps every picture at its own dots on the screen it is shown on (fit in nav.js), so the cards carry copies
+   1,000 dots on the long edge: on Reach's screen they fill their seats (seen in his Chrome, November 28). */
+.col-seat { position: relative; display: block; aspect-ratio: 3 / 2; background: var(--col-seat); transition: background-color 0.3s ease; }
+.col-seat img { position: absolute; inset: 0; margin: auto; display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; }
+/* ---------- Six kinds: the Read page's doors in words, three across, twice. Name and line stand on shared rows. ---------- */
+@media (min-width: 641px) {
+  .col-kinds { row-gap: 0; }
+  .col-kinds > li, .col-kinds .lob-door { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+  .col-kinds .lob-what { margin-bottom: 44px; }
+  .col-kinds > li:nth-last-child(-n+3) .lob-what { margin-bottom: 10px; }
+}
+/* ---------- Six galleries to start with: three across, twice. Picture, name, kind and size stand on shared rows. ---------- */
+.col-six { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; padding: 26px var(--pp-edge) 0; }
+.col-set { display: grid; grid-template-rows: subgrid; grid-row: span 4; min-width: 0; color: var(--ink); text-decoration: none; }
+.col-set-name { margin: 18px 0 0; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 26px; line-height: 1.15; color: var(--ink-title, var(--ink)); text-wrap: balance; }
+.col-set-kind { margin: 8px 0 0; font-size: 18px; line-height: 1.45; color: var(--ink); }
+.col-set-size { margin: 6px 0 56px; font-size: 16px; line-height: 1.4; font-weight: 500; color: var(--ink-soft); }
+.col-set:nth-last-child(-n+3) .col-set-size { margin-bottom: 0; }
+.col-set .pp-arr, .col-card .pp-arr { opacity: 0; transform: translateX(-6px); transition: opacity 0.2s ease, transform 0.25s ease; }
+.col-set:hover .pp-arr, .col-set:focus-visible .pp-arr, .col-card:hover .pp-arr, .col-card:focus-visible .pp-arr { opacity: 1; transform: translateX(0); }
+.col-set:hover .col-seat, .col-set:focus-visible .col-seat, .col-card:hover .col-seat, .col-card:focus-visible .col-seat { background-color: var(--col-seat-on); }
+.col-set:focus-visible, .col-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 8px; border-radius: 3px; }
+@media (hover: none) {
+  .col-set .pp-arr { opacity: 1; transform: none; }
+  .col-card .pp-arr { display: none; }
+}
+/* ---------- The page's own passage, on the middle line of the page, with its link ---------- */
+.col-breathe { padding: 0 var(--pp-edge); text-align: center; }
+.col-passage { margin: 0 auto; max-width: 900px; }
+.col-passage p { margin: 0; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: clamp(32px, 3.6vw, 52px); line-height: 1.12; color: var(--ink-title, var(--ink)); text-wrap: balance; }
+.col-breathe .pl-from { margin-top: 28px; }
+.col-breathe .pl-from a:hover, .col-breathe .pl-from a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.col-breathe + .pp-next { margin-top: 128px; }
+/* ---------- All the galleries: one grid to a kind. Its tile takes the columns that make its last row full. ---------- */
+.col-kinds-all { padding-top: 12px; }
+.col-kind { margin: 52px var(--pp-edge) 0; padding-top: 26px; border-top: 1px solid var(--line); scroll-margin-top: 32px; }
+.col-kind:first-child { margin-top: 40px; }
+.col-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; align-items: start; }
+.col-tile { grid-column: span var(--s4); padding: 0 0 44px; min-width: 0; }
+.col-kind-name { margin: 0; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 30px; line-height: 1.12; color: var(--ink-title, var(--ink)); text-wrap: balance; scroll-margin-top: 32px; }
+.col-kind-line { margin: 12px 0 0; max-width: 36em; font-size: 18px; line-height: 1.55; color: var(--ink); text-wrap: pretty; }
+.col-card { display: flex; flex-direction: column; min-width: 0; padding-bottom: 44px; color: var(--ink); text-decoration: none; }
+.col-name { display: block; min-height: 2.6em; margin-top: 14px; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.3; color: var(--ink-title, var(--ink)); }
+.col-small { display: block; margin-top: 4px; font-size: 16px; line-height: 1.4; font-weight: 500; color: var(--ink-soft); }
+.col-kinds-all + .pp-next { margin-top: 56px; }
+/* Six kinds, two across where three would squeeze the longest names ("Kaleidoscopic") past their column */
+@media (min-width: 641px) and (max-width: 900px) {
+  .col-kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .col-kinds > li:nth-last-child(-n+3) .lob-what { margin-bottom: 44px; }
+  .col-kinds > li:nth-last-child(-n+2) .lob-what { margin-bottom: 10px; }
+}
+@media (max-width: 1100px) {
+  .col-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .col-tile { grid-column: span var(--s3); }
+}
+@media (max-width: 1000px) {
+  .col-six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .col-set:nth-last-child(-n+3) .col-set-size { margin-bottom: 56px; }
+  .col-set:nth-last-child(-n+2) .col-set-size { margin-bottom: 0; }
+}
+@media (max-width: 800px) {
+  .col-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+  .col-tile { grid-column: span var(--s2); }
+}
+/* Phones: one gallery to a row, its picture at the left, as the Look page's doors stand on a phone */
+@media (max-width: 640px) {
+  .col-six { grid-template-columns: minmax(0, 1fr); padding-top: 18px; }
+  .col-set-name { font-size: 24px; margin-top: 14px; }
+  .col-set-size, .col-set:nth-last-child(-n+2) .col-set-size { margin-bottom: 40px; }
+  .col-set:last-child .col-set-size { margin-bottom: 0; }
+  .col-passage p { font-size: 30px; }
+  .col-breathe + .pp-next { margin-top: 88px; }
+  .col-kind { margin-top: 40px; padding-top: 20px; }
+  .col-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .col-tile { grid-column: auto; padding-bottom: 12px; }
+  .col-kind-name { font-size: 26px; }
+  .col-card { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 16px; align-content: start; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .col-card:last-child { border-bottom: 0; }
+  .col-card .col-seat { grid-row: span 2; }
+  .col-name { min-height: 0; margin-top: 0; font-size: 18px; }
+  .col-small { margin-top: 2px; align-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .col-seat, .col-set .pp-arr, .col-card .pp-arr { transition: none !important; }
+  .col-set .pp-arr, .col-card .pp-arr { transform: none !important; }
+}
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .col-seat, html.pp-still.col-seat, html.pp-still .col-set .pp-arr, html.pp-still.col-set .pp-arr, html.pp-still .col-card .pp-arr, html.pp-still.col-card .pp-arr { transition: none !important; }
+html.pp-still .col-set .pp-arr, html.pp-still.col-set .pp-arr, html.pp-still .col-card .pp-arr, html.pp-still.col-card .pp-arr { transform: none !important; }
+
+html.pp-still .col-seat, html.pp-still .col-set .pp-arr, html.pp-still .col-card .pp-arr { transition: none !important; }
+html.pp-still .col-set .pp-arr, html.pp-still .col-card .pp-arr { transform: none !important; }
+/* ==========================================================================
+   EVERY-ROOM-WHOLE-2026-11-28: the page Every room (/every-room). The directory that leaves the footer, on a page of its own.
+   Its band is the lobbies' own (.lob-band). Each section opens as a header panel does (.pn-top): the word large at the left,
+   its plain line at the right. The headings keep the directory footer's own colours and faces (the live nav.css, "the footer
+   as Reach set it"); the names keep its 17 pixels at weight 500 in full Ink. Under each word the names fall in even columns
+   that end level: five across, four under 1,200 pixels, three under 900; on a phone one under another.
+   ========================================================================== */
+.er { padding: 0 var(--pp-edge); }
+.er a { color: inherit; text-decoration: none; }
+.er-sec { margin-top: 64px; padding-top: 26px; border-top: 1px solid var(--line); }
+.er-sec:first-child { margin-top: 56px; }
+/* the first layer: the word, which opens its page, and its plain line */
+.er-top { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 40px; margin: 0 0 26px; }
+.er-word { margin: 0; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 44px; line-height: 1.05; color: var(--ink-title, var(--ink)); }
+.er-word a { white-space: nowrap; }
+.er-line { margin: 0; max-width: 34em; font-size: 18px; font-weight: 500; line-height: 1.35; color: var(--ink); text-align: right; }
+/* the second layer, inside Look and Listen: the door's plain word, with the room it names beside it */
+.er-sub + .er-sub, .er-sub + .er-pair { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); }
+.er-sub-name { margin: 0 0 16px; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 30px; line-height: 1.12; color: var(--ink-title, var(--ink)); }
+.er-room { margin-left: 14px; font-family: 'Inter', sans-serif; font-stretch: normal; letter-spacing: normal; font-size: 18px; font-weight: 500; color: var(--ink-soft); white-space: nowrap; }
+.er-pair { display: grid; grid-template-columns: repeat(var(--er-n), minmax(0, 1fr)); column-gap: 32px; }
+.er-pair .er-sub:first-child { grid-column: span 2; }
+.er-pair .er-sub:last-child { grid-column: span calc(var(--er-n) - 2); }
+.er-pair .er-sub { margin: 0; padding: 0; border: 0; }
+.er-pair .er-sub-name { margin: 0; }
+/* the ways in that stand first, each with its arrow, as the footer's leads */
+.er-leads { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 32px; }
+.er-lead, .er-h { font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 20px; line-height: 1.3; }
+.er-lead { display: inline-block; padding: 4px 0; }
+.er-keep { white-space: nowrap; }
+/* the groups and their names */
+.er-h { margin: 0 0 6px; }
+.er-list { list-style: none; margin: 0; padding: 0; }
+.er-list li { margin: 0; }
+.er-list a { display: inline-block; font-size: 17px; font-weight: 500; line-height: 1.8; color: var(--ink); }
+.er-gname { margin: 4px 0 2px; font-size: 17px; font-weight: 600; line-height: 1.5; color: var(--ink); }
+.er-group + .er-group { margin-top: 14px; }
+.er-rooms-list { margin-top: 14px; }
+.er-begin { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; margin: 0 0 22px; }
+.er-begin .er-h { margin: 0; }
+.er-row { display: flex; flex-wrap: wrap; column-gap: 28px; }
+/* even columns that end level, in the footer's order, top to bottom and then across. A group of six names or fewer stays whole.
+   A longer one may part between its names, as a printed directory does: its heading keeps its first three names with it, and a
+   part never carries fewer than three. The Book may part between its four doors and its six rooms; Essays between its groups.
+   The sets run on freely, name by name. */
+:root { --er-n: 5; }
+.er-cols { column-count: var(--er-n); column-gap: 32px; }
+.er-block, .er-group { break-inside: avoid; }
+.er-block { padding-bottom: 26px; }
+.er-block.er-long, .er-group.er-long { break-inside: auto; }
+.er-h, .er-gname { break-after: avoid; }
+.er-list li { break-inside: avoid; }
+.er-list li.er-k { break-after: avoid; }
+.er-list li.er-j { break-before: avoid; }
+.er-long > .er-list:not(.er-rooms-list) { break-inside: auto; }
+.er-rooms-list { break-inside: avoid; }
+/* Drawings: each group is one of Marks' sets in its own colour, so it stays whole, one to a column, as in the footer */
+.er-cols-marks .er-block.er-long { break-inside: avoid; }
+.er-flow .er-list li { break-inside: avoid; }
+.er-flow { padding-bottom: 8px; }
+/* the footer's colours: Writings wine; Marks in its five deep colours; Placings umber; Collage in full Ink at 21 pixels */
+.er-read .er-h, .er-read .er-lead { color: var(--df-writings); }
+.er-look .er-lead { color: var(--df-marks); }
+#er-sub-placings ~ .er-leads .er-lead { color: var(--df-placings); }
+#er-sub-collage ~ .er-leads .er-lead { color: var(--df-collage); }
+.er-cols-marks .er-h { color: var(--df-marks); }
+.er-grp-fast-thin-dues .er-h { color: var(--df-ocean); }
+.er-grp-pages-for-baby-divine .er-h { color: var(--df-plum); }
+.er-grp-gog-guldah-variations .er-h { color: var(--df-ochre); }
+.er-grp-smooth-beh-laye .er-h { color: var(--df-olive); }
+.er-grp-handwritten .er-h { color: var(--df-terracotta); }
+.er-cols-collage .er-h { color: var(--ink); font-size: 21px; }
+.er-cols-collage .er-more a { font-weight: 600; }
+/* Listen: its three doors side by side */
+.er-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+.er-three .er-sub { margin: 0; padding: 0; border: 0; }
+.er-say { margin: 0 0 6px; font-size: 17px; font-weight: 500; line-height: 1.6; color: var(--ink); }
+/* Tour, Art and Ways In: twelve each, on one grid, four across (three, two on a phone), so every row is full */
+.er-tours, .er-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 32px; }
+.er-grid { row-gap: 12px; }
+.er-tours a { display: block; }
+.er-tour-name { display: block; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 22px; line-height: 1.18; color: var(--ink-title, var(--ink)); text-wrap: balance; }
+.er-tour-time { display: block; margin-top: 5px; font-size: 16px; font-weight: 500; line-height: 1.4; color: var(--ink-soft); }
+/* Art and Ways In: their words in one line, as the footer's Art row */
+.er-words:not(.er-grid) { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: 40px; row-gap: 10px; }
+.er-words a { font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 22px; line-height: 1.3; color: var(--ink-title, var(--ink)); display: inline-block; }
+.er-word-plain { color: var(--ink-title, var(--ink)); }
+/* the six side rooms, bare, as in the footer; After Dark's line by day */
+.er-five-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: baseline; column-gap: 32px; row-gap: 14px; }
+.er-five-list a { font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 24px; line-height: 1.3; color: var(--ink-title, var(--ink)); }
+.er-five-night { display: flex; flex-direction: column; }
+.er-five-shut { margin-top: 4px; font-size: 16px; font-weight: 500; line-height: 1.5; color: var(--ink-soft); }
+html[data-night="open"] .er-five-shut { display: none; }
+.er-five { padding-top: 34px; }
+/* pointed at: a thin underline, and an arrow slides */
+@media (hover: hover) {
+  .er a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .er-word a:hover { text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .er-five-list a:hover, .er-words a:hover { text-underline-offset: 5px; }
+}
+.er a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 3px; }
+.er-read + .pp-next, .er + .pp-next { margin-top: 88px; }
+@media (max-width: 1199px) {
+  :root { --er-n: 4; }
+  .er-cols { column-gap: 24px; }
+  .er-tours, .er-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 899px) {
+  :root { --er-n: 3; }
+  .er-five-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .er-line { text-align: left; }
+}
+@media (max-width: 640px) {
+  .er-sec { margin-top: 44px; padding-top: 20px; }
+  .er-sec:first-child { margin-top: 32px; }
+  .er-word { font-size: 36px; }
+  .er-top { margin-bottom: 18px; }
+  .er-sub-name { font-size: 26px; }
+  .er-room { display: block; margin: 4px 0 0; }
+  :root { --er-n: 2; }
+  /* a phone: the groups one under another, so no column runs taller than the screen and sends the reader back up; the sets
+     two across, read row by row */
+  .er-cols { column-count: 1; }
+  .er-flow { column-count: auto; }
+  .er-flow .er-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .er-three { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .er-pair { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .er-pair .er-sub:first-child, .er-pair .er-sub:last-child { grid-column: auto; }
+  .er-tours, .er-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .er-tour-name { font-size: 20px; }
+  .er-words a { font-size: 20px; }
+  .er-five-list { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+  .er-five-list a { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .er .pp-arr { transition: none !important; }
+}
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .er .pp-arr, html.pp-still.er .pp-arr { transition: none !important; }
+
+html.pp-still .er .pp-arr { transition: none !important; transform: none !important; }
+
+/* The one next step when it is a button (Tour's "Find"), in the look of the next step's link (the previews' own rule) */
+.pp-next button { font: inherit; border: 0; background: none; padding: 0; cursor: pointer; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: clamp(40px, 5.4vw, 68px); line-height: 1.1; color: var(--ink-title, var(--ink)); }
+
+/* Read, Brought Back Up ...: a writing's first line stands under its name in at most two lines, as the Writings page's row held it to one */
+#rd-again-list .lob-what { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }

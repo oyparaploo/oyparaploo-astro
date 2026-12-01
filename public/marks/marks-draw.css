@@ -1,12 +1,34 @@
-/* The Marks page's opening drawing draws itself (preview, October 29, 2026). The drawing keeps its place, its
-   size and its stickiness exactly as live; a frame hugs the picture so the pen's canvas lies exactly over it.
-   The pen takes the place of the drawing's rise, so the page still moves only once. */
+/* The Marks page's opening drawing (preview, October 29, 2026; the watch link, Reach, November 17, 2026, built in
+   SITE-ORDER\NEXT-BUILD-2026-11-19). The drawing keeps its place, its size and its stickiness exactly as live; a frame
+   hugs the picture so the pen's canvas lies exactly over it. It shows finished on every visit; it draws only when the
+   line under it is pressed. */
 .open-pic .draws-frame { position: relative; display: block; width: fit-content; max-width: 100%; }
 .open-pic .draws-pic { display: block; }
 .draws-pen { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
-/* The paper stays hidden until the pen begins, then fades in over three-tenths of a second as the first
-   strokes start (Reach, October 29, 2026), so no white box shows in Dark while the page waits. */
+/* Pressed, the white paper fades in over the finished picture in three-tenths of a second, and the pen begins. */
 .draws-pen { opacity: 0; transition: opacity 0.3s ease; }
 .draws-drawing .draws-pen { opacity: 1; }
-.draws-waiting .draws-pic, .draws-drawing .draws-pic { visibility: hidden; }
+/* While the pen draws, pressing the drawing finishes it. */
+.draws-drawing .draws-frame { cursor: pointer; }
 @media (max-width: 799px) { .open-pic .draws-frame { width: 100%; } }
+
+/* The line under the drawing, in the type of the list on the left (.open-sentence: Archivo 600, 112%, 20 pixels). */
+.draws-watch-line {
+  margin: 14px 0 0;
+  font-family: 'Archivo', sans-serif; font-weight: 500; font-stretch: 112%;
+  font-size: 20px; line-height: 1.5; letter-spacing: var(--cut-spacing);
+}
+.draws-watch {
+  font: inherit; color: var(--ink); background: none; border: 0; border-radius: 0;
+  margin: 0; padding: 7px 0; min-height: 44px; text-align: left; cursor: pointer;
+  text-decoration: none;
+}
+.draws-watch:hover, .draws-watch:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.draws-watch:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (max-width: 799px) { .draws-watch-line { margin-top: 10px; line-height: 1.45; } }
+/* Still on, or less motion asked for: the line is hidden and nothing moves. */
+@media (prefers-reduced-motion: reduce) { .draws-watch-line { display: none !important; } }
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .draws-watch-line, html.pp-still.draws-watch-line { display: none !important; }
+
+html.pp-still .draws-watch-line { display: none !important; }
