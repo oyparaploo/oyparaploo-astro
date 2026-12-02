@@ -1,0 +1,66 @@
+/* ==========================================================================
+   COMING SOON (paraploo.com/coming-soon) and its door on Look. Made whole December 1, 2026, as
+   HTML DOCS\PREVIEWS\COMING-SOON-WHOLE-2026-12-01, from the project record claude/COMING-SOON-CONFIRMED-2026-12-01.md.
+   The words are Reach's, set in by script from SITE-ORDER\COMING-SOON-BUILD\WRITING-SOURCE\Coming soon.txt, never retyped.
+   Reach, December 1, 2026, on the first showing: "Electric blue color should only be used as a small thin accent."
+   So the blue is only a short thin line under the heading and the thin rim of the hole on Look's door.
+   Reach, December 1, 2026, on the second showing: "Let's put the blue underline underneath > oo": the line stands under
+   the two o's of "soon", as wide as they are; then "I prefer the thinner blue line": 2 pixels, as thin as the door's rim.
+   The header, the trail and the footer follow Light and Dark as on every page. The noir space is a band taken from the
+   writing's own words ("a Noir light and shadows space"), the same in both, its words at 7 to 1 or better in both:
+   Ink on dark (#e8e0d6 Light, #bcb3a3 Dark) on #0a0d18 is 14.8 and 9.3 to 1.
+   The electric blue #2e5bff is never a word's colour; as a line under the oo and as the door's rim it stands 3.7 to 1 on the noir and on the dark ground,
+   4.8 to 1 on the light ground, the same in both.
+   ========================================================================== */
+:root { --cs-blue: #2e5bff; --cs-noir: #0a0d18; }
+
+/* ---------- The page ---------- */
+.cs-noir { background: var(--cs-noir); color: var(--ink-on-dark); margin-top: 12px; padding: 128px var(--pp-edge) 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; align-items: start; }
+.cs-head { grid-column: 1; grid-row: 1; }
+.cs-head h1 { margin: 0 0 0 -0.03em; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: 0.01em;
+  font-size: clamp(48px, 6.6vw, 104px); line-height: 0.96; color: var(--ink-on-dark); }
+/* Tonality (Reach, December 1, 2026). Fills inside the letters were tried and turned down ("ugly tones", "a terrible texture", a
+   soft warm fade that looked "flat ... and generic"); then "Heavy but also fine." gave "Coming" thin and "soon" heavy; then "Let's try
+   making everything that thinner typeface, and for the double-letter O, use the next weight up from the thin typeface, bolder", and
+   "make it one step up bolder so that it's noticeable": the whole heading is Archivo's thin cut (200), the two o's 400, the thin blue
+   line under them. Then: "The word 'soon' doesn't have to be brighter; change it to the color of everything else and then make
+   everything else a touch brighter." So the heading is one warm grey, a touch brighter than "Coming" was: Light #c8bdab, 10.4 to 1;
+   Dark #b3a997, 8.3 to 1, on the noir. An exception to "headings stay Archivo 600", for this page only, Reach's to rule. */
+:root { --cs-head: #c8bdab; }
+html[data-theme="dark"] { --cs-head: #b3a997; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { --cs-head: #b3a997; } }
+.cs-head h1 { font-weight: 200; color: var(--cs-head); }
+.cs-head h1 .cs-oo { font-weight: 400; }
+.cs-oo { position: relative; }
+.cs-oo::after { content: ""; position: absolute; left: 0.05em; right: 0.05em; top: calc(100% - 0.07em); height: 2px;
+  background: var(--cs-blue); }
+.cs-words { grid-column: 2; grid-row: 1; max-width: 750px; margin: 0; padding: 0 0 0 28px; border-left: 1px solid rgba(var(--ink-on-dark-rgb), 0.38);
+  font-family: 'Inter', sans-serif; font-weight: 400; font-size: clamp(22px, 2vw, 29px); line-height: 1.58; letter-spacing: normal;
+  color: var(--ink-on-dark); }
+.cs-noir .pp-next { grid-column: 1 / -1; margin: 136px 0 0; padding: 26px 0 104px; border-top: 1px solid rgba(var(--ink-on-dark-rgb), 0.3); }
+.cs-noir .pp-next-small, .cs-noir .pp-next a { color: var(--ink-on-dark); letter-spacing: 0.01em; }
+.cs-noir .pp-next-small { letter-spacing: normal; }
+.cs-noir .pp-next a:focus-visible { outline: 2px solid var(--ink-on-dark); outline-offset: 6px; border-radius: 3px; }
+
+@media (max-width: 900px) {
+  .cs-noir { grid-template-columns: minmax(0, 1fr); padding-top: 96px; }
+  .cs-head { grid-row: auto; }
+  .cs-words { grid-column: 1; grid-row: auto; margin-top: 72px; }
+}
+@media (max-width: 640px) {
+  .cs-noir { padding-top: 72px; }
+  .cs-words { margin-top: 48px; padding-left: 18px; font-size: 20px; line-height: 1.6; }
+  .cs-noir .pp-next { margin-top: 88px; padding-bottom: 64px; }
+}
+
+/* ---------- The door on Look: a round hole onto the noir space, its rim a thin line of the blue ---------- */
+.lob-hole { display: block; box-sizing: border-box; height: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--cs-noir);
+  border: 2px solid var(--cs-blue); }
+.lob-doors-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lob-doors-6.lob-has-glimpse > li { padding-bottom: 56px; }
+@media (max-width: 640px) {
+  .lob-doors-6 { grid-template-columns: minmax(0, 1fr); }
+  .lob-doors-6.lob-has-glimpse > li { padding-bottom: 14px; }
+  .lob-hole { width: 104px; height: 104px; }
+}
