@@ -22,3 +22,8 @@
 .cmp-kind { margin-left: 10px; font-size: 16px; color: var(--ink-soft, #555); }
 .cmp-kind::before { content: "\00B7"; margin-right: 10px; }
 .cmp-credit { max-width: 40em; line-height: 1.5; }
+
+/* harmony 11: on phones these links are 44 pixels tall to the finger, with a little room between; nothing changes on a computer */
+@media (max-width: 600px) {
+  .cmp-list a { display: inline-flex; align-items: center; min-height: 44px; } .cmp-list li { margin-bottom: 6px; }
+}

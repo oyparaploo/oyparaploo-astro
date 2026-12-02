@@ -205,3 +205,35 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* ==========================================================================
+   ONE LINE A WEEK ... (ONE-LINE-A-WEEK-WHOLE-2026-11-27, ruled perfect November 27, 2026). The band is written into the footer
+   of every page; here the press hands the address straight from the browser to Kit, the form's own address, and the box and
+   the button give way to one sentence, the place keeping its height. A wrong address gets the quiet line under the box.
+   ========================================================================== */
+(function () {
+  var W = {"after": "Look for one letter from Paraploo, say yes in it, and the lines begin.", "check": "Please check the address."};
+  function start() {
+    var row = document.querySelector('.pp-foot .pp-weekly');
+    if (!row || row.getAttribute('data-ready')) return;
+    row.setAttribute('data-ready', '1');
+    var turn = row.querySelector('.pp-weekly-turn'), form = row.querySelector('.pp-weekly-form');
+    var box = row.querySelector('.pp-weekly-box'), note = row.querySelector('.pp-weekly-note');
+    function after() {
+      turn.style.minHeight = turn.offsetHeight + 'px';
+      turn.innerHTML = '<p class="pp-weekly-after" role="status" tabindex="-1"></p>';
+      turn.firstChild.textContent = W.after;
+      turn.firstChild.focus({ preventScroll: true });
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var a = box.value.replace(/^\s+|\s+$/g, '');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a)) { note.textContent = W.check; box.setAttribute('aria-invalid', 'true'); box.focus(); return; }
+      var body = new FormData(); body.append('email_address', a);
+      if (window.fetch) fetch(form.getAttribute('action'), { method: 'POST', body: body, mode: 'no-cors', credentials: 'omit' }).then(after, function () { form.submit(); });
+      else form.submit();
+    });
+    box.addEventListener('input', function () { if (note.textContent) { note.textContent = ''; box.removeAttribute('aria-invalid'); } });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();

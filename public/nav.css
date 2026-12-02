@@ -200,3 +200,40 @@ html.pp-still .pp-head, html.pp-still .pp-line, html.pp-still .pp-arr, html.pp-s
 html.pp-still .find.is-open { animation: none; }
 html.pp-still .pp-arr, html.pp-still a:hover .pp-arr { transform: none !important; }
 @media print { .pp-head, .pp-foot, .find, .pp-veil, .pp-note, .pp-skip { display: none !important; } }
+
+/* ==========================================================================
+   ONE LINE A WEEK ... (ONE-LINE-A-WEEK-WHOLE-2026-11-27, ruled perfect November 27, 2026), the first band of the short footer.
+   The heading in the footer's own heading face; the sentence in the footer's own text; the box 44 pixels tall with 18-pixel type;
+   the button the site's button. After the press the box and the button give way to one sentence, the place keeping its height.
+   Phones under 600 pixels: the box runs the full width, the button under it. Nothing pops up, nothing moves, no counts.
+   ========================================================================== */
+.pp-weekly { display: block; }
+.pp-weekly-h { margin: 0 0 12px; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 32px; line-height: 1.2; color: var(--ink-title, var(--ink)); }
+.pp-weekly-line { margin: 0 0 20px; max-width: 640px; font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 500; line-height: 1.6; letter-spacing: normal; color: var(--ink); }
+.pp-weekly-form { display: flex; align-items: stretch; gap: 12px; margin: 0; max-width: 560px; }
+.pp-weekly-box { flex: 1 1 auto; min-width: 0; box-sizing: border-box; height: 44px; margin: 0; padding: 0 14px; font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 500; line-height: 1.2; letter-spacing: normal; color: var(--ink); background: transparent; border: 1px solid var(--ink); border-radius: 5px; -webkit-appearance: none; appearance: none; }
+.pp-weekly-box::placeholder { color: var(--ink-soft); opacity: 1; }
+.pp-weekly-box:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.pp-weekly-box:-webkit-autofill, .pp-weekly-box:-webkit-autofill:hover, .pp-weekly-box:-webkit-autofill:focus { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); box-shadow: 0 0 0 100px var(--ground) inset; }
+.pp-weekly-send { flex: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 44px; margin: 0; padding: 8px 18px; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.2; letter-spacing: normal; white-space: nowrap; background: transparent; color: var(--ink); border: 1px solid var(--ink); border-radius: 5px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 0.3s ease, color 0.3s ease; }
+.pp-weekly-send:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) { .pp-weekly-send:hover { background: var(--ink); color: var(--ground); } }
+@media (hover: none) { .pp-weekly-send:active { background: var(--ink); color: var(--ground); } }
+.pp-weekly-note { margin: 10px 0 0; font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 500; line-height: 1.45; letter-spacing: normal; color: var(--ink); }
+.pp-weekly-note:empty { display: none; }
+.pp-weekly-turn { display: flex; flex-direction: column; justify-content: center; }
+.pp-weekly-after { margin: 0; max-width: 640px; font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 500; line-height: 1.5; letter-spacing: normal; color: var(--ink); }
+.pp-weekly-after:focus { outline: none; }
+.pp-weekly-vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 640px) { .pp-weekly-h { font-size: 28px; } }
+@media (max-width: 599px) {
+  .pp-weekly-form { flex-direction: column; max-width: none; }
+  .pp-weekly-box { flex: none; width: 100%; }
+  .pp-weekly-send { width: 100%; }
+  .pp-weekly-turn { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .pp-weekly-send { transition: none; } }
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .pp-weekly-send, html.pp-still.pp-weekly-send { transition: none; }
+
+html.pp-still .pp-weekly-send { transition: none; }

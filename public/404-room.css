@@ -166,3 +166,8 @@ html.pp-still .nf-js .nf-will, html.pp-still.nf-js .nf-will { opacity: 1; transf
 html.pp-still .nf-arr, html.pp-still.nf-arr, html.pp-still .nf-arr-back, html.pp-still.nf-arr-back, html.pp-still .nf-btn, html.pp-still.nf-btn { transition: none !important; }
 html.pp-still .nf-room a:hover .nf-arr, html.pp-still.nf-room a:hover .nf-arr, html.pp-still .nf-room a:focus-visible .nf-arr, html.pp-still.nf-room a:focus-visible .nf-arr, html.pp-still .nf-room a:active .nf-arr, html.pp-still.nf-room a:active .nf-arr, html.pp-still .nf-room a:hover .nf-arr-back, html.pp-still.nf-room a:hover .nf-arr-back, html.pp-still .nf-room a:focus-visible .nf-arr-back, html.pp-still.nf-room a:focus-visible .nf-arr-back { transform: none; }
 
+/* harmony 49: the page-not-found sign shows in Dark as well as Light (it stays as drawn, capitals and all) */
+html[data-theme="dark"] .nf-room .pp-sign.pp-light-only { display: flex !important; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .nf-room .pp-sign.pp-light-only { display: flex !important; }
+}

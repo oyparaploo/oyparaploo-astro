@@ -148,3 +148,8 @@ html[data-theme="light"] .silence { --on-dark: var(--dk-ink, #e8e0d6); --ink: va
   html:not([data-theme="dark"]) .stand { --on-dark: var(--hand-black, #111111); --ink: var(--hand-black, #111111); --ink-title: var(--title-light); --night: #f7f5f2; --ground: #f7f5f2; --hair: rgba(17, 17, 17, 0.32); background: #f7f5f2; color: var(--hand-black, #111); --cut-spacing: -0.01em; }
   html:not([data-theme="dark"]) .silence { --on-dark: var(--dk-ink, #e8e0d6); --ink: var(--dk-ink, #e8e0d6); --ink-title: initial; color: var(--dk-ink, #e8e0d6); }
 }
+
+/* harmony 11: on phones these links are 44 pixels tall to the finger, with a little room between; nothing changes on a computer */
+@media (max-width: 600px) {
+  .room-foot a, figcaption a { display: inline-flex; align-items: center; min-height: 44px; } .room-foot { row-gap: 8px; }
+}

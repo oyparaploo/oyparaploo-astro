@@ -92,3 +92,17 @@
     .plate-label{font-size:16px;}
   }
 
+/* harmony 1: the History page in Light: the big year and the title in the title ink, the picture numbers and the three end links in the house ink. Dark keeps its own light words. */
+html[data-theme="light"] .page-year, html[data-theme="light"] .page-title { color: var(--ink-title, var(--ink)); }
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) .page-year, html:not([data-theme="dark"]) .page-title { color: var(--ink-title, var(--ink)); }
+}
+html[data-theme="light"] .plate-label, html[data-theme="light"] .plate-label a { color: var(--ink); }
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) .plate-label, html:not([data-theme="dark"]) .plate-label a { color: var(--ink); }
+}
+
+/* harmony 11: on phones these links are 44 pixels tall to the finger, with a little room between; nothing changes on a computer */
+@media (max-width: 600px) {
+  .plate-label a { display: inline-flex; align-items: center; min-height: 44px; }
+}

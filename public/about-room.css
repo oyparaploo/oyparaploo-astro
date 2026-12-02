@@ -303,3 +303,11 @@ html[data-theme="dark"][data-theme] .ab-close { background-color: color-mix(in s
 @media (prefers-color-scheme: dark) {
   html:root:not([data-theme="light"]) .ab-close { background-color: color-mix(in srgb, var(--band-d) 90.5%, black); }
 }
+
+/* harmony 8: the house grounds of the writing pages: cream in Light, warm dark in Dark (var(--ground), the house Brown); the room's layout unchanged */
+html:root:root .about-room { background: var(--ground); }
+
+/* harmony 11: on phones these links are 44 pixels tall to the finger, with a little room between; nothing changes on a computer */
+@media (max-width: 600px) {
+  .ab-num, .ab-door, .ab-from a { display: inline-flex; align-items: center; min-height: 44px; }
+}

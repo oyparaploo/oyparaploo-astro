@@ -21,7 +21,7 @@
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var current = null;
 
-  function count(n) { return n + (n === 1 ? ' gallery' : ' galleries'); }
+  function count(n) { return n + (n === 1 ? ' set' : ' sets'); }
 
   function show(id, opts) {
     var w = byId[id];

@@ -6,7 +6,7 @@
     var h = document.documentElement;
     if (h.getAttribute('data-ground')) return;
     var p = location.pathname;
-    h.setAttribute('data-ground', /^\/(marks|sumi)(\/|\.html|$)/.test(p) ? 'a' : /^\/physical(\/|\.html|$)/.test(p) ? 'c' : /^\/(digital|loves)(\/|\.html|$)/.test(p) ? 'b' : 'd');
+    h.setAttribute('data-ground', /^\/(marks|sumi)(\/|\.html|$)|^\/words\/hand-writings(\/|\.html|$)/.test(p) ? 'a' : /^\/physical(\/|\.html|$)/.test(p) ? 'c' : /^\/(digital|loves)(\/|\.html|$)|^\/about\/(a-family|bomayka-identity|brrd-roots)\//.test(p) ? 'b' : 'd');
   })();
   // The eighteenth cleanup, item 48 (Reach, October 29, 2026): Light and Dark only. Until one is pressed the page
   // follows the visitor's own screen (no data-theme), and the button that matches what shows is marked; an old saved

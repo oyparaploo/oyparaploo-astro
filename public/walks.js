@@ -48,8 +48,8 @@
       '<span class="r-arrow" aria-hidden="true">&rarr;</span></a></li>';
   }).join('');
   var walkRows = function (band) {
-    return '<nav class="wf-band wf-walk" style="--b:' + band + '" aria-label="' + esc(W.name) + ', the whole walk"><div class="wf-in">' +
-      '<p class="wf-label">The whole walk</p><ol class="wf-rows">' + rows + '</ol></div></nav>';
+    return '<nav class="wf-band wf-walk" style="--b:' + band + '" aria-label="' + esc(W.name) + ', the whole tour"><div class="wf-in">' +
+      '<p class="wf-label">The whole tour</p><ol class="wf-rows">' + rows + '</ol></div></nav>';
   };
 
   if (!last) {
@@ -77,7 +77,7 @@
       '<h2 class="wf-gift-title">Before you go</h2>' +
       '<details class="wf-fold"><summary class="wbtn"><span class="wf-open">Open it</span><span class="wf-close">Close it</span></summary>' +
       '<div class="wf-gift-body">' + body + '</div></details>' +
-      '<p class="wf-back"><a class="w-arrow" href="' + url(D.walksHref) + '">Back to the walks ' + ARR + '</a></p></div></div>');
+      '<p class="wf-back"><a class="w-arrow" href="' + url(D.walksHref) + '">Back to the tours ' + ARR + '</a></p></div></div>');
     html.style.setProperty('--walk-last', sh[11]);
   }
   out.push('</section>');

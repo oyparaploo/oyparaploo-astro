@@ -471,3 +471,9 @@ html.ps-large .wall .tile img { width: 100%; }
   html.ps-small .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; row-gap: 32px; }
 }
 /* ---------- end of THE CHANGE ---------- */
+
+/* harmony 3: in Dark the grey title band of a Marks wall takes the dark partner the Marks room's own bands wear (#292929), its words Ink's dark value */
+html[data-theme="dark"] .page-top.band[style*="--band:#c8c8c8"] { background: #292929; --band-ink: var(--ink); color: var(--ink); --cut-spacing: 0.01em; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .page-top.band[style*="--band:#c8c8c8"] { background: #292929; --band-ink: var(--ink); color: var(--ink); --cut-spacing: 0.01em; }
+}

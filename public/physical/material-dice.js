@@ -66,7 +66,7 @@
   function setWord(el, w) {
     el.setAttribute('href', '#' + w.id);
     el.setAttribute('data-word', w.id);
-    el.setAttribute('aria-label', w.word + ': every gallery that holds it, further down');
+    el.setAttribute('aria-label', w.word + ': every set that holds it, further down');
     el.querySelector('.md-word-in').textContent = w.word;
   }
 
@@ -81,7 +81,7 @@
       pic.setAttribute('src', g.src);
       if (g.srcset) pic.setAttribute('srcset', g.srcset); else pic.removeAttribute('srcset');
       pic.setAttribute('width', g.w); pic.setAttribute('height', g.h);
-      pic.setAttribute('alt', 'A photograph from ' + g.name + ', a Placings gallery');
+      pic.setAttribute('alt', 'A photograph from ' + g.name + ', a Placings set');
       if (moving && !calm()) {
         pic.classList.add('is-coming');
         void pic.offsetWidth;
