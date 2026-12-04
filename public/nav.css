@@ -47,7 +47,8 @@ a:hover > .pp-arr, a:hover .pp-arr, button:hover .pp-arr { transform: translateX
 .pp-trail li { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; margin: 0; padding: 0; }
 .pp-trail li + li::before { content: "\203A"; color: var(--ink-faint); font-size: 18px; line-height: 1; }
 .pp-trail a { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; }
-.pp-trail a:hover, .pp-trail a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.pp-trail a:hover { color: var(--ink); }  /* no underline when pointed at (Reach, December 4, 2026: "Most people know you can click on a breadcrumb") */
+.pp-trail a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .pp-trail a:visited { color: var(--ink); }
 .pp-trail [aria-current] { color: var(--ink-soft); }
 /* One next step, where a page below a lobby has none (nav_trails.py): the words ruled on Every room and the lobby pages. */

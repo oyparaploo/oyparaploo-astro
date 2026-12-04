@@ -120,8 +120,6 @@
       var still = h.classList.contains('pp-still');
       if (still === wasStill) return;
       wasStill = still;
-      var topStrip = document.querySelector('.theme-strip');   // THE TOP STRIP COMES BACK: on screen, still.js shows the notice under it
-      if (topStrip && topStrip.getBoundingClientRect().bottom > 0) return;
       note.innerHTML = still ? D.stillOn : D.stillOff;
       note.classList.add('is-on');
       if (noteTimer) clearTimeout(noteTimer);

@@ -1,22 +1,33 @@
-/* The pinned photograph on Placings set pages (preview SET-PINNED-WHOLE-2026-11-13; piece 7 of
-   claude/TWO-INFLUENCES-PLAN-2026-11-13.md, from Surface magazine; spec confirmed November 13, 2026).
-   Screens 1,024 pixels wide and wider: below the fact and the button, two halves. Left, one photograph whole, never
-   cropped, pinned under the header while the page scrolls, its catalogue number under it. Right, the set's
-   photographs three across. Narrower screens and phones: the large photograph is hidden and today's page is unchanged.
-   The arrival photograph, its band and sentence, the page's own colour, the fact, the button and the Next line are untouched. */
+/* The pinned picture on every gallery page outside Marks (SITE-ORDER\GALLERY-PINNED-BUILD, December 4, 2026; first on
+   Placings as SET-PINNED-WHOLE-2026-11-13, from Surface magazine; the whole page ruled by Reach December 4, 2026 as it
+   stands in HTML DOCS\PREVIEWS\GALLERY-PINNED-GRAY-WHOLE-2026-12-04).
+   Screens 1,024 pixels wide and wider: nothing above the pictures but the date strip, the header and the path (the
+   arrival picture, the title and sentence over it, the fact line and the "See them one at a time" button are hidden;
+   the title stays in the page for search and screen readers). Left, one picture whole, never cropped, pinned under the
+   header while the page scrolls; under it a small Slideshow button at the left and its catalogue number at the right,
+   both in Soft ink. Right, the gallery's pictures four across, 12 pixels apart, no names, no mark on the one showing.
+   Gray squares only when the pictures are not all one shape. On arrival every picture comes in black and white, holds
+   half a second, and turns to colour over four seconds (at once with Still on or less motion asked for). Under
+   everything, after the pictures, the gallery's words.
+   Narrower screens and phones: the large picture and the words under are hidden and today's page is unchanged. */
 
 .sp-stage { display: none; }
+.sp-under { display: none; }
 
 @media (min-width: 1024px) {
+  /* Out of view: the arrival and its band (kept for search and screen readers), the fact and the button. */
+  .gi-main { position: absolute; width: 1px; height: 1px; padding: 0; margin: 0; overflow: hidden; clip-path: inset(50%); }
+  .gi-head { display: none; }
+
   .sp {
-    --sp-top: 89px;                 /* the site header (73) and 16 of air: the photograph sits under the header */
+    --sp-top: 89px;                 /* the site header (73) and 16 of air: the picture sits under the header */
     --sp-gap: 32px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--sp-gap);
     align-items: start;
     padding: 0 var(--chrome-edge, 24px);
-    margin: 0 0 96px;
+    margin: 32px 0 96px;
   }
 
   .sp-stage {
@@ -40,40 +51,67 @@
     width: auto;
     height: auto;
     max-width: 100%;
-    max-height: calc(100vh - var(--sp-top) - 64px);   /* never taller than the window, the number included */
+    max-height: calc(100vh - var(--sp-top) - 64px);   /* never taller than the window, the line under it included */
     object-fit: contain;
     opacity: 0;
     transition: opacity 0.25s ease;
   }
   .sp-img.is-in { opacity: 1; }
 
-  .sp-num {
-    margin: 12px 0 0;
-    font: 500 16px/1.4 'Inter', sans-serif;
-    color: var(--ink);
-  }
+  /* Under the large picture: Slideshow at the left, the catalogue number at the right, in the path's colour (Soft ink). */
+  .sp-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 12px 0 0; max-width: 100%; }
+  .sp-num { font: 500 16px/1.4 'Inter', sans-serif; color: var(--ink-soft, #555); }
   .sp-num a { color: inherit; text-decoration: none; }
   .sp-num a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .sp-num a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .sp-show { font: 500 16px/1.2 'Inter', sans-serif; color: var(--ink-soft, #555); background: none; border: 1px solid var(--ink-soft, #555); padding: 8px 16px; cursor: pointer; }
+  .sp-show[hidden] { display: none; }
+  .sp-show:hover { background: var(--ink); color: var(--ground, #fff); }
+  .sp-show:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-  /* The right half: three across, every photograph whole. */
+  /* The right half: four across, every picture whole, no name, no mark on the one showing (the keyboard outline stays). */
   .sp .gi-index {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
     align-items: start;
     padding: 0;
     margin: 0;
   }
   .sp .gi-index::after { content: none; }
   .sp .gi-tile { flex: none; }
-  .sp .gi-tile.is-shown .gi-label { opacity: 1; }
+  .sp .gi-label { display: none; }
+
+  /* Pictures of more than one shape: each whole in the same size square, 8 pixels of gray all round. */
+  .sp.sp-mixed .gi-tile { aspect-ratio: 1 / 1; background: #808080; overflow: hidden; }
+  .sp.sp-mixed .gi-tile img { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: contain; background: none; }
+  html[data-theme="dark"] .sp.sp-mixed .gi-tile { background: #3a332c; }
+
+  /* Arrival: every picture, large and small, in black and white, half a second held, then four seconds of turning. */
+  .sp .sp-img, .sp .gi-tile img { animation: sp-arrive 4s ease-in-out 0.5s both; }
+
+  /* Under everything, after the pictures: the eye's list, the telling, and the one line of insight. */
+  .sp-under { display: block; }
+  .sp-list { margin: 0 0 28px; padding: 0 var(--chrome-edge, 24px); max-width: 44em; font: 400 17px/1.7 'Inter', sans-serif; color: var(--ink-faint, #666); text-wrap: pretty; }
+  .sp-words { margin: 0 0 64px; padding: 0 var(--chrome-edge, 24px); max-width: 40em; font: 400 20px/1.4 'Inter', sans-serif; color: var(--ink-soft, #555); text-wrap: pretty; }
+  .sp-words:has(+ .sp-insight) { margin-bottom: 28px; }
+  .sp-insight { margin: 0 0 64px; padding: 0 var(--chrome-edge, 24px); max-width: 40em; font: 600 20px/1.4 'Inter', sans-serif; color: var(--ink); text-wrap: pretty; }
 }
 
-/* Still on, or a visitor who asks for less motion: the change is at once. */
-@media (prefers-reduced-motion: reduce) { .sp-img { transition: none; } }
+@media (min-width: 1024px) and (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .sp.sp-mixed .gi-tile { background: #3a332c; }
+}
+
+@keyframes sp-arrive { from { filter: grayscale(1); } to { filter: grayscale(0); } }
+
+/* Still on, or a visitor who asks for less motion: the change is at once, and the pictures arrive in colour. */
+@media (prefers-reduced-motion: reduce) {
+  .sp-img { transition: none; }
+  .sp .sp-img, .sp .gi-tile img { animation: none !important; }
+}
 /* The Still switch: the same calm when the visitor pressed Still. */
 html.pp-still .sp-img, html.pp-still.sp-img { transition: none; }
+html.pp-still .sp .sp-img, html.pp-still.sp .sp-img, html.pp-still .sp .gi-tile img, html.pp-still.sp .gi-tile img { animation: none !important; }
 
 /* harmony 30: with the pinned photograph, the black name label runs to a second line instead of stopping with ... */
 @media (min-width: 1024px) {

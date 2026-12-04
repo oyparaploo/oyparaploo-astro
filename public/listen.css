@@ -1,0 +1,36 @@
+/* The Listen line on writing pages (SITE-ORDER\LISTEN-LINE-BUILD, ruled perfect December 4, 2026). */
+/* ---- The Listen line (LISTEN-LINE, December 4, 2026): one line under the title, above the first words.
+   Nothing plays by itself and nothing loads until pressed. The whole line is the press target. ---- */
+.wp-listen { margin: 24px 0 0; }
+.wp-listen .listen {
+  display: inline-block; margin: 0; padding: 6px 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 16px; line-height: 1.4; letter-spacing: 0.04em; color: var(--ink-soft);
+  text-align: left; -webkit-tap-highlight-color: transparent;
+}
+.wp-listen .listen-row { display: inline-flex; align-items: center; gap: 10px; }
+.wp-listen .listen-mark { width: 11px; height: 12px; flex: none; }
+.wp-listen .listen-mark svg { display: block; width: 11px; height: 12px; fill: currentColor; }
+.wp-listen .listen-mark .mark-pause { display: none; }
+.wp-listen .listen[aria-pressed="true"] .listen-mark .mark-play { display: none; }
+.wp-listen .listen[aria-pressed="true"] .listen-mark .mark-pause { display: block; }
+.wp-listen .listen-word-box { display: inline-grid; }
+.wp-listen .listen-word-box > span { grid-area: 1 / 1; }
+.wp-listen .listen-pause { visibility: hidden; }
+.wp-listen .listen[aria-pressed="true"] .listen-play { visibility: hidden; }
+.wp-listen .listen[aria-pressed="true"] .listen-pause { visibility: visible; }
+.wp-listen .listen:hover .listen-word-box, .wp-listen .listen:focus-visible .listen-word-box {
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+}
+.wp-listen .listen:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wp-listen .listen-bar { display: block; height: 1px; margin-top: 6px; background: transparent; }
+.wp-listen .listen-fill { display: block; height: 1px; width: 0; background: currentColor; transition: width 0.25s linear; }
+html.pp-still .wp-listen .listen-fill { transition: none; }
+/* The word Listen stands out (Reach, December 4): the mark and the word in full Ink, a step larger and heavier;
+   "Read by Paraploo the Elder" and the length stay in Ink soft. */
+.wp-listen .listen-mark { color: var(--ink-header, var(--ink)); opacity: 0.78; }   /* the triangle: the colour of the Paraploo header words */
+.wp-listen .listen-word-box { font-size: 18px; font-weight: 400; color: #4a5c6b; }   /* Listen: Ink with a hint of blue, on Light */
+html[data-theme="dark"] .wp-listen .listen-word-box { color: #a8b4bf; }               /* sky blue on Dark */
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .wp-listen .listen-word-box { color: #a8b4bf; } }
+.wp-listen .listen-mark { width: 12px; height: 13px; }   /* the x-height of the 20px header words */
+.wp-listen .listen-mark svg { width: 12px; height: 13px; }
+@media (max-width: 600px) { .wp-listen .listen { padding: 10px 0; } }
