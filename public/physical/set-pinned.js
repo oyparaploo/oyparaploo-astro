@@ -51,14 +51,42 @@
     if (back.complete && back.naturalWidth) { back.onload = null; swap(); }
   }
 
-  /* The slideshow. */
+  /* The slideshow. The gallery voice (SITE-ORDER\GALLERY-VOICE-BUILD, December 4, 2026): where the button names a reading,
+     the same press starts the Elder reading the words under the gallery; a small speaker beside the word says so. Stop
+     stops both; pointing at a small picture stops only the pictures, and she reads on. Nothing loads until the press. */
   var timer = null;
-  function stop() { if (timer) { clearInterval(timer); timer = null; btn.textContent = 'Slideshow'; } }
+  var src = btn.getAttribute('data-reading');
+  var voice = src ? new Audio() : null;
+  var SPEAKER = '<svg class="sp-voice-mark" viewBox="0 0 16 14" aria-hidden="true" focusable="false"><path d="M0 4.5h3.5L8 1v12L3.5 9.5H0z"/><path d="M10.5 4.2a3.5 3.5 0 0 1 0 5.6M12.6 2.2a6.3 6.3 0 0 1 0 9.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
+  function label(word) {
+    if (voice && word === 'Slideshow') {
+      btn.innerHTML = '<span class="sp-show-word">Slideshow</span>' + SPEAKER;
+      btn.setAttribute('aria-label', 'Slideshow, with the words read aloud by Paraploo');
+    } else {
+      btn.textContent = word;
+      if (voice) btn.setAttribute('aria-label', word === 'Stop' ? 'Stop the slideshow and the reading' : word);
+    }
+  }
+  function speaking() { return voice && !voice.paused && !voice.ended; }
+  function idle() { if (!timer && !speaking()) label('Slideshow'); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } idle(); }
+  function stopAll() {
+    if (timer) { clearInterval(timer); timer = null; }
+    if (voice) { voice.pause(); try { voice.currentTime = 0; } catch (e) {} }
+    label('Slideshow');
+  }
   function next() { show(tiles[(tiles.indexOf(cur) + 1) % tiles.length]); }
+  if (voice) { voice.preload = 'none'; voice.addEventListener('ended', idle); }
+  label('Slideshow');
   btn.removeAttribute('hidden');
   btn.addEventListener('click', function () {
-    if (timer) { stop(); return; }
-    btn.textContent = 'Stop'; next(); timer = setInterval(next, 4000);
+    if (timer || speaking()) { stopAll(); return; }
+    label('Stop'); next(); timer = setInterval(next, 4000);
+    if (voice) {
+      if (!voice.getAttribute('src')) voice.setAttribute('src', src);
+      try { voice.currentTime = 0; } catch (e) {}
+      var p = voice.play(); if (p && p.catch) p.catch(function () { idle(); });
+    }
   });
 
   var touch = false;
