@@ -1,0 +1,119 @@
+/* ==========================================================================
+   What is asemic writing?  (/what-is/asemic-writing; preview WHAT-IS-ASEMIC-WHOLE-2026-12-01)
+   Shaped like a Tate art-term page: the word large and centred on a band, one plain sentence
+   under it, a reading column in five parts with three lifted passages, six drawings from Written Marks,
+   one next step. (The fuller words: preview WHAT-IS-ASEMIC-WORDS-WHOLE-2026-12-01.)
+   Loaded after chrome.css, nav.css and marks.css (the .arch face and the .cap words come from there).
+   The band is the Marks grey, the ruled look of the Marks pages: #c8c8c8 in Light with dark words
+   (10.4 to 1), #292929 in Dark with Ink's dark value (7.0 to 1). Text colours are the site's named
+   colours only. Nothing under 16 pixels. Nothing moves.
+   ========================================================================== */
+
+/* ---- The word and its sentence, centred on the Marks grey, edge to edge ---- */
+.aw-top {
+  padding: 88px var(--edge) 92px;
+  text-align: center;
+  background: #c8c8c8;
+  color: var(--hand-black, #1c1917);
+}
+html[data-theme="dark"] .aw-top { background: #292929; color: var(--ink); }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .aw-top { background: #292929; color: var(--ink); }
+}
+.aw-title {
+  margin: 0 auto;
+  font-size: clamp(52px, 7.2vw, 112px); line-height: 0.96;
+  color: inherit;
+  text-wrap: balance;
+}
+.aw-sentence {
+  margin: 30px auto 0; max-width: 31em;
+  font-size: 22px; line-height: 1.45;
+  text-wrap: balance;
+}
+
+/* ---- The reading column: the writing pages' measure and type ---- */
+.aw-col {
+  max-width: calc(680px + 48px);
+  margin: 0 auto;
+  padding: 80px 24px 0;
+}
+.aw-col p {
+  margin: 0 0 1.35em;
+  font-size: 19px; line-height: 1.7; letter-spacing: -0.005em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.aw-col p:last-child { margin-bottom: 0; }
+.aw-col p strong { font-weight: 600; }   /* the words that open each way the Marks carry it further */
+
+/* ---- The five parts: a plain heading over each, in the site's large-line cut ---- */
+.aw-col .aw-part {
+  margin: 72px 0 22px;
+  font-size: clamp(28px, 2.5vw, 36px); line-height: 1.12;
+  text-wrap: balance;
+}
+.aw-col .aw-part:first-child { margin-top: 0; }
+
+/* ---- A lifted passage: our own words from a writing, told apart at a glance, in the About's form.
+   A bar in the Marks grey of the About's Marks chapter (#858582), a faint ground, Inter a size up;
+   under it "- from" and the writing's title, bare, the door into that writing, its arrow sliding
+   when pointed at. Nothing else moves. ---- */
+.aw-passage { margin: 36px 0 34px; }
+.aw-passage blockquote {
+  margin: 0; padding: 18px 24px 18px 28px;
+  border-left: 4px solid #858582;
+  background: rgba(28, 25, 23, 0.04);
+  border-radius: 0 5px 5px 0;
+}
+html[data-theme="dark"] .aw-passage blockquote { background: rgba(188, 179, 163, 0.07); }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .aw-passage blockquote { background: rgba(188, 179, 163, 0.07); }
+}
+.aw-col .aw-passage blockquote p { margin: 0; font-size: 22px; line-height: 1.6; font-weight: 500; letter-spacing: -0.005em; }
+.aw-from { margin: 12px 0 0 32px; font-size: 18px; line-height: 1.4; color: var(--ink-soft); }
+.aw-from a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.aw-from a .arr { display: inline-block; transition: transform 0.2s ease; }
+@media (hover: hover) { .aw-from a:hover .arr { transform: translateX(4px); } }
+.aw-from a:focus-visible .arr { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .aw-from a .arr { transition: none; } }
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .aw-from a .arr, html.pp-still.aw-from a .arr { transition: none; }
+
+
+/* ---- Six drawings, each whole, at one width, in two even rows of three.
+   Each picture sits in a box the shape of the tallest of the six (02189), standing on its foot,
+   so the six words and numbers line up row by row. Choosing one opens its own picture page. ---- */
+.aw-wall {
+  list-style: none; margin: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 64px; align-items: start;
+  padding: 64px var(--edge) 0;
+}
+.aw-wall li { margin: 0; padding: 0; }
+.aw-tile { display: block; color: var(--ink); text-decoration: none; }
+.aw-pic { display: flex; align-items: flex-end; aspect-ratio: 2000 / 1539; }
+.aw-pic img { display: block; width: 100%; height: auto; }
+.aw-tile .cap { color: var(--ink); }
+.aw-tile:hover .w, .aw-tile:focus-visible .w {
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+}
+
+/* ---- The one next step ---- */
+.aw-last { white-space: nowrap; }
+
+/* ---- Narrower windows ---- */
+@media (max-width: 799px) {
+  .aw-top { padding: 56px var(--edge) 60px; }
+  .aw-sentence { margin-top: 22px; font-size: 20px; }
+  .aw-col { padding: 56px 20px 0; }
+  .aw-col .aw-part { margin: 56px 0 18px; }
+  .aw-passage blockquote { padding: 14px 16px 14px 20px; }
+  .aw-col .aw-passage blockquote p { font-size: 20px; }
+  .aw-from { margin-left: 24px; }
+  .aw-wall { grid-template-columns: minmax(0, 1fr); row-gap: 44px; padding-top: 48px; }
+  .aw-pic { aspect-ratio: auto; display: block; }
+}
+@media (min-width: 600px) and (max-width: 799px) {
+  .aw-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .aw-pic { display: flex; aspect-ratio: 2000 / 1539; }
+}
