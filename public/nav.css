@@ -238,3 +238,21 @@ html.pp-still .pp-arr, html.pp-still a:hover .pp-arr { transform: none !importan
 html.pp-still .pp-weekly-send, html.pp-still.pp-weekly-send { transition: none; }
 
 html.pp-still .pp-weekly-send { transition: none; }
+/* ==========================================================================
+   THE HOMEPAGE AFTER THE TOUR (Reach, December 4, 2026: "I think the homepage looks perfect now."; SITE-ORDER\TOUR-LIST-2026-12-04.md;
+   HTML DOCS\PREVIEWS\HOMEPAGE-TOUR-WHOLE-2026-12-04). On every page: the header's light hairline is off; Find stands in the footer's
+   large row as a plain word, like the other four; "One line a week ..." shows one real line of Reach's, his own words exactly, in the
+   heading face a step down from the heading, with its writing as a door. The homepage carries the same rules in its own block.
+   ========================================================================== */
+.pp-head { border-bottom: 0; }
+.pp-foot-words button { gap: 0; }
+.pp-weekly-sample { margin: 18px 0 0; max-width: 750px; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 24px; line-height: 1.25; color: var(--ink-title, var(--ink)); text-wrap: pretty; }
+.pp-foot a.pp-weekly-from { display: inline-flex; gap: 8px; margin: 12px 0 28px; font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 500; line-height: 1.4; letter-spacing: normal; color: var(--ink-soft); text-decoration: none; }
+.pp-weekly-from .arr { display: inline-block; transition: transform .3s ease; }
+@media (hover: hover) { .pp-foot a.pp-weekly-from:hover { color: var(--ink); } .pp-weekly-from:hover .arr { transform: translateX(5px); } }
+@media (max-width: 640px) { .pp-weekly-sample { font-size: 21px; } }
+@media (prefers-reduced-motion: reduce) { .pp-weekly-from .arr { transition: none; } .pp-weekly-from:hover .arr { transform: none; } }
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .pp-weekly-from .arr, html.pp-still.pp-weekly-from .arr { transition: none; }
+html.pp-still .pp-weekly-from:hover .arr, html.pp-still.pp-weekly-from:hover .arr { transform: none; }
+
