@@ -1,0 +1,38 @@
+/* By a torn piece (SITE-ORDER\TORN-PIECE-BUILD, from the preview HTML DOCS\PREVIEWS\TORN-DOORS-WHOLE-2026-12-05; December 5, 2026, late night; Reach gave the folder wide open, "have as much fun as you want").
+   Every free torn yes-piece of Territories Six to Ten and Stain Line whose picture is on the site, laid out like scraps on a
+   table, sorted by colour. Each piece opens the whole picture it was torn from. Pieces are only cut and turned: shown at or
+   below their own pixels, tilted a few degrees, never enlarged. With Still on or less motion asked for: no lift, no tilt change. */
+:root { --tp-k: 1; }
+.tp-top { padding: 28px var(--chrome-edge, 24px) 4px; max-width: 1400px; margin: 0 auto; }
+.tp-title { margin: 0 0 10px; font: 600 clamp(26px, 3vw, 40px)/1.15 'Archivo', 'Inter', sans-serif; font-stretch: 112%; color: var(--ink); }
+.tp-lead { margin: 0 0 14px; font: 400 17px/1.5 'Inter', sans-serif; color: var(--ink-soft); max-width: 40em; }
+.tp-ways { margin: 0 0 8px; font: 500 14px/1.4 'Inter', sans-serif; color: var(--ink-soft); }
+.tp-ways button { font: inherit; color: var(--ink-soft); background: none; border: 0; padding: 4px 0; margin-right: 18px; cursor: pointer; border-bottom: 1px solid transparent; }
+.tp-ways button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.tp-river { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px 22px; padding: 26px var(--chrome-edge, 24px) 70px; max-width: 1600px; margin: 0 auto; }
+.tp { position: relative; display: block; transform: rotate(var(--r)); transition: transform .35s ease, filter .35s ease; -webkit-tap-highlight-color: transparent; }
+.tp img { display: block; width: calc(var(--w) * var(--tp-k) * 1px); height: calc(var(--h) * var(--tp-k) * 1px); filter: drop-shadow(0 1px 2px #0000004d); }
+.tp:hover, .tp:focus-visible { transform: rotate(0deg) translateY(-6px); z-index: 2; outline: none; }
+.tp:hover img, .tp:focus-visible img { filter: drop-shadow(0 8px 14px #00000059); }
+/* The label is out of the page until its piece is pointed at, so hidden labels never widen the page; torn.js nudges one near an edge inside (--nx). */
+.tp-cap { display: none; position: absolute; left: 50%; top: 100%; transform: translateX(calc(-50% + var(--nx, 0px))); margin-top: 8px; width: max-content; max-width: 240px; padding: 5px 9px; font: 500 13px/1.35 'Inter', sans-serif; color: var(--dk-ink, #f4efe8); background: #1c1917; border-radius: 3px; text-align: center; pointer-events: none; z-index: 3; }
+.tp:hover .tp-cap, .tp:focus-visible .tp-cap { display: block; animation: tp-cap-in .2s ease; }
+@keyframes tp-cap-in { from { opacity: 0; } }
+@media (max-width: 700px) { :root { --tp-k: .6; } .tp-river { gap: 12px 14px; } .tp-cap, .tp:hover .tp-cap, .tp:focus-visible .tp-cap { display: none; } }
+html.pp-still .tp, html.pp-still .tp img { transition: none; }
+html.pp-still .tp:hover .tp-cap, html.pp-still .tp:focus-visible .tp-cap { animation: none; }
+html.pp-still .tp:hover, html.pp-still .tp:focus-visible { transform: rotate(var(--r)); }
+@media (prefers-reduced-motion: reduce) { .tp, .tp img { transition: none; } .tp:hover .tp-cap, .tp:focus-visible .tp-cap { animation: none; } .tp:hover, .tp:focus-visible { transform: rotate(var(--r)); } }
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .tp, html.pp-still.tp, html.pp-still .tp img, html.pp-still.tp img { transition: none; }
+html.pp-still .tp:hover .tp-cap, html.pp-still.tp:hover .tp-cap, html.pp-still .tp:focus-visible .tp-cap, html.pp-still.tp:focus-visible .tp-cap { animation: none; }
+html.pp-still .tp:hover, html.pp-still.tp:hover, html.pp-still .tp:focus-visible, html.pp-still.tp:focus-visible { transform: rotate(var(--r)); }
+
+/* Scattered: a table of torn pieces. Push them around; a tap without moving opens the picture. */
+.tp-river.is-table { position: relative; display: block; height: max(560px, calc(100vh - 120px)); max-width: none; padding: 0; margin: 10px var(--chrome-edge, 24px) 60px; overflow: hidden; touch-action: none; border-top: 1px solid var(--ink-faint); border-bottom: 1px solid var(--ink-faint); }
+.tp-river.is-table .tp { position: absolute; left: 0; top: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)); transition: none; cursor: grab; touch-action: none; }
+.tp-river.is-table .tp.is-held { cursor: grabbing; }
+.tp-river.is-table .tp.is-held img { filter: drop-shadow(0 12px 18px #00000066); }
+.tp-river.is-table .tp:hover, .tp-river.is-table .tp:focus-visible { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+.tp-river.is-table .tp.is-off { display: none; }
+.tp-deal { font-weight: 600 !important; }
