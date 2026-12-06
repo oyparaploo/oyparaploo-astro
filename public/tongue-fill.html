@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="/still.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tongue Fill · Paraploo</title>
+<meta name="description" content="Tongue Fill. Writings made of sound, and the logotypes to match. Paraploo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600&family=Inter:wght@400;500;600;700&family=Lora:wght@600&display=swap" rel="stylesheet">
+<!-- The live chrome. -->
+<link rel="stylesheet" href="/chrome.css?v=20260927-arrows">
+<link rel="stylesheet" href="/nav.css">
+<script src="/theme.js"></script>
+<style id="mock-styles">
+/* ==========================================================================
+   The mock's own styles
+   ========================================================================== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+p, h1, h2, h3, li { text-wrap: pretty; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --band: #FF4A1C;
+  --rule: var(--ink);
+
+  /* The work's own tones, read from Stained Message 005. The same in every mode. */
+  --work-1: #362b25;
+  --work-2: #717669;
+  --work-3: #993453;
+  --work-4: #c08399;
+  --work-5: #ebd8dc;
+
+  /* The whole-window frame. */
+  --edge: 24px;
+  --column-gap: 32px;
+  --reading: 750px;
+  --indent: 48px;
+
+  /* The small gaps inside every component, taken from met-oyparaploo.html. */
+  --gap-1: 6px;
+  --gap-2: 8px;
+  --gap-3: 12px;
+  --gap-4: 16px;
+  --gap-5: 20px;
+  --gap-6: 32px;
+
+  --ease: cubic-bezier(0.4, 0, 0.1, 1);
+  --tones: linear-gradient(to right,
+    var(--work-1) 0 29.2%,
+    var(--work-2) 29.2% 51.7%,
+    var(--work-3) 51.7% 71.1%,
+    var(--work-4) 71.1% 90.4%,
+    var(--work-5) 90.4% 100%);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--ground);
+  overflow-x: clip;
+}
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* ---------- PLAY: the ground that deepens, and the faint grain ----------
+   Dark only. Light stays crisp white. The ground runs from the site's own
+   dark ground at the top to night blue at the foot of the page. The grain
+   lies on the ground only, never over a picture or a colour band. */
+html[data-theme="dark"] body {
+  background: linear-gradient(180deg, #0d0907 0%, #0d0b0e 35%, #0f1019 70%, #111521 100%);
+}
+html[data-theme="dark"] body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) body {
+    background: linear-gradient(180deg, #0d0907 0%, #0d0b0e 35%, #0f1019 70%, #111521 100%);
+  }
+  html:not([data-theme="light"]) body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* ---------- the date strip and the header ----------
+   One chrome on every page, in chrome.css (the one-chrome build, October 2026). */
+
+.inner { width: 100%; padding: 0 var(--edge); }
+
+/* ---------- PLAY: the button that turns into its opposite ----------
+   Solid and outline, 5-pixel corners. Fill and words change together
+   over a third of a second. */
+.btn {
+  --btn-ink: var(--ink); --btn-ground: var(--ground);
+  display: inline-flex; align-items: center; gap: 14px;
+  min-height: 54px; padding: 8px 20px;
+  font-family: 'Inter', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2;
+  text-decoration: none; text-align: left; cursor: pointer;
+  border: 1px solid var(--btn-ink); border-radius: 5px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.btn-solid { background: var(--btn-ink); color: var(--btn-ground); }
+.btn-outline { background: transparent; color: var(--btn-ink); }
+
+/* A pair: point at either one and the two trade places. */
+.pair { display: inline-flex; flex-wrap: wrap; gap: var(--gap-3); }
+@media (hover: hover) {
+  .pair:hover .btn-solid { background: transparent; color: var(--btn-ink); }
+  .pair:hover .btn-outline { background: var(--btn-ink); color: var(--btn-ground); }
+}
+.pair:has(.btn:focus-visible) .btn-solid, .pair.swapped .btn-solid { background: transparent; color: var(--btn-ink); }
+.pair:has(.btn:focus-visible) .btn-outline, .pair.swapped .btn-outline { background: var(--btn-ink); color: var(--btn-ground); }
+
+/* One alone: it turns into its own opposite. */
+@media (hover: hover) {
+  .btn-solid.solo:hover { background: transparent; color: var(--btn-ink); }
+}
+.btn-solid.solo:active, .btn-solid.solo[aria-expanded="true"] { background: transparent; color: var(--btn-ink); }
+
+/* ---------- the opening band: two halves, colour meeting colour, no line ---------- */
+.opening { position: relative; }
+.opening-words { background: var(--band); color: var(--hand-black, #111); --cut-spacing: -0.01em; }
+.opening-words-in { padding: 72px var(--gap-4) 72px var(--edge); }
+.opening-pic { background: var(--work-5); padding: 72px var(--edge) 72px var(--gap-4); }
+
+.stage-title {
+  font-family: 'Archivo', sans-serif; font-weight: 500; font-stretch: 112%;
+  font-size: clamp(52px, 5.2vw, 84px); line-height: 1.0; letter-spacing: var(--cut-spacing);
+  margin: 0 0 var(--gap-5) var(--indent);
+} :where(.stage-title) { color: var(--ink-title); }
+.stage-sentence {
+  font-family: 'Archivo', sans-serif; font-weight: 500; font-stretch: 112%;
+  font-size: 36px; line-height: 1.2; max-width: var(--reading);
+  text-indent: var(--indent); letter-spacing: var(--cut-spacing);
+} :where(.stage-sentence) { color: var(--ink-title); }
+.opening .pair { margin-top: var(--gap-6); }
+.opening .btn { --btn-ink: var(--hand-black, #111111); --btn-ground: var(--band); }
+.opening :focus-visible { outline-color: #111111; }
+
+.stage-pic { width: 100%; height: auto; }
+.stage-cat {
+  display: inline-block; margin-top: var(--gap-3);
+  font-size: 16px; color: var(--hand-black, #111); --cut-spacing: -0.01em; text-decoration: none;
+}
+
+/* PLAY: headline lines that arrive one at a time. Three beats, done inside a second. */
+@keyframes arrive { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.arrive { animation: arrive 0.6s var(--ease) both; animation-delay: var(--d, 0s); }
+
+@media (max-width: 999px) {
+  .opening-words { position: sticky; top: 0; z-index: 2; }
+}
+@media (min-width: 1000px) {
+  .opening { display: grid; grid-template-columns: 44% 56%; align-items: stretch; min-height: 100vh; }
+  .opening-words-in { position: sticky; top: var(--edge); }
+}
+
+/* ---------- the sections ---------- */
+main .rooms { padding: 0 0 72px; }
+.band { padding: 72px 0; border-top: 1px solid var(--rule); }
+.rooms .band:first-of-type { border-top: none; padding-top: 128px; }
+.label {
+  font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 600; line-height: 1.3;
+  color: var(--ink); margin: 0 0 var(--gap-5);
+}
+
+/* A row that reverses: shared by the doors, the types and the subjects.
+   Every name starts at the page's one left edge; the fill runs out to the window's edge. */
+.row-arrow {
+  flex: none; font-family: 'Inter', sans-serif; font-weight: 500;
+  opacity: 0; transform: translateX(-10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+@media (hover: none) { .row-arrow { opacity: 1; transform: none; } }
+
+/* ---------- PLAY: the widening strip, turned on its side: the six doors ----------
+   The six rows share one fixed height. The row under the hand takes more of
+   it and turns solid, its name steps forward, and an arrow slides in. */
+.doors { display: flex; flex-direction: column; margin: 0 calc(-1 * var(--edge)); }
+.doors a {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--gap-6);
+  font-family: 'Archivo', sans-serif; font-weight: 500; font-stretch: 112%; font-size: 40px; line-height: 1.2;
+  text-decoration: none; color: var(--ink-title, var(--ink));
+  border-top: 1px solid var(--rule);
+  padding: 28px var(--edge);
+  overflow: hidden;
+  transition: flex-grow 0.6s var(--ease), background-color 0.3s ease, color 0.3s ease; letter-spacing: var(--cut-spacing);
+}
+.doors a:last-child { border-bottom: 1px solid var(--rule); }
+.door-name { display: inline-block; transform-origin: left center; transition: transform 0.6s var(--ease); }
+.doors a:active { background-color: var(--ink); color: var(--ground); }
+.doors a:active .row-arrow { transform: translateX(4px); }
+@media (hover: hover) and (min-width: 701px) {
+  .doors a:hover, .doors a:focus-visible { background-color: var(--ink); color: var(--ground); }
+  .doors a:hover .row-arrow, .doors a:focus-visible .row-arrow { opacity: 1; transform: none; }
+}
+@media (hover: hover) and (max-width: 700px) {
+  .doors a:hover { background-color: var(--ink); color: var(--ground); }
+  .doors a:hover .row-arrow { opacity: 1; transform: none; }
+}
+
+/* ---------- PLAY: the selector: the eight types run one panel ----------
+   The eight names down the left; the one chosen is solid. Its one line and
+   its shelf headings stand to the right. On a phone the two parts stack:
+   the panel opens under the name that was tapped. */
+.kind-name { font-size: clamp(26px, 2.2vw, 32px); }
+.kind-name a {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--gap-4);
+  font-family: 'Archivo', sans-serif; font-weight: 500; font-stretch: 112%; font-size: inherit; line-height: 1.15;
+  text-decoration: none; color: var(--ink-title, var(--ink));
+  margin-left: calc(-1 * var(--edge)); padding: 16px var(--gap-4) 16px var(--edge);
+  border-top: 1px solid var(--rule);
+  transition: background-color 0.3s ease, color 0.3s ease; letter-spacing: var(--cut-spacing);
+}
+.kind:last-child .kind-name a { border-bottom: 1px solid var(--rule); }
+.kind.is-active .kind-name a { background-color: var(--ink); color: var(--ground); }
+.kind.is-active .row-arrow { opacity: 1; transform: none; }
+.kind-name a:active { background-color: var(--ink); color: var(--ground); }
+.kind-line {
+  font-family: 'Inter', sans-serif; font-weight: 400; font-size: 28px; line-height: 1.3;
+  color: var(--ink); max-width: 30em; margin: 0 0 var(--gap-5);
+}
+.headings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--column-gap); }
+.headings a {
+  justify-self: start; position: relative; display: inline-block;
+  font-family: 'Inter', sans-serif; font-weight: 500; font-size: 22px; line-height: 1.35;
+  color: var(--ink); text-decoration: none; padding: 12px 0;
+}
+/* PLAY: the line that draws itself under a word. A quarter second, left to right.
+   It answers the mouse and the keyboard; a finger sees it only while it is pressing. */
+.headings a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 9px; height: 1px;
+  background: currentColor; transform: scaleX(0); transform-origin: left center;
+  transition: transform 0.25s ease;
+}
+@media (hover: hover) { .headings a:hover::after { transform: scaleX(1); } }
+.headings a:focus-visible::after, .headings a:active::after { transform: scaleX(1); }
+
+@media (min-width: 1000px) {
+  .kinds { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--column-gap); align-items: start; }
+  .kind { display: contents; }
+  .kind-name { grid-column: 1; }
+  .kind-panel {
+    grid-column: 2; grid-row: 1 / span 8; align-self: start;
+    padding: 18px 0 0 var(--column-gap);
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+  }
+  .kind.is-active .kind-panel { opacity: 1; visibility: visible; transition: opacity 0.2s ease, visibility 0s; }
+}
+@media (max-width: 999px) {
+  .kind-name a { padding-right: var(--edge); margin-right: calc(-1 * var(--edge)); }
+  .kind-panel { display: none; padding: var(--gap-5) 0 var(--gap-6); }
+  .kind.is-active .kind-panel { display: block; }
+  .kind.is-active .row-arrow { transform: rotate(90deg); }
+  .kind:last-child .kind-name a { border-bottom: 0; }
+  .kinds { border-bottom: 1px solid var(--rule); }
+  .headings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Subjects: sixteen open rows, a thin line between them ---------- */
+.subjects { display: flex; flex-direction: column; }
+.subjects a {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--gap-4);
+  min-height: 72px;
+  font-family: 'Archivo', sans-serif; font-weight: 500; font-stretch: 112%; font-size: 26px; line-height: 1.2;
+  text-decoration: none; color: var(--ink-title, var(--ink));
+  margin-left: calc(-1 * var(--edge)); padding: 12px var(--gap-4) 12px var(--edge);
+  border-top: 1px solid var(--rule);
+  transition: background-color 0.3s ease, color 0.3s ease; letter-spacing: var(--cut-spacing);
+}
+.subjects a:last-child { border-bottom: 1px solid var(--rule); }
+.subjects a:active { background-color: var(--ink); color: var(--ground); }
+.subjects a:active .row-arrow { transform: translateX(4px); }
+@media (hover: hover) {
+  .subjects a:hover, .subjects a:focus-visible { background-color: var(--ink); color: var(--ground); }
+  .subjects a:hover .row-arrow, .subjects a:focus-visible .row-arrow { opacity: 1; transform: none; }
+}
+
+/* PLAY: the picture that changes as you read. It holds still beside the
+   sixteen rows and changes four times on the way down. On a phone it lets
+   go and sits under the rows; the four numbers change it by hand. */
+.pic-stack { display: grid; }
+.pic-seat {
+  grid-area: 1 / 1; display: block;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+.pic-seat.is-on { opacity: 1; visibility: visible; transition: opacity 0.4s ease, visibility 0s; }
+.pic-seat img { width: 100%; height: auto; }
+.pic-tabs { display: flex; flex-wrap: wrap; gap: var(--gap-5); margin-top: var(--gap-3); }
+.pic-tab {
+  background: none; border: 0; cursor: pointer;
+  font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.5;
+  color: var(--ink-soft); padding: 8px 0; min-height: 44px;
+}
+.pic-tab[aria-pressed="true"] { color: var(--ink); font-weight: 700; }
+@media (hover: hover) { .pic-tab:hover { color: var(--ink); } }
+
+@media (min-width: 1000px) {
+  .subjects-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--column-gap); align-items: stretch; }
+  .reading-pic { padding-left: 64px; }
+  .pic-pin { position: sticky; top: 96px; }
+}
+@media (max-width: 999px) {
+  .subjects a { margin-right: calc(-1 * var(--edge)); padding-right: var(--edge); }
+  .reading-pic { margin-top: 48px; }
+}
+
+/* ---------- the year line ---------- */
+/* PLAY: the hairline that fades out at both ends, in the work's own rose, pink and sage.
+   Used once: it sets the year line apart as an aside. */
+.fade-rule {
+  display: block; height: 2px; border: 0; margin: 72px 0 40px;
+  background: linear-gradient(90deg, transparent 0%, var(--work-3) 16%, var(--work-4) 42%, var(--work-2) 78%, transparent 100%);
+}
+.year-host { position: relative; display: inline-block; max-width: 100%; transition: margin-bottom 0.5s var(--ease); }
+/* PLAY: three lines that fold into an X. */
+.lines { flex: none; width: 24px; height: 24px; overflow: visible; }
+.lines line {
+  stroke: currentColor; stroke-width: 2; stroke-linecap: square;
+  transform-box: fill-box; transform-origin: center;
+  transition: transform 0.35s var(--ease), opacity 0.2s ease;
+}
+[aria-expanded="true"] > .lines line:nth-child(1), .year-panel.is-open .year-close line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+[aria-expanded="true"] > .lines line:nth-child(2), .year-panel.is-open .year-close line:nth-child(2) { opacity: 0; }
+[aria-expanded="true"] > .lines line:nth-child(3), .year-panel.is-open .year-close line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.year-panel.is-open .year-close line { transition-delay: 0.25s; }
+
+/* PLAY: the menu that unfurls from its button. The panel opens out of a small
+   rounded shape at the button, over half a second. */
+.year-panel {
+  position: absolute; left: 0; top: calc(100% + 8px); z-index: 40;
+  width: min(460px, calc(100vw - 2 * var(--edge)));
+  background: var(--ground); color: var(--ink);
+  border: 1px solid var(--ink); border-radius: 5px;
+  clip-path: inset(var(--ct, 0px) var(--cr, 50%) var(--cb, 95%) var(--cl, 0px) round 5px);
+  opacity: 0; visibility: hidden;
+  transition: clip-path 0.5s var(--ease), opacity 0.2s ease 0.3s, visibility 0s linear 0.5s;
+}
+.year-panel.is-open {
+  clip-path: inset(0 0 0 0 round 5px);
+  opacity: 1; visibility: visible;
+  transition: clip-path 0.5s var(--ease), opacity 0.15s ease, visibility 0s;
+}
+.year-head { display: none; }
+.year-list { list-style: none; }
+.year-list a {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--gap-4);
+  min-height: 56px; padding: 10px 20px;
+  font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.3;
+  text-decoration: none; color: var(--ink);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.year-list li + li a { border-top: 1px solid var(--rule); }
+.year-list a:active { background-color: var(--ink); color: var(--ground); }
+@media (hover: hover) {
+  .year-list a:hover, .year-list a:focus-visible { background-color: var(--ink); color: var(--ground); }
+  .year-list a:hover .row-arrow, .year-list a:focus-visible .row-arrow { opacity: 1; transform: none; }
+}
+.year-list a:focus-visible { outline-offset: -4px; outline-color: var(--ground); }
+@media (max-width: 700px) {
+  /* The phone partner: the unfurled panel covers the whole screen. */
+  .year-panel {
+    position: fixed; inset: 0; top: 0; width: auto; z-index: 3000;
+    border: 0; border-radius: 0; overflow-y: auto; overscroll-behavior: contain;
+    padding: 0 0 var(--gap-6);
+  }
+  .year-panel.is-open { clip-path: inset(0 0 0 0 round 0px); }
+  .year-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: var(--gap-4) var(--edge); border-bottom: 1px solid var(--rule);
+    font-family: 'Archivo', sans-serif; font-weight: 500; font-stretch: 112%; font-size: 30px; line-height: 1.2; letter-spacing: var(--cut-spacing);
+  }
+  .year-close {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 54px; height: 54px; margin-right: -15px;
+    background: none; border: 0; color: var(--ink); cursor: pointer;
+  }
+  .year-list a { min-height: 64px; padding: 12px var(--edge); font-size: 20px; }
+  .year-list li:last-child a { border-bottom: 1px solid var(--rule); }
+  .btn { font-size: 18px; }
+}
+
+/* ---------- the picture band at the foot: the room the opening picture came from ---------- */
+.shelf {
+  --ink: var(--hand-black, #111111); --ink-title: var(--title-light); --ink-soft: var(--hand-black, #111111); --ground: var(--work-5); --rule: #111111;
+  background: var(--work-5); color: var(--hand-black, #111); --cut-spacing: -0.01em;
+  padding: 96px 0 120px;
+}
+/* PLAY: the brown-to-charcoal ink title. The design log's three stops, kept as they
+   were: on this pale band each of them stands at 7.5 to 1 or better. */
+.ink-title {
+  font-family: 'Archivo', sans-serif; font-weight: 500; font-stretch: 112%;
+  font-size: clamp(54px, 10.4vw, 176px); line-height: 0.95; letter-spacing: var(--cut-spacing);
+  margin: 0 0 56px -0.04em;
+}
+.ink-title a {
+  text-decoration: none; color: #573228;
+  background: linear-gradient(100deg, #662a1e 0%, #573228 45%, #44403f 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: 0.08em;
+}
+/* PLAY: the field of little pictures that swell when touched, and
+   PLAY: the picture that wakes from dim to full colour. Every picture whole. */
+.field { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 10px; }
+.speck {
+  position: relative; display: block;
+  filter: saturate(0.82) brightness(0.84);
+  transition: transform 0.7s var(--ease), filter 0.7s var(--ease);
+  --swell: 2.4;
+}
+.speck img { width: 100%; height: auto; }
+/* The standing rule: words over a photograph get a darkened band behind them. */
+.speck-num {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: rgba(13, 9, 7, 0.82); color: var(--hand-white, #fff);
+  font-family: 'Inter', sans-serif; font-weight: 500;
+  font-size: calc(16px / var(--swell)); line-height: 1.5; padding: 0.15em 0.5em;
+  opacity: 0; transition: opacity 0.3s ease;
+}
+@media (hover: hover) {
+  .speck:hover, .speck:focus-visible { transform: scale(var(--swell)); filter: none; z-index: 5; }
+  .speck:hover .speck-num, .speck:focus-visible .speck-num { opacity: 1; transition-delay: 0.3s; }
+}
+@media (hover: none) {
+  .speck { filter: saturate(0.95) brightness(0.95); --swell: 1.8; }
+}
+.speck.is-awake { transform: scale(var(--swell)); filter: none; z-index: 5; }
+.speck.is-awake .speck-num { opacity: 1; transition-delay: 0.3s; }
+.speck:focus-visible { outline: none; }
+@media (min-width: 1000px) {
+  .speck:nth-child(13n + 1) { transform-origin: left center; }
+  .speck:nth-child(13n) { transform-origin: right center; }
+}
+@media (min-width: 600px) and (max-width: 999px) {
+  .field { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  .speck:nth-child(9n + 1) { transform-origin: left center; }
+  .speck:nth-child(9n) { transform-origin: right center; }
+}
+@media (max-width: 599px) {
+  .field { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .speck { --swell: 3; }
+  .speck:nth-child(6n + 1) { transform-origin: left center; }
+  .speck:nth-child(6n) { transform-origin: right center; }
+}
+.shelf-more { margin-top: 56px; }
+.go-link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.3;
+  color: var(--hand-black, #111); --cut-spacing: -0.01em; text-decoration: none;
+}
+.go-link span { display: inline-block; transition: transform 0.2s ease; }
+.go-link:hover span, .go-link:focus-visible span, .go-link:active span { transform: translateX(4px); }
+
+/* ---------- the work's own tones, once more, as the last thing on the page ---------- */
+.tone-line { height: 3px; width: 100%; border: 0; display: block; background: var(--tones); }
+
+/* ---------- PLAY: rows that rise as you read ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.will-rise { opacity: 0; }
+.will-rise.risen { animation: rise 0.6s ease both; }
+
+/* ---------- phone ---------- */
+@media (max-width: 700px) {
+  :root { --indent: 24px; }
+  .opening-words-in { padding: 40px var(--edge); }
+  .opening-pic { padding: 40px var(--edge); }
+  .stage-title { font-size: 52px; }
+  .stage-sentence { font-size: 26px; }
+  .opening .pair { margin-top: var(--gap-5); }
+
+  .band { padding: 60px 0; }
+  .rooms .band:first-of-type { padding-top: 60px; }
+  .doors a { font-size: 30px; padding: 22px var(--edge); }
+  .subjects a { font-size: 22px; min-height: 64px; }
+  .kind-line { font-size: 20px; }
+  .fade-rule { margin: 56px 0 32px; }
+  .shelf { padding: 64px 0 72px; }
+  .ink-title { margin-bottom: 36px; }
+  .shelf-more { margin-top: 36px; }
+}
+
+/* ---------- visitors who ask for less motion get none ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .opening-words, .opening-words-in, .pic-pin { position: static; }
+  .will-rise { opacity: 1; }
+  .doors a:hover, .doors a:focus-visible, .doors a:active { flex-grow: 1; }
+  .doors a:hover .door-name, .doors a:focus-visible .door-name { transform: none; }
+  .row-arrow, .go-link span { transform: none !important; }
+  .speck:hover, .speck:focus-visible, .speck.is-awake { transform: none; outline: 2px solid #111111; outline-offset: 2px; }
+  .speck-num { font-size: 16px; }
+  .year-panel, .year-panel.is-open { clip-path: none; }
+  .lines line { transform: none !important; opacity: 1 !important; }
+}
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still { scroll-behavior: auto; }
+html.pp-still *, html.pp-still *::before, html.pp-still *::after { animation: none !important; transition: none !important; }
+html.pp-still .opening-words, html.pp-still.opening-words, html.pp-still .opening-words-in, html.pp-still.opening-words-in, html.pp-still .pic-pin, html.pp-still.pic-pin { position: static; }
+html.pp-still .will-rise, html.pp-still.will-rise { opacity: 1; }
+html.pp-still .doors a:hover, html.pp-still.doors a:hover, html.pp-still .doors a:focus-visible, html.pp-still.doors a:focus-visible, html.pp-still .doors a:active, html.pp-still.doors a:active { flex-grow: 1; }
+html.pp-still .doors a:hover .door-name, html.pp-still.doors a:hover .door-name, html.pp-still .doors a:focus-visible .door-name, html.pp-still.doors a:focus-visible .door-name { transform: none; }
+html.pp-still .row-arrow, html.pp-still.row-arrow, html.pp-still .go-link span, html.pp-still.go-link span { transform: none !important; }
+html.pp-still .speck:hover, html.pp-still.speck:hover, html.pp-still .speck:focus-visible, html.pp-still.speck:focus-visible, html.pp-still .speck.is-awake, html.pp-still.speck.is-awake { transform: none; outline: 2px solid #111111; outline-offset: 2px; }
+html.pp-still .speck-num, html.pp-still.speck-num { font-size: 16px; }
+html.pp-still .year-panel, html.pp-still.year-panel, html.pp-still .year-panel.is-open, html.pp-still.year-panel.is-open { clip-path: none; }
+html.pp-still .lines line, html.pp-still.lines line { transform: none !important; opacity: 1 !important; }
+
+
+/* ==========================================================================
+   The pages behind the Writings page: a type page and a shelf page.
+   Everything above is the Writings page's own look, unchanged.
+   ========================================================================== */
+/* The opening band is as tall as its words, so the rows a visitor clicks show without scrolling. */
+.behind .opening { min-height: 0; }
+.behind .opening-words { position: static; }
+.behind .opening-words-in { position: static; padding-top: 48px; padding-bottom: 64px; }
+.behind .opening-pic { padding-top: 48px; padding-bottom: 64px; display: flex; flex-direction: column; justify-content: flex-end; }
+/* The name is one clear step above the sentence, and no louder than the rows below it. */
+.behind .stage-title { font-size: clamp(40px, 3.6vw, 56px); line-height: 1.05; margin: 0 0 var(--gap-4); }
+.behind .stage-sentence { font-size: 28px; line-height: 1.25; font-weight: 500; text-indent: 0; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 0 40px;
+  font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.3;
+  color: var(--hand-black, #111); --cut-spacing: -0.01em; text-decoration: none;
+}
+.back-link span { display: inline-block; transition: transform 0.2s ease; }
+.back-link:hover span, .back-link:focus-visible span, .back-link:active span { transform: translateX(-4px); }
+
+/* The work on the page: a passage in the writing's own words, where the Writings page hangs its picture. */
+.passage { max-width: 34em; color: var(--hand-black, #111); --cut-spacing: -0.01em; }
+.passage p { font-family: 'Inter', sans-serif; font-weight: 400; font-size: 26px; line-height: 1.4; }
+.passage p + p { margin-top: 0.5em; }
+.passage .verse { white-space: pre-line; font-size: clamp(18px, 1.55vw, 24px); }
+.passage-from { margin-top: var(--gap-6); }
+.opening-pic :focus-visible { outline-color: #111111; }
+
+/* The rows. One height at rest and under the hand: the row turns solid and its arrow slides in, nothing more. */
+.behind .rooms .band:first-of-type { padding-top: 72px; }
+.rows { display: flex; flex-direction: column; margin: 0 calc(-1 * var(--edge)); }
+.rows a {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) 40px; column-gap: var(--column-gap); align-items: center;
+  min-height: 88px; padding: 20px var(--edge);
+  text-decoration: none; color: var(--ink);
+  border-top: 1px solid var(--rule);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.rows a:last-child { border-bottom: 1px solid var(--rule); }
+.row-name { font-family: 'Archivo', sans-serif; font-weight: 500; font-stretch: 112%; font-size: 30px; line-height: 1.2; letter-spacing: var(--cut-spacing); } :where(.row-name) { color: var(--ink-title); }
+.row-side { font-family: 'Inter', sans-serif; font-weight: 400; font-size: 20px; line-height: 1.4; }
+.rows .row-arrow { justify-self: end; font-size: 30px; line-height: 1; }
+.rows a:active { background-color: var(--ink); color: var(--ground); }
+@media (hover: hover) {
+  .rows a:hover, .rows a:focus-visible { background-color: var(--ink); color: var(--ground); }
+  .rows a:hover .row-arrow, .rows a:focus-visible .row-arrow { opacity: 1; transform: none; }
+}
+.rows a:focus-visible { outline-offset: -4px; outline-color: var(--ground); }
+/* The shelf's rows: the title leads, its kind and reading time sit at the right. */
+.rows-writings a { grid-template-columns: minmax(0, 1fr) auto 40px; min-height: 76px; padding-top: 16px; padding-bottom: 16px; }
+.rows-writings .row-name { font-size: 26px; }
+.rows-writings .row-side { font-size: 18px; white-space: nowrap; }
+
+/* The foot: where to go next, its name written above the arrow. */
+.foot-next { padding: 72px 0 96px; border-top: 0; }
+.foot-grid { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--gap-6); }
+.next-label { font-family: 'Inter', sans-serif; font-weight: 400; font-size: 18px; line-height: 1.3; margin: 0 0 var(--gap-3); }
+.foot-next .go-link, .foot-next .back-link { color: var(--ink); margin: 0; }
+
+@media (max-width: 999px) {
+  .behind .opening-pic { padding-top: 40px; }
+  .rows a { grid-template-columns: minmax(0, 1fr) 32px; row-gap: 6px; }
+  .rows .row-name { grid-column: 1; }
+  .rows .row-side { grid-column: 1; grid-row: 2; white-space: normal; }
+  .rows .row-arrow { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 700px) {
+  .behind .opening-words-in { padding: 28px var(--edge) 40px; }
+  .behind .opening-pic { padding: 36px var(--edge) 44px; }
+  .back-link { margin-bottom: 24px; }
+  .behind .stage-title { font-size: 38px; }
+  .behind .stage-sentence { font-size: 22px; }
+  .passage p { font-size: 20px; }
+  .behind .rooms .band:first-of-type { padding-top: 48px; }
+  .row-name { font-size: 24px; }
+  .row-side { font-size: 17px; }
+  .rows-writings .row-name { font-size: 22px; }
+  .rows-writings .row-side { font-size: 16px; }
+  .rows .row-arrow { font-size: 24px; }
+  .foot-next { padding: 48px 0 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .back-link span { transform: none !important; } }
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .back-link span, html.pp-still.back-link span { transform: none !important; }
+
+</style>
+<link rel="stylesheet" href="/tongue-filled.css">
+<style>:root { --tones: linear-gradient(to right, #3F3F3F 0.00% 2.63%, #3F3F3F 2.63% 5.26%, #3F3F3F 5.26% 7.89%, #3F3F3F 7.89% 10.53%, #3F3F3F 10.53% 13.16%, #4F3C17 13.16% 15.79%, #5C251B 15.79% 18.42%, #5E251B 18.42% 21.05%, #4D3D16 21.05% 23.68%, #493F15 23.68% 26.32%, #6F2820 26.32% 28.95%, #682E1E 28.95% 31.58%, #682E1E 31.58% 34.21%, #471715 34.21% 36.84%, #4B3E16 36.84% 39.47%, #4B3E16 39.47% 42.11%, #682E1E 42.11% 44.74%, #732421 44.74% 47.37%, #010201 47.37% 50.00%, #050402 50.00% 52.63%, #020303 52.63% 55.26%, #453E3D 55.26% 57.89%, #5F341C 57.89% 60.53%, #533B18 60.53% 63.16%, #464014 63.16% 65.79%, #503C18 65.79% 68.42%, #2D181B 68.42% 71.05%, #210D0A 71.05% 73.68%, #2F110E 73.68% 76.32%, #1F0A09 76.32% 78.95%, #473E31 78.95% 81.58%, #483E30 81.58% 84.21%, #453E32 84.21% 86.84%, #453E32 86.84% 89.47%, #144646 89.47% 92.11%, #443D42 92.11% 94.74%, #51393A 94.74% 97.37%, #5B333F 97.37% 100.00%); --tf-band: #384943; }</style>
+<link rel="stylesheet" href="/signs.css">
+<style id="pp-place-style">.tf-way { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; } .pp-band { flex: none; } @media (max-width: 860px) { .tf-way { flex-direction: column-reverse; align-items: flex-start; gap: 72px; } }</style>
+<style id="tongue-fill-sign">
+/* Item 16, December 5, 2026: the opening's empty grey takes one logotype, the room's own orange sign (it stood small at the
+   foot of this page). Large and centred in the space above the room's name; it draws itself once as a pen line and
+   blinks twice (signs.css, signs.js, as ruled October 30, 2026); under No motion or less motion it simply stands. */
+.tf-hero-sign { position: absolute; left: var(--tf-margin); right: var(--tf-margin); top: 0; bottom: 34%; display: flex; align-items: center; justify-content: center; }
+.pp-sign.tf-hero-sign .sign { width: min(880px, 64vw); max-width: 100%; height: auto; }
+@media (max-width: 760px) { .pp-sign.tf-hero-sign .sign { width: 84vw; } .tf-hero-sign { bottom: 40%; } }
+html.pp-still .pp-sign .drawn.done, html.pp-still .pp-sign .tone.done { animation: none !important; }
+html.pp-still .pp-sign .drawn g.part { mask: none !important; }
+</style>
+<link rel="stylesheet" href="/sun-moon.css">
+<link rel="stylesheet" href="/still.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://paraploo.com/#organization",
+      "name": "Paraploo",
+      "alternateName": "Oyparaploo",
+      "url": "https://paraploo.com/",
+      "founder": { "@id": "https://paraploo.com/#person" },
+      "sameAs": [
+        "https://www.youtube.com/@oyparaploo",
+        "https://www.reddit.com/user/oyparaploo/"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://paraploo.com/#person",
+      "name": "B. W. Otto",
+      "alternateName": ["Brian Otto", "Brian William Otto", "Reach Chimes"],
+      "description": "Writer and multisensory artist in the Twin Cities, Minnesota.",
+      "url": "https://paraploo.com/",
+      "worksFor": { "@id": "https://paraploo.com/#organization" },
+      "sameAs": [
+        "https://www.youtube.com/@oyparaploo",
+        "https://www.reddit.com/user/oyparaploo/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paraploo.com/#website",
+      "name": "Paraploo",
+      "url": "https://paraploo.com/",
+      "publisher": { "@id": "https://paraploo.com/#organization" }
+    }
+  ]
+}
+</script>
+<script src="/page-change.js"></script>
+<meta property="og:title" content="Tongue Fill">
+<meta property="og:description" content="Tongue Fill. Writings made of sound, and the logotypes to match. Paraploo.">
+<meta property="og:image" content="https://media.paraploo.com/site/images/logotypes/paraploo-style-02-dark-600.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://paraploo.com/tongue-fill">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://paraploo.com/tongue-fill">
+</head>
+
+<body class="room-page tongue-filled-page">
+<a class="pp-skip" href="#pp-main">Skip to the page</a>
+<div class="theme-strip"><span class="theme-date"><span class="sun-moon" aria-hidden="true"><svg class="sm-sun" viewBox="0 0 24 24" width="22" height="22" focusable="false" stroke-width="1.2"><circle cx="12" cy="12" r="4.2"/><path d="M12 5.4L12 1.2M8.7 6.28L7.5 4.21M6.28 8.7L2.65 6.6M5.4 12L3 12M6.28 15.3L2.65 17.4M8.7 17.72L7.5 19.79M12 18.6L12 22.8M15.3 17.72L16.5 19.79M17.72 15.3L21.35 17.4M18.6 12L21 12M17.72 8.7L21.35 6.6M15.3 6.28L16.5 4.21"/></svg><svg class="sm-moon" viewBox="0 0 24 24" width="22" height="22" focusable="false" stroke-width="1.2"><path d="M11.76 3.5A8.51 8.51 0 1 0 20.18 15.28A7.33 7.33 0 0 1 11.76 3.5Z"/></svg></span><span class="theme-date-full"></span><span class="theme-date-short"></span></span><span class="theme-controls"><button type="button" class="theme-choice" data-theme-choice="light">Light</button><span class="theme-dot"> &middot; </span><button type="button" class="theme-choice" data-theme-choice="dark">Dark</button><span class="still-rule" aria-hidden="true"></span><button type="button" class="still-choice" aria-pressed="false">No motion</button></span></div>
+<header class="pp-head" id="pp-head"><div class="pp-head-row"><a class="pp-mark" href="/">Paraploo</a><nav class="pp-words" aria-label="Main"><span class="pp-word"><a href="/writings" data-line="Stories, poems, plays, essays and letters, with the funny lines first." data-panel="read">Read</a></span><span class="pp-word"><a href="/look" data-line="Pen drawings, found things placed and photographed, collage, photographs and films." data-panel="look">Look</a></span><span class="pp-word"><a href="/listen" data-line="Favorite songs, experimental sound, and writings to read out loud." data-panel="listen">Listen</a></span><span class="pp-word"><a href="/walks" data-line="Guided tours through the writings and the pictures. Each one says how long it takes." data-panel="tour">Tour</a></span></nav><button class="pp-find-btn" type="button" data-find-open aria-haspopup="dialog" data-line="Search, or let Paraploo choose something for you."><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6"/><path d="M13.2 13.2 18 18"/></svg> Find</button></div><p class="pp-line" id="pp-line" aria-hidden="true"></p></header>
+
+<main id="pp-main">
+<div class="tf-room">
+<section class="tf-hero" aria-labelledby="tf-title">
+  <div class="pp-sign tf-hero-sign" aria-hidden="true"><svg class="sign drawn" data-end="1.65" viewBox="-6 -6 3398 416" role="img" aria-label="Paraploo"><defs><mask id="paraploo-orange-m0" maskUnits="userSpaceOnUse" x="-50" y="-50" width="3486" height="504"><g fill="none" stroke-width="58.4" stroke-linecap="round" stroke-linejoin="round"><polyline pathLength="1" points="19.0,375.0 18.0,202.0 21.0,166.0 25.0,147.0 33.0,124.0 43.0,105.0 53.0,91.0 74.0,69.0 92.0,55.0 117.0,41.0 148.0,30.0 177.0,24.0 218.0,21.0 261.0,24.0 292.0,30.0 320.0,40.0 351.0,57.0 381.0,84.0 398.0,108.0 409.0,132.0 415.0,153.0 418.0,172.0 419.0,215.0 415.0,247.0 408.0,270.0 392.0,301.0 383.0,313.0 367.0,329.0 348.0,343.0 313.0,360.0 281.0,369.0 256.0,373.0 200.0,375.0" style="--d:0.007s;--t:0.407s"/><polyline pathLength="1" points="455.0,254.0 477.0,252.0 486.0,249.0 489.0,246.0 557.0,86.0 572.0,59.0 595.0,38.0 620.0,26.0 644.0,20.0 677.0,19.0 702.0,23.0 727.0,33.0 744.0,44.0 761.0,62.0 771.0,80.0 842.0,246.0 847.0,250.0 860.0,253.0 910.0,254.0" style="--d:0.168s;--t:0.268s"/><polyline pathLength="1" points="911.0,253.0 911.0,168.0 913.0,144.0 921.0,115.0 932.0,94.0 957.0,65.0 981.0,47.0 1012.0,34.0 1026.0,31.0 1053.0,29.0 1183.0,29.0 1208.0,31.0 1235.0,39.0 1252.0,48.0 1264.0,57.0 1280.0,73.0 1289.0,85.0 1298.0,102.0 1305.0,125.0 1307.0,144.0 1306.0,169.0 1302.0,189.0 1296.0,204.0 1284.0,221.0 1274.0,249.0" style="--d:0.336s;--t:0.272s"/><polyline pathLength="1" points="911.0,255.0 911.0,375.0" style="--d:0.336s;--t:0.120s"/><polyline pathLength="1" points="1190.0,261.0 1194.0,262.0 1212.0,258.0 1237.0,256.0 1273.0,250.0" style="--d:0.439s;--t:0.120s"/><polyline pathLength="1" points="1274.0,250.0 1278.0,254.0 1350.0,254.0 1374.0,249.0 1389.0,218.0 1447.0,81.0 1460.0,59.0 1480.0,40.0 1502.0,28.0 1532.0,20.0 1565.0,19.0 1590.0,23.0 1613.0,32.0 1633.0,45.0 1651.0,65.0 1658.0,78.0 1731.0,248.0 1742.0,252.0 1757.0,254.0 1799.0,254.0" style="--d:0.470s;--t:0.294s"/><polyline pathLength="1" points="1800.0,253.0 1800.0,196.0 1802.0,169.0 1806.0,149.0 1815.0,123.0 1824.0,106.0 1837.0,88.0 1859.0,66.0 1883.0,49.0 1908.0,37.0 1933.0,29.0 1959.0,24.0 2002.0,21.0 2043.0,24.0 2073.0,30.0 2104.0,41.0 2134.0,58.0 2165.0,87.0 2174.0,99.0 2186.0,121.0 2197.0,156.0 2201.0,190.0 2200.0,223.0 2193.0,260.0 2183.0,285.0 2166.0,311.0 2151.0,327.0 2131.0,342.0 2111.0,353.0 2086.0,363.0 2063.0,369.0 2037.0,373.0 1981.0,375.0" style="--d:0.665s;--t:0.362s"/><polyline pathLength="1" points="1800.0,375.0 1800.0,255.0" style="--d:0.665s;--t:0.120s"/><polyline pathLength="1" points="2357.0,31.0 2357.0,227.0 2362.0,248.0 2388.0,254.0 2491.0,254.0" style="--d:0.870s;--t:0.128s"/><polyline pathLength="1" points="2526.0,203.0 2529.0,166.0 2533.0,147.0 2541.0,124.0 2560.0,92.0 2581.0,70.0 2612.0,48.0 2638.0,36.0 2680.0,25.0 2728.0,21.0 2769.0,24.0 2798.0,30.0 2839.0,46.0 2869.0,66.0 2898.0,97.0 2915.0,129.0 2923.0,155.0 2926.0,174.0 2927.0,219.0 2922.0,255.0 2916.0,275.0 2908.0,293.0 2889.0,321.0 2867.0,342.0 2835.0,362.0 2804.0,374.0 2785.0,379.0 2757.0,383.0 2711.0,384.0 2675.0,380.0 2641.0,371.0 2612.0,358.0 2583.0,338.0 2562.0,317.0 2549.0,298.0 2541.0,282.0 2534.0,263.0 2529.0,241.0 2526.0,203.0" style="--d:0.933s;--t:0.452s"/><polyline pathLength="1" points="2966.0,195.0 2968.0,168.0 2973.0,145.0 2980.0,125.0 2988.0,109.0 3001.0,90.0 3030.0,62.0 3059.0,44.0 3096.0,30.0 3143.0,22.0 3190.0,22.0 3229.0,28.0 3266.0,40.0 3298.0,58.0 3326.0,83.0 3345.0,109.0 3358.0,139.0 3365.0,172.0 3367.0,213.0 3363.0,248.0 3358.0,267.0 3350.0,287.0 3330.0,319.0 3305.0,343.0 3289.0,354.0 3270.0,364.0 3236.0,376.0 3196.0,383.0 3151.0,384.0 3109.0,379.0 3070.0,367.0 3034.0,347.0 3021.0,337.0 3004.0,320.0 2984.0,290.0 2972.0,258.0 2968.0,238.0 2966.0,195.0" style="--d:1.095s;--t:0.452s"/></g></mask></defs><g id="paraploo-orange-ink" class="part" mask="url(#paraploo-orange-m0)" fill="#ff9933">
+<path d="M0 0 C0.24 0.21 0.24 0.21 1.47 1.29 C36.95 32.52 56.27 76.19 60 123 C60.15 126.34 60.19 129.67 60.2 133.01 C60.21 133.93 60.22 134.86 60.22 135.81 C60.24 138.77 60.25 141.73 60.25 144.69 C60.25 145.7 60.25 146.71 60.25 147.75 C60.24 162.37 60 176.64 57 191 C56.83 191.84 56.66 192.68 56.48 193.55 C51.02 219.4 40.57 244.28 24 265 C23.53 265.58 23.07 266.17 22.59 266.77 C-12.5 310.25 -66.16 331.18 -120.56 337.25 C-145.6 339.67 -170.88 339.09 -196 339 C-196 326.79 -196 314.58 -196 302 C-192.04 301.96 -188.09 301.93 -184.01 301.89 C-180.77 301.85 -177.53 301.81 -174.29 301.76 C-170.92 301.72 -167.54 301.68 -164.17 301.65 C-112.5 301.2 -59.36 293.24 -20 257 C-19.74 256.77 -19.74 256.77 -18.45 255.6 C7.08 232.32 21.33 196.21 23 162 C24.66 114.81 16.07 71.74 -16.31 35.75 C-19.36 32.59 -22.6 29.77 -26 27 C-26.94 26.23 -27.87 25.45 -28.84 24.66 C-37.01 18.05 -45.68 12.82 -55 8 C-55.61 7.68 -56.21 7.37 -56.83 7.04 C-80.07 -4.9 -106.09 -10.78 -132 -13 C-133.27 -13.11 -134.55 -13.22 -135.86 -13.34 C-187.86 -17.2 -245.78 -8.96 -286.98 25.49 C-288.64 26.98 -290.28 28.49 -291.91 30.03 C-293.73 31.75 -295.6 33.31 -297.56 34.88 C-325.16 58.54 -337 98.44 -339.79 133.3 C-340.24 141.16 -340.18 149.03 -340.21 156.91 C-340.21 158.9 -340.22 160.89 -340.24 162.88 C-340.26 168.26 -340.28 173.63 -340.3 179.01 C-340.33 184.64 -340.35 190.27 -340.38 195.89 C-340.43 206.54 -340.47 217.19 -340.52 227.83 C-340.57 239.96 -340.62 252.08 -340.68 264.21 C-340.79 289.14 -340.9 314.07 -341 339 C-352.88 339 -364.76 339 -377 339 C-377.07 312.03 -377.12 285.07 -377.16 258.1 C-377.17 245.58 -377.19 233.06 -377.23 220.53 C-377.26 209.61 -377.28 198.68 -377.28 187.76 C-377.29 181.98 -377.3 176.2 -377.32 170.43 C-377.49 123.47 -377.49 123.47 -374 105 C-373.94 104.66 -373.94 104.66 -373.62 102.92 C-372.92 99.24 -372.12 95.62 -371.19 92 C-370.93 90.96 -370.67 89.93 -370.4 88.86 C-366.67 74.34 -361.03 61.21 -354 48 C-353.68 47.39 -353.37 46.79 -353.04 46.16 C-334.8 11.52 -302.86 -13.54 -268 -30 C-267.45 -30.26 -267.45 -30.26 -264.64 -31.59 C-184.55 -67.67 -67.17 -59.23 0 0 Z "  transform="translate(378,55)"/>
+<path d="M0 0 C12.89 12 23.17 24.71 32 40 C32.65 41.08 33.29 42.16 33.96 43.27 C44.72 61.84 50.66 82.92 54 104 C54.09 104.57 54.09 104.57 54.56 107.45 C56.28 119.39 56.4 131.27 56.38 143.31 C56.37 143.84 56.37 143.84 56.37 146.53 C56.33 162.99 55.65 178.88 52 195 C51.89 195.48 51.89 195.48 51.35 197.92 C44.84 226.21 31.98 253.48 12.06 274.78 C10.23 276.76 8.52 278.79 6.81 280.88 C-24.64 316.71 -74.3 334.01 -120 341 C-120.85 341.13 -121.69 341.27 -122.56 341.4 C-148.61 345.27 -177.99 344.93 -204 341 C-204.9 340.87 -205.79 340.74 -206.71 340.61 C-247.23 334.64 -286.71 320.04 -318 293 C-318.8 292.31 -319.61 291.61 -320.43 290.9 C-322.99 288.64 -325.5 286.33 -328 284 C-328.88 283.19 -329.75 282.38 -330.65 281.55 C-363.68 249.89 -379.92 203.08 -381.13 157.98 C-382.34 98.73 -369.42 45.89 -327.62 2.31 C-294.02 -30.32 -248.65 -47.5 -203 -54 C-202.09 -54.13 -201.18 -54.26 -200.24 -54.4 C-130.39 -63.89 -52.86 -48.66 0 0 Z M-262 1 C-262.68 1.34 -263.36 1.69 -264.06 2.04 C-283.44 11.98 -300.74 25.69 -314 43 C-314.65 43.82 -315.31 44.63 -315.98 45.47 C-334.92 69.98 -344.19 102.3 -345 133 C-345.02 133.74 -345.04 134.48 -345.06 135.24 C-346.13 180.02 -335.37 221.29 -305 255 C-304.38 255.7 -303.76 256.41 -303.12 257.13 C-285.71 275.76 -261.87 288.04 -238 296 C-237.63 296.12 -237.63 296.12 -235.78 296.75 C-182.63 314.52 -114.57 312.09 -64.08 287.06 C-49.14 279.47 -36.22 270.57 -24 259 C-23.1 258.17 -22.21 257.34 -21.29 256.48 C-14.13 249.62 -8.39 242.29 -3 234 C-2.3 232.92 -1.6 231.84 -0.88 230.73 C14.8 204.94 20.47 174.22 20.31 144.38 C20.31 143.64 20.31 142.9 20.31 142.14 C20.15 105.44 11.06 68.52 -13 40 C-13.36 39.56 -13.36 39.56 -15.21 37.36 C-25.44 25.6 -36.9 16.36 -50 8 C-50.58 7.63 -51.16 7.25 -51.76 6.87 C-110.17 -30.09 -201.31 -29.7 -262 1 Z "  transform="translate(2890,60)"/>
+<path d="M0 0 C5.71 5.28 10.69 10.9 15.38 17.12 C16.17 18.17 16.97 19.22 17.8 20.29 C50.31 63.69 58.65 121.51 51.78 174.34 C45.9 215.01 30.32 249.03 2.38 279.12 C1.8 279.77 1.22 280.41 0.62 281.07 C-35.79 319.85 -94.93 338.52 -146.75 340.19 C-152.71 340.34 -158.66 340.37 -164.62 340.38 C-165.55 340.38 -166.48 340.38 -167.43 340.38 C-224.24 340.31 -279.98 325.86 -323.62 288.12 C-324.45 287.42 -325.28 286.71 -326.13 285.99 C-362.33 254.39 -380.46 209.01 -384.16 161.72 C-387.76 107.15 -377.25 52.36 -340.62 10.12 C-339.87 9.25 -339.12 8.37 -338.34 7.47 C-333.75 2.25 -329.02 -2.49 -323.62 -6.88 C-323.13 -7.28 -322.64 -7.68 -322.14 -8.1 C-288.7 -35.46 -249.2 -50.89 -206.62 -56.88 C-205.79 -56.99 -204.95 -57.11 -204.09 -57.23 C-131.06 -66.96 -55.16 -50.01 0 0 Z M-304.62 26.12 C-305.36 26.8 -306.1 27.47 -306.86 28.16 C-332.78 52.7 -346.57 90.51 -347.83 125.75 C-347.95 130.77 -347.96 135.79 -347.94 140.81 C-347.94 141.7 -347.93 142.58 -347.93 143.49 C-347.89 156.25 -347.53 168.64 -344.62 181.12 C-344.54 181.51 -344.54 181.51 -344.12 183.46 C-335.78 221.46 -313.82 252.51 -281.62 274.12 C-254.76 291.22 -224.13 299.98 -192.62 303.12 C-191.57 303.24 -190.52 303.35 -189.43 303.46 C-134.31 308.4 -76.56 297.5 -33.18 261.71 C-2.16 235.55 12.74 198.91 16.67 159.16 C20.16 116.7 12.1 72.81 -14.69 38.75 C-47.72 -0.04 -93.55 -17.8 -143.47 -22.21 C-201.58 -26.46 -261.22 -14.84 -304.62 26.12 Z "  transform="translate(3332.625,62.875)"/>
+<path d="M0 0 C12.17 10.59 20.96 22.45 27.79 37.02 C27.96 37.38 27.96 37.38 28.81 39.2 C33.43 49.15 37.66 59.26 41.93 69.36 C44.49 75.42 47.06 81.47 49.63 87.52 C50.13 88.7 50.63 89.88 51.15 91.09 C54.62 99.27 58.13 107.45 61.68 115.6 C65.86 125.19 69.99 134.79 74.11 144.41 C74.38 145.03 74.64 145.64 74.91 146.28 C77.35 151.95 79.77 157.63 82.2 163.3 C83.23 165.71 84.26 168.11 85.29 170.52 C86.23 172.72 87.18 174.93 88.12 177.14 C91.78 185.69 95.51 194.2 99.24 202.72 C110.79 203.05 122.34 203.38 134.24 203.72 C134.22 199.12 134.2 194.51 134.17 189.76 C134.16 186.78 134.15 183.8 134.14 180.82 C134.13 176.13 134.12 171.43 134.09 166.74 C134 151.53 133.96 136.37 135.11 121.19 C135.19 120.18 135.26 119.17 135.34 118.13 C138.24 84.68 153.53 53.23 176.77 29.24 C178.3 27.67 179.8 26.07 181.3 24.47 C207.34 -2.81 244.47 -19.41 282.2 -20.51 C291.92 -20.73 301.64 -20.7 311.37 -20.68 C315.93 -20.67 320.5 -20.68 325.07 -20.68 C332.73 -20.69 340.39 -20.68 348.06 -20.67 C356.87 -20.65 365.67 -20.66 374.48 -20.67 C382.1 -20.69 389.72 -20.69 397.34 -20.68 C401.87 -20.68 406.39 -20.68 410.92 -20.69 C454.11 -20.77 454.11 -20.77 472.74 -14.21 C473.6 -13.92 474.46 -13.62 475.35 -13.32 C489 -8.43 502 -1.46 513.24 7.72 C513.78 8.16 514.32 8.59 514.88 9.04 C543.28 32.1 562.81 63.58 567.06 100.28 C569.6 134.09 565.94 170.04 542.97 196.74 C542.4 197.4 541.83 198.05 541.24 198.72 C540.75 199.38 540.75 199.38 538.24 202.72 C559.69 202.72 581.14 202.72 603.24 202.72 C607.2 193.48 611.16 184.24 615.24 174.72 C617.08 170.43 618.92 166.13 620.82 161.71 C621.34 160.5 621.85 159.3 622.38 158.06 C624.79 152.46 627.19 146.85 629.59 141.25 C630.65 138.77 631.72 136.28 632.78 133.8 C633.05 133.18 633.31 132.56 633.59 131.93 C637.87 121.93 642.15 111.93 646.43 101.92 C650.7 91.94 654.98 81.96 659.27 71.98 C661.71 66.31 664.14 60.63 666.55 54.94 C667.8 51.98 669.07 49.03 670.34 46.07 C671.13 44.21 671.91 42.34 672.7 40.48 C682.56 17.61 699.43 -1.19 721.24 -13.28 C721.54 -13.45 721.54 -13.45 723.07 -14.3 C758.35 -33.76 801.35 -36.1 839.8 -25.65 C859.69 -19.88 876.66 -9.83 892.24 3.72 C892.87 4.26 893.49 4.8 894.13 5.36 C911.12 21.15 919.18 44.83 928.12 65.6 C929.14 67.97 930.17 70.34 931.19 72.72 C934.22 79.72 937.23 86.72 940.24 93.72 C940.66 94.69 941.07 95.65 941.5 96.65 C945.87 106.81 950.23 116.98 954.57 127.15 C959.27 138.12 963.97 149.1 968.67 160.07 C970.02 163.22 971.37 166.37 972.71 169.52 C974.22 173.03 975.73 176.55 977.23 180.07 C977.68 181.12 978.13 182.16 978.59 183.24 C979.01 184.22 979.43 185.21 979.87 186.23 C980.27 187.16 980.67 188.09 981.08 189.04 C982.51 192.34 984.02 195.61 985.54 198.87 C986.24 200.72 986.24 200.72 986.24 203.72 C998.45 203.72 1010.66 203.72 1023.24 203.72 C1023.22 200.97 1023.2 198.22 1023.17 195.38 C1022.82 143.45 1027.25 92.29 1060.24 49.72 C1060.87 48.89 1061.5 48.05 1062.15 47.2 C1072.63 33.79 1085.17 21.32 1099.24 11.72 C1099.91 11.26 1100.59 10.8 1101.28 10.32 C1143.05 -18.06 1191.83 -28.49 1241.74 -28.53 C1242.59 -28.53 1243.45 -28.53 1244.33 -28.53 C1297.14 -28.46 1349.59 -16.57 1392.24 15.72 C1393.21 16.45 1394.18 17.17 1395.18 17.92 C1432.4 47.04 1453.43 89.7 1459.7 135.98 C1465.6 185.1 1459.94 241.1 1429.24 281.72 C1429.05 281.99 1429.05 281.99 1428.07 283.32 C1417.49 297.8 1404.93 310.42 1390.24 320.72 C1389.73 321.08 1389.73 321.08 1387.13 322.91 C1331.81 360.01 1268.53 362 1204.24 361.72 C1204.24 349.51 1204.24 337.3 1204.24 324.72 C1208.19 324.69 1212.13 324.65 1216.2 324.61 C1219.43 324.57 1222.67 324.53 1225.9 324.49 C1229.27 324.44 1232.63 324.41 1236 324.38 C1289.94 323.9 1341.99 314.75 1383.24 277.72 C1383.89 277.15 1384.55 276.59 1385.22 276 C1413.69 249.62 1422.79 208.8 1424.37 171.7 C1425.2 129.73 1413.15 89.26 1383.99 58.54 C1347.92 21.59 1295.38 9.4 1245.29 8.49 C1191.84 8.16 1140.13 21.79 1101.24 59.72 C1075.56 85.32 1061.35 123.25 1061.09 159.35 C1061.09 160.14 1061.08 160.93 1061.08 161.74 C1061.08 162.6 1061.07 163.46 1061.07 164.35 C1061.05 167.21 1061.05 170.07 1061.04 172.93 C1061.03 174.99 1061.02 177.05 1061.01 179.11 C1060.98 184.69 1060.96 190.26 1060.94 195.84 C1060.92 201.67 1060.89 207.51 1060.86 213.34 C1060.81 224.38 1060.77 235.42 1060.72 246.46 C1060.68 259.03 1060.62 271.6 1060.57 284.17 C1060.45 310.02 1060.34 335.87 1060.24 361.72 C1048.03 361.72 1035.82 361.72 1023.24 361.72 C1023.24 321.79 1023.24 281.86 1023.24 240.72 C1009.05 240.72 994.86 240.72 980.24 240.72 C967.9 237.36 961.92 234.03 955.24 223.72 C953.45 220.26 951.95 216.7 950.47 213.1 C950.25 212.58 950.25 212.58 949.15 209.96 C947.71 206.55 946.29 203.14 944.87 199.72 C943.85 197.3 942.83 194.88 941.81 192.46 C940.22 188.69 938.63 184.91 937.05 181.14 C931.54 168.01 925.92 154.93 920.3 141.85 C918.32 137.22 916.33 132.58 914.34 127.95 C913.84 126.8 913.35 125.65 912.84 124.46 C909.66 117.03 906.49 109.6 903.33 102.16 C901.42 97.68 899.52 93.2 897.61 88.72 C896.31 85.67 895.02 82.63 893.73 79.58 C881.22 50.01 869.08 27.04 838.24 13.72 C809.65 2.73 778.38 2.94 749.99 14.54 C743.66 17.38 737.9 20.71 732.24 24.72 C731.4 25.31 730.56 25.89 729.69 26.49 C720.39 33.37 713.68 42.3 708.6 52.62 C708.26 53.3 707.93 53.98 707.58 54.67 C702.53 65.05 698.16 75.72 693.68 86.35 C692.67 88.74 691.66 91.12 690.64 93.51 C688.81 97.84 686.98 102.17 685.15 106.49 C681.92 114.12 678.68 121.75 675.43 129.37 C674.96 130.48 674.49 131.58 674 132.72 C671.64 138.27 669.28 143.82 666.91 149.36 C662.41 159.91 657.93 170.46 653.49 181.03 C651.4 186.02 649.3 191.01 647.2 195.99 C646.2 198.37 645.2 200.75 644.21 203.13 C642.83 206.44 641.44 209.73 640.05 213.03 C639.85 213.51 639.85 213.51 638.84 215.96 C634.73 225.62 629.13 234.47 619.05 238.63 C610.15 241.31 601.29 241.16 592.09 241.14 C590.27 241.15 588.46 241.16 586.64 241.17 C581.74 241.19 576.84 241.19 571.93 241.19 C567.84 241.19 563.74 241.2 559.64 241.21 C549.98 241.23 540.31 241.23 530.65 241.22 C520.68 241.22 510.71 241.24 500.74 241.28 C492.17 241.31 483.61 241.32 475.04 241.32 C469.92 241.31 464.81 241.32 459.7 241.34 C454.89 241.37 450.09 241.36 445.29 241.34 C443.53 241.34 441.77 241.34 440 241.36 C437.6 241.38 435.2 241.36 432.79 241.34 C432.09 241.36 431.4 241.37 430.68 241.38 C426.84 241.31 425.34 240.81 422.35 238.3 C419.63 234.97 418.41 233.06 417.87 228.79 C418.35 224.88 419.57 223.58 422.24 220.72 C430.84 215.2 440.25 212.22 450.06 209.69 C453.59 208.78 457.09 207.81 460.61 206.85 C461.28 206.66 461.96 206.48 462.66 206.29 C486.85 199.63 507.45 189.13 520.24 166.72 C532.73 141.93 533.58 111.48 525.34 85.25 C516.86 60.08 497.78 38.83 474.24 26.72 C471.16 25.28 468.04 24 464.87 22.79 C464.17 22.51 463.48 22.24 462.77 21.97 C444.11 15.35 424.23 16.27 404.74 16.32 C400.51 16.33 396.27 16.32 392.03 16.32 C384.92 16.31 377.81 16.32 370.7 16.33 C362.54 16.35 354.37 16.34 346.2 16.33 C339.13 16.31 332.07 16.31 325 16.32 C320.8 16.32 316.6 16.32 312.41 16.31 C271.8 16.23 236.47 22.32 206.34 51.53 C184.56 73.47 172.12 102.78 172.08 133.72 C172.08 134.21 172.08 134.21 172.07 136.69 C172.05 139.95 172.05 143.21 172.04 146.48 C172.03 148.82 172.02 151.17 172.01 153.52 C171.98 159.88 171.96 166.23 171.94 172.59 C171.92 178.57 171.9 184.54 171.87 190.52 C171.82 202.35 171.78 214.18 171.74 226.01 C171.7 237.5 171.66 248.99 171.61 260.48 C171.61 260.83 171.61 260.83 171.61 262.63 C171.59 266.18 171.58 269.74 171.57 273.29 C171.45 302.77 171.34 332.25 171.24 361.72 C159.03 361.72 146.82 361.72 134.24 361.72 C134.24 321.79 134.24 281.86 134.24 240.72 C120.38 240.72 106.52 240.72 92.24 240.72 C74.39 235.23 74.39 235.23 69.52 226.7 C68.9 225.49 68.3 224.27 67.7 223.05 C67.36 222.36 67.02 221.67 66.67 220.96 C61.46 210.23 56.9 199.2 52.24 188.22 C51.19 185.75 50.13 183.27 49.07 180.8 C47.16 176.31 45.25 171.82 43.33 167.33 C39.94 159.35 36.53 151.37 33.11 143.39 C32.86 142.81 32.86 142.81 31.6 139.87 C29.12 134.07 26.63 128.28 24.14 122.48 C23.15 120.17 22.16 117.87 21.17 115.56 C20.68 114.43 20.2 113.29 19.7 112.12 C16.66 105.05 13.65 97.97 10.65 90.89 C8.66 86.2 6.67 81.51 4.67 76.82 C3.73 74.62 2.8 72.42 1.87 70.22 C-7.53 47.85 -17.96 30.61 -39.76 18.72 C-40.14 18.49 -40.14 18.49 -42.1 17.34 C-66.09 3.97 -97.09 2.56 -123.14 9.55 C-137.86 13.78 -151.4 20.31 -162.76 30.72 C-163.52 31.4 -164.29 32.07 -165.08 32.77 C-177.96 44.75 -183.7 61.28 -190.32 77.16 C-191.33 79.56 -192.34 81.97 -193.36 84.37 C-195.19 88.72 -197.03 93.08 -198.86 97.44 C-203.46 108.41 -208.12 119.35 -212.78 130.29 C-214.2 133.6 -215.61 136.92 -217.02 140.23 C-218.93 144.72 -220.85 149.21 -222.76 153.69 C-224.57 157.93 -226.37 162.17 -228.18 166.41 C-230.93 172.85 -233.67 179.3 -236.43 185.74 C-237.74 188.82 -239.05 191.9 -240.36 194.98 C-241.82 198.39 -243.27 201.79 -244.73 205.2 C-245.15 206.19 -245.57 207.18 -246.01 208.2 C-256.56 232.8 -256.56 232.8 -267.28 237.93 C-278.22 241.74 -289.13 241.17 -300.57 240.97 C-302.63 240.95 -304.69 240.93 -306.75 240.92 C-311.75 240.88 -316.75 240.8 -321.76 240.72 C-321.76 228.51 -321.76 216.3 -321.76 203.72 C-309.55 203.39 -297.34 203.06 -284.76 202.72 C-273.08 175.91 -261.45 149.08 -250.01 122.16 C-242.84 105.29 -235.64 88.43 -228.38 71.6 C-228.01 70.72 -227.63 69.85 -227.24 68.94 C-223.2 59.57 -219.11 50.21 -214.94 40.89 C-214.58 40.07 -214.21 39.25 -213.83 38.4 C-201.13 10.16 -178.67 -9.8 -150.12 -21.35 C-138.92 -25.57 -127.61 -28.62 -115.76 -30.28 C-115.1 -30.37 -114.45 -30.46 -113.77 -30.56 C-73.16 -35.75 -31.76 -26.22 0 0 Z "  transform="translate(758.7578125,32.27734375)"/>
+<path d="M0 0 C12.21 0 24.42 0 37 0 C37 73.92 37 147.84 37 224 C81.22 224 125.44 224 171 224 C171 236.21 171 248.42 171 261 C152.92 261.07 134.84 261.12 116.76 261.16 C108.36 261.17 99.96 261.19 91.57 261.23 C84.25 261.26 76.93 261.28 69.61 261.28 C65.73 261.29 61.86 261.3 57.98 261.32 C54.33 261.34 50.68 261.34 47.03 261.34 C45.06 261.34 43.09 261.36 41.13 261.37 C29.15 261.33 20.17 258.91 11 251 C1.83 241.33 -0.16 230.45 -0.12 217.54 C-0.12 216.61 -0.12 215.67 -0.12 214.71 C-0.12 211.6 -0.12 208.48 -0.11 205.37 C-0.11 203.13 -0.11 200.89 -0.11 198.66 C-0.11 192.59 -0.11 186.52 -0.1 180.45 C-0.1 174.11 -0.09 167.77 -0.09 161.42 C-0.09 150.78 -0.08 140.13 -0.08 129.49 C-0.07 118.52 -0.06 107.56 -0.05 96.6 C-0.05 95.92 -0.05 95.25 -0.05 94.55 C-0.05 91.16 -0.05 87.77 -0.05 84.37 C-0.04 56.25 -0.02 28.12 0 0 Z "  transform="translate(2339,12)"/>
+</g></svg></div>
+  <div class="tf-hero-shade" aria-hidden="true"></div>
+  <div class="tf-hero-cap"><h1 class="tf-name" id="tf-title">Tongue Fill</h1><p class="tf-line">Writings made of sound, and the logotypes to match.</p></div>
+</section>
+<nav class="tf-band tf-filters" aria-label="Tongue Fill"><a href="#writings" data-sec="writings">Writings</a><span class="tf-bar" aria-hidden="true"></span><a href="#logotypes" data-sec="logotypes">Logotypes</a><span class="tf-bar" aria-hidden="true"></span><a href="#say-zone-doanna-heato" data-sec="say-zone-doanna-heato">Say Zone Doanna Heato</a><span class="tf-bar" aria-hidden="true"></span><a href="#kow-kwo-poe" data-sec="kow-kwo-poe">Kow Kwo Poe</a><span class="tf-bar" aria-hidden="true"></span><a href="#fois-aho-zahg" data-sec="fois-aho-zahg">Fois Aho Zahg</a><span class="tf-bar" aria-hidden="true"></span><a href="#drooles-lucid-pah-sahge" data-sec="drooles-lucid-pah-sahge">Drooles Lucid Pah Sahge</a><span class="tf-bar" aria-hidden="true"></span><a href="#ah-ah-ah-ah" data-sec="ah-ah-ah-ah">Ah Ah Ah Ah</a><span class="tf-bar" aria-hidden="true"></span><a href="#woa-mun" data-sec="woa-mun">Woa Mun</a><span class="tf-bar" aria-hidden="true"></span><a href="#desert-murat-fait" data-sec="desert-murat-fait">Desert Murat Fait</a><span class="tf-bar" aria-hidden="true"></span><a href="#shoe-whah-si-daye-sew" data-sec="shoe-whah-si-daye-sew">Shoe Whah Si Daye Sew</a></nav>
+<section class="tf-section" id="writings" aria-labelledby="tf-h-writings">
+<div class="tf-band tf-head"><h2 id="tf-h-writings">Writings</h2></div>
+<a class="tf-full tf-will tf-word" href="/musicology/stories-and-essays/mosaic-ottootto-music-distressed-puma" style="--seat:#3F3F3F">
+  <span class="tf-sound" aria-hidden="true">That’s always ... mixing Song - Sound comes pure coal legal - innocent Diamonds. Holy - sacred Straw. Eh we troubled Tummy ringlet butterflies. Substantial black yellow beaded mummys and our Flower pattern fabric Mommies. During first dusk hours Raise Up Mother Earth Dawo. Camelia. Ta ma time ahh ya. Amazing Maze ... eh moe. Woe. Don’t say ... tutza …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-label">Poem</span><span class="tf-title">Mosaic ~ ottootto Music ( Distressed Puma )</span><span class="tf-sub">1 minute · 2025</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+<div class="tf-row tf-row-two">
+<a class="tf-tile tf-will tf-word" href="/words/2025-variety/parnassian-notes-ottootto-life-they-them-us/" style="--seat:#3F3F3F">
+  <span class="tf-sound" aria-hidden="true">Mwa seh mon twa, ey butty butty mo, cun doosh sunny wah, mosay alley Ellie. In a reflections river moment a glossy eye is wide open. Bad city strain ? Order lo mein. Es shtray okay kitty stay. Homie my ami toilet see you another day and your bathroom baptism mosaic window. Angels selious nus kings and heads of states …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">Parnassian Notes</span><span class="tf-sub">Poem · 1 minute · 2025</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-word" href="/words/2026-variety/about-our-training-that-includes-countless-anamehliez/" style="--seat:#3F3F3F">
+  <span class="tf-sound" aria-hidden="true">Paraploo is The Thing patterns can&#x27;t absorb ... a &quot;rescued oddity&quot; ... Our population and propagation of marks that prefer to not be an alphabet ... A curious type of strange sweetness riding in front of smoothness ... No plural prized aberration no service ... Anomalies is an ice sheet&#x27;s English word ... belonging to the biology of wolves ... …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">About Our Training That Includes Countless Anämehliēz</span><span class="tf-sub">Poem · 1 minute · 2026</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+</div>
+<div class="tf-row tf-row-three">
+<a class="tf-tile tf-will tf-word" href="/words/2026-variety/mon-day-key-in-a-mist/" style="--seat:#3F3F3F">
+  <span class="tf-sound" aria-hidden="true">Paraploo Personnel Experience ... refers to this journey ... and interactions that beings have within any organization ... Encompassing every touchpoint from bonding to natural instinct development ... Our PE is also holistic multi-sensory engagement while at play with and without friendly company ... or in other words as solo time spent exploring and experimenting ... Daily boarding with nature&#x27;s …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">Mon&#x27;Day-key, in a Mist</span><span class="tf-sub">Essay · 1 minute · 2026</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-word" href="/words/2026-variety/welcome-back-caw/" style="--seat:#3F3F3F">
+  <span class="tf-sound" aria-hidden="true">Inna&#x27;Caw-soe Tehah ... was a bustling lack-of taking over cargo ... The lines began rebuilt under terminal openings ... Ohn saye tu cutting time brought on by post war crossed swords ... Haneda&#x27;s role shifted to unique half on flows ... Ess eh flawn mitt tata ... Tama Cunn Shay River ... Welcome back ... El&#x27;Lah-reeve Rah ... doe-zzz-y summer …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">Welcome Back Caw</span><span class="tf-sub">Poem · 1 minute · 2026</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-word" href="/words/2026-variety/fun-with-a-severed-half-that-reads-as-ploo/" style="--seat:#4F3C17">
+  <span class="tf-sound" aria-hidden="true">... ploo ... is a nobody word ... and that&#x27;s why we included it in our name ... Past participle of two differences ... ploo-voir ... nourishing precipitation ... and ploo-plair ... to please and provide delight ... Something that falls and something that gives ... quietly ... completing another kind of whole ... ploo-bare ... we who carry an …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">Fun, with a Severed Half that Reads as ploo</span><span class="tf-sub">Essay · 1 minute · 2026</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+</div>
+<div class="tf-row tf-row-two">
+<a class="tf-tile tf-will tf-word" href="/words/2026-variety/toi-toil-ta-para-bah-sss-tip-top-crawling-with-improv/" style="--seat:#5C251B">
+  <span class="tf-sound" aria-hidden="true">Toi Toil tá-para bah sss ... Then the phone rings and Colors is at the other end with Character holding down a good job ... as a mechanic ... One minds the home shelter while the other gazes at the orange horizon ... Establishing a &quot;Stable Feel ... Walking through a French garden wearing a valuable and worthless coat of …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">Tip Top Crawling with Improv</span><span class="tf-sub">Short Piece · 1 minute · 2026</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-word" href="/words/2026-variety/quintessences-nonphysical-seat-and-bleachers/" style="--seat:#5E251B">
+  <span class="tf-sound" aria-hidden="true">( possibly surfacing too pat ) Upside Elder ... Exodus EXIT ... Wonderful Lit ... Warm Trans-Parent ... Eyelid Play ... Easy ... Fluent ... Future Careful ... Prudent ... Clarifying ... Élucidant ... Happening Repeatedly in a Very Good Way ... Récurrent ... Paraploo ... Read ... Feel ... alongside an elevated and flipped opening ... Find the Holdout …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">Quintessence&#x27;s Nonphysical Seat and Bleachers</span><span class="tf-sub">Short Piece · 1 minute · 2026</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+</div>
+<div class="tf-row tf-row-three">
+<a class="tf-tile tf-will tf-word" href="/words/2026-variety/better-place/" style="--seat:#4D3D16">
+  <span class="tf-sound" aria-hidden="true">Paraploo ... Kilometer Stones ... Miles Rocks ... myee da day ooo daieee ... maheee eee eee ah ... ah ... ahh ... Extensive Interconnected Underground Network ... A place for us ... Web of Forgiving Strands ... Facilitating Different Time Frames Surrounding or Warmly Enclosing ... Absorbing Natural Interactions ... A Handless Time and Place for Vegetation Dreams ... …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">Better Place</span><span class="tf-sub">Essay · 2 minutes · 2026</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-word" href="/words/2026-variety/spirits-storied-shelter-and-other-tops-for-heads/" style="--seat:#493F15">
+  <span class="tf-sound" aria-hidden="true">( paraploo lungs ) Umbrella dome opens ... at the left facing altitude ... The ruling settled ... Parapluie stays invisible and indivisible ... folded inside Paraploo ... Honoring completed incompleteness ... Hurray! ... Hourra! ... Paraploo unfolds from high above to deep down under precious original ground ... So nourishing ... Tellement nourrissant ... Viewed from a Baobab and …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">Spirit&#x27;s Storied Shelter and Other Tops for Heads</span><span class="tf-sub">Essay · 1 minute · 2026</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-word" href="/words/2026-variety/message-personal-message-personnel/" style="--seat:#6F2820">
+  <span class="tf-sound" aria-hidden="true">Message personal ... a little bit messy ... That&#x27;s the verdict ... our practice built the measures ... mesures ... and Love(s) ... But we can also add from the writing desk a bilingual paper crown ... adorned with pig puns ... Saye to-ahn un soan ... kee niu oan sehy ... twah ... tee ... ooo ... may ... …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">Message Personal, Message Personnel</span><span class="tf-sub">Short Piece · 1 minute · 2026</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+</div>
+<div class="tf-row tf-row-two">
+<a class="tf-tile tf-will tf-word" href="/words/2026-variety/unexpected-favorable-what-is-or-quest-ce-que/" style="--seat:#682E1E">
+  <span class="tf-sound" aria-hidden="true">Close&#x27;To~collapse ... Remember me ... Temperature ... Whether ... Qui Sont ... Freedom ... How Long ... ( o ) Feel Broken ... Almost Ready ... Do You ... ? ... Where do we go from here? ... August Eight, Two Thousand ... One of our Primary Spines is made up of reluctant questions ... unfinished original declarations ... one …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">Unexpected Favorable</span><span class="tf-sub">Short Piece · 1 minute · 2026</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-word" href="/words/2026-variety/8-wahnege-milestones/" style="--seat:#682E1E">
+  <span class="tf-sound" aria-hidden="true">( it is what it is ) Deh da did it dadah ... Ahh ... si cah toos ... meem wah ... Quah ... kiss ... wahla ... ana nay ja wah ... Nah doo doo ... dida ... si mu play ... plah ... ahtoe flar ... a flame ... Ou ... Ouch ... tilay shiraz ... ooo shay …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">8 Wahnège Milestones</span><span class="tf-sub">Poem · 2 minutes · 2026</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+</div>
+<div class="tf-row tf-row-three">
+<a class="tf-tile tf-will tf-word" href="/words/2026-variety/good-day-ever-which-way/" style="--seat:#471715">
+  <span class="tf-sound" aria-hidden="true">Good morning Soleil! ... Good evening Burning Horizons! ... Good day Ever Which Way Coo-zzz Nectar ... Hymn Neh Antique Spirit Dancing Sign, Pt.? ... Good morning Drôles ... Addressed to Run ... Elder Form ... Ritual Greeting ... o ... Or ... Intimate Sun Salutation Swerving ... Opening ... in softened French ... Star of Knots ... End of …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">Good Day, Ever Which Way</span><span class="tf-sub">Poem · 1 minute · 2026</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-word" href="/words/2026-variety/dairyaire/" style="--seat:#4B3E16">
+  <span class="tf-sound" aria-hidden="true">Famous Backslide Buttocks ... Typical Far Side Behind ... Nose O Wet Aya Wana ... Growing Rest In Peace rir (Rear) ... Ass comes from the Latin word Rumpsinus ... Also, don&#x27;t be frugal with your spare tire ... Haha</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">Dairyaire</span><span class="tf-sub">Short Piece · 1 minute · 2026</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-word" href="/words/2026-variety/dazzling-glow/" style="--seat:#4B3E16">
+  <span class="tf-sound" aria-hidden="true">Love ... Flex ... Contour ... Swim ... Heave Water ... Bend All Directions ... Be Patient and Seeded ... Embrace Resistance ... Return to the Fire ... Pass Freely ... Count all the Shapes on the Breadth of a long Beard ... Avoid Sun Kissed Con Men ... Hide your Sword when you&#x27;re Fishing ... Repeatedly Ignore Giggling Flesh …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">Sing ... Discorrupt ... Defile</span><span class="tf-sub">Short Piece · 1 minute · 2026</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+</div>
+<div class="tf-row tf-row-two">
+<a class="tf-tile tf-will tf-word" href="/words/2026-variety/the-mysterious-blank-planket/" style="--seat:#682E1E">
+  <span class="tf-sound" aria-hidden="true">Late ... Past the hour when sensible people throw desk lamps ... haha ... Don&#x27;t put this down ... we&#x27;re just getting started ... Small yellow circles cross a standard letter size piece of paper ... Outside now ... the radiator river is darker stripes ... click click ... tower bell ring ring ring ring ring ring stop ... Settle …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">The Case of the Mysterious Blank Planket That Wouldn&#x27;t Sit Still</span><span class="tf-sub">Essay · 5 minutes · 2026</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-word" href="/words/2026-variety/o-phooey-nonsense/" style="--seat:#732421">
+  <span class="tf-sound" aria-hidden="true">fu lay toedy ... keh shay swa zeh ... shiska kejay sisca ... bah na kay koe nay ... si va da say ... un non tay shun un tun un ... stay ehna kar ka nun ... peu ton liber dair ... O ... on nam ahsee ... doan daye flah ... ooo soelay kwish hown ... sot sue …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">O Phooey Nonsense</span><span class="tf-sub">Poem · 1 minute · 2026</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+</div>
+<div class="tf-row tf-row-three">
+<a class="tf-tile tf-will tf-word" href="/words/2026-variety/twah-trust-the-kess-cachoo-reader-1/" style="--seat:#010201">
+  <span class="tf-sound" aria-hidden="true">Many makers explain ... doana lea na fee ... too many ... garden plan over-annotated ... The Ta Len sermon that lands the six corner points incident reports ... soah wah kee moves the receiver through what the visitor already saw ... Pus-way sahh prose ... that closes with lines that ... fa tay say lea co nay ... what …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">Twah Trust the Kess Cachoo Reader</span><span class="tf-sub">Essay · 4 minutes · 2026</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-word" href="/words/2026-variety/coming-upon-laisse-to-doelo-short/" style="--seat:#050402">
+  <span class="tf-sound" aria-hidden="true">aire le sheney ... eartim may atay atten ... oluquila ... lahplee ate tay gudmo ... muay aye aye aye aye ... lanu&#x27;we nouise ... oh acaw aye aw aw ... since xinsua day low maye ... done done ... doan doan ... luk keh for so long ... luk keh for so doo lou wing her ... lun fie …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">Coming Upon Laisse to Doelo Short</span><span class="tf-sub">Poem · 1 minute · 2026</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-word" href="/words/2026-variety/as-words-protests-and-much-more-1/" style="--seat:#020303">
+  <span class="tf-sound" aria-hidden="true">In protest in protest in protest in protest in protest in protest ... bing bang test test test test test ... holes to task this this is this this task ... grotesque pester test. Proto proto template project pirates ... pro key pirates pirates ... proxies ... processed. Pro tip. Pro POTUS ... prodigy ... checks checks checks ... socks …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">As words protests and much more</span><span class="tf-sub">Poem · 1 minute · 2026</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+</div>
+<div class="tf-row tf-row-two">
+<a class="tf-tile tf-will tf-word" href="/words/2026-methodology/about-the-paraploo-and-palette/" style="--seat:#453E3D">
+  <span class="tf-sound" aria-hidden="true">Why &quot;Palette&quot;? I used to think palettes belonged to painters. You know—those kidney-shaped pieces of wood, thumb poking through, chaos of colors that somehow made sense. I don&#x27;t paint. Not with brushes anyway. But I kept coming back to that word. Palette. Maybe it started when I was digging in the dirt (archaeology, not gardening) and realized the earth has …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">About the Oyparaploo Palette name</span><span class="tf-sub">Short Piece · 1 minute · 2026</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-word" href="/words/2024-variety/lym-fat-ick/" style="--seat:#5F341C">
+  <span class="tf-sound" aria-hidden="true">Ick Thin Bones Lym Both Good God Good</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">Lym Fat Ick ~</span><span class="tf-sub">Short Piece · 1 minute · 2024</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+</div>
+<div class="tf-row tf-row-two">
+<a class="tf-tile tf-will tf-word" href="/words/2024-variety/bomayka-nuts/" style="--seat:#533B18">
+  <span class="tf-sound" aria-hidden="true">Bomayka Sens ... disciplined words ... disturbance definitions ... wind ... rain ... thunder ... lightning ... shit show. Bomayka Sens ... violence and nonviolence ... creative and artistic interpretations or expressions ... human and animal nose ... songs and prayers for humans and wildlife ears ... glistening golden throat songs sung by a holy desert ruin prisoner ... Two …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">Bomayka Nuts?</span><span class="tf-sub">Essay · 1 minute · 2024</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-word" href="/words/2024-variety/speed-of-light-sprints-might-be-one-plausible-solution/" style="--seat:#464014">
+  <span class="tf-sound" aria-hidden="true">basa mi pronounced scribble scribble scribble. definition number one gives someone a kiss. tau to touch lightly. here before us ~ a long stem with interesting offshoots. is the science and familiar to different blossoms head of a rows now? staying alive arts are apart of our lives, for sure. What made you think of that? …</span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">Speed Of Light Sprints Might Be One Plausible Solution</span><span class="tf-sub">Poem · 1 minute · 2024</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-lines"><span></span><span></span><span></span></span></span></span>
+</a>
+</div>
+</section>
+<section class="tf-section" id="logotypes" aria-labelledby="tf-h-logotypes">
+<div class="tf-band tf-head"><h2 id="tf-h-logotypes">Logotypes</h2><a class="tf-gal" href="/logotypes/logotypes/" aria-label="The whole gallery, Logotypes">The whole gallery <span class="tf-arr" aria-hidden="true">&rarr;</span></a></div>
+<a class="tf-full tf-will tf-pic tf-light" href="/logotypes/logotypes/0012" style="--seat:#F2ECE0">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/logotypes/paraploo-style-02-dark.webp" srcset="https://media.paraploo.com/site/images/logotypes/paraploo-style-02-dark-600.webp 600w, https://media.paraploo.com/site/images/logotypes/paraploo-style-02-dark.webp 1314w" sizes="100vw" alt="16951, Paraploo" width="1314" height="341" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-label">Marks</span><span class="tf-title">No. 16951</span><span class="tf-sub">Logotypes</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<div class="tf-row tf-row-three">
+<a class="tf-tile tf-will tf-pic" href="/logotypes/logotypes/0011" style="--seat:#3F3F3F">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/logotypes/paraploo-style-01-white-600.webp" srcset="https://media.paraploo.com/site/images/logotypes/paraploo-style-01-white-600.webp 600w, https://media.paraploo.com/site/images/logotypes/paraploo-style-01-white.webp 1360w" sizes="(max-width: 700px) 92vw, 31vw" alt="16950, Paraploo" width="600" height="147" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 16950</span><span class="tf-sub">Marks</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic tf-light" href="/logotypes/logotypes/0010" style="--seat:#F2ECE0">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/logotypes/paraploo-style-01-dark-600.webp" srcset="https://media.paraploo.com/site/images/logotypes/paraploo-style-01-dark-600.webp 600w, https://media.paraploo.com/site/images/logotypes/paraploo-style-01-dark.webp 1360w" sizes="(max-width: 700px) 92vw, 31vw" alt="16949, Paraploo" width="600" height="147" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 16949</span><span class="tf-sub">Marks</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic" href="/logotypes/logotypes/0009" style="--seat:#3F3F3F">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/logotypes/paraploo-shinshow-600.webp" srcset="https://media.paraploo.com/site/images/logotypes/paraploo-shinshow-600.webp 600w, https://media.paraploo.com/site/images/logotypes/paraploo-shinshow.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="16948, Paraploo" width="600" height="131" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 16948</span><span class="tf-sub">Marks</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+</div>
+<div class="tf-row tf-row-two">
+<a class="tf-tile tf-will tf-pic" href="/logotypes/logotypes/0008" style="--seat:#3F3F3F">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/logotypes/paraploo-model-600.webp" srcset="https://media.paraploo.com/site/images/logotypes/paraploo-model-600.webp 600w, https://media.paraploo.com/site/images/logotypes/paraploo-model.webp 2000w" sizes="(max-width: 700px) 92vw, 46vw" alt="16947, Paraploo" width="600" height="131" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 16947</span><span class="tf-sub">Marks</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic" href="/logotypes/logotypes/0007" style="--seat:#3F3F3F">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/logotypes/paraploo-logo-white-600.webp" srcset="https://media.paraploo.com/site/images/logotypes/paraploo-logo-white-600.webp 600w, https://media.paraploo.com/site/images/logotypes/paraploo-logo-white.webp 1332w" sizes="(max-width: 700px) 92vw, 46vw" alt="16946, Paraploo" width="600" height="149" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 16946</span><span class="tf-sub">Marks</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+</div>
+<div class="tf-row tf-row-two">
+<a class="tf-tile tf-will tf-pic tf-light" href="/logotypes/logotypes/0006" style="--seat:#F2ECE0">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/logotypes/paraploo-logo-dark-600.webp" srcset="https://media.paraploo.com/site/images/logotypes/paraploo-logo-dark-600.webp 600w, https://media.paraploo.com/site/images/logotypes/paraploo-logo-dark.webp 1332w" sizes="(max-width: 700px) 92vw, 46vw" alt="16945, Paraploo" width="600" height="149" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 16945</span><span class="tf-sub">Marks</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic" href="/logotypes/logotypes/0005" style="--seat:#3F3F3F">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/logotypes/paraploo-bubble-600.webp" srcset="https://media.paraploo.com/site/images/logotypes/paraploo-bubble-600.webp 600w, https://media.paraploo.com/site/images/logotypes/paraploo-bubble.webp 2000w" sizes="(max-width: 700px) 92vw, 46vw" alt="16944, Paraploo" width="600" height="172" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 16944</span><span class="tf-sub">Marks</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+</div>
+<div class="tf-row tf-row-two">
+<a class="tf-tile tf-will tf-pic" href="/logotypes/logotypes/0004" style="--seat:#4F3C17">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/logotypes/mind-child-mark-light-600.webp" srcset="https://media.paraploo.com/site/images/logotypes/mind-child-mark-light-600.webp 600w, https://media.paraploo.com/site/images/logotypes/mind-child-mark-light.webp 800w" sizes="(max-width: 700px) 92vw, 46vw" alt="16943, Paraploo" width="600" height="130" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 16943</span><span class="tf-sub">Marks</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic tf-light" href="/logotypes/logotypes/0003" style="--seat:#F2ECE0">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/logotypes/mind-child-mark-dark-600.webp" srcset="https://media.paraploo.com/site/images/logotypes/mind-child-mark-dark-600.webp 600w, https://media.paraploo.com/site/images/logotypes/mind-child-mark-dark.webp 800w" sizes="(max-width: 700px) 92vw, 46vw" alt="16942, Paraploo" width="600" height="130" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 16942</span><span class="tf-sub">Marks</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+</div>
+</section>
+<section class="tf-section" id="say-zone-doanna-heato" aria-labelledby="tf-h-say-zone-doanna-heato">
+<div class="tf-band tf-head"><h2 id="tf-h-say-zone-doanna-heato">Say Zone Doanna Heato</h2><a class="tf-gal" href="/digital/say-zone-doanna-heato/" aria-label="The whole gallery, Say Zone Doanna Heato">The whole gallery <span class="tf-arr" aria-hidden="true">&rarr;</span></a></div>
+<a class="tf-full tf-will tf-pic" href="/digital/say-zone-doanna-heato/0004" style="--seat:#5C251B">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/say-zone-doanna-heato/8K%20Window%20004.webp" srcset="https://media.paraploo.com/site/images/lines/say-zone-doanna-heato/8K%20Window%20004-600.webp 600w, https://media.paraploo.com/site/images/lines/say-zone-doanna-heato/8K%20Window%20004.webp 2000w" sizes="100vw" alt="10847, Paraploo" width="2000" height="1125" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-label">Collage</span><span class="tf-title">No. 10847</span><span class="tf-sub">Say Zone Doanna Heato</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<div class="tf-row tf-row-three">
+<a class="tf-tile tf-will tf-pic" href="/digital/say-zone-doanna-heato/0003" style="--seat:#5E251B">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/say-zone-doanna-heato/8K%20Window%20003-600.webp" srcset="https://media.paraploo.com/site/images/lines/say-zone-doanna-heato/8K%20Window%20003-600.webp 600w, https://media.paraploo.com/site/images/lines/say-zone-doanna-heato/8K%20Window%20003.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="10846, Paraploo" width="600" height="338" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 10846</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic" href="/digital/say-zone-doanna-heato/0002" style="--seat:#4D3D16">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/say-zone-doanna-heato/8K%20Window%20002-600.webp" srcset="https://media.paraploo.com/site/images/lines/say-zone-doanna-heato/8K%20Window%20002-600.webp 600w, https://media.paraploo.com/site/images/lines/say-zone-doanna-heato/8K%20Window%20002.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="10845, Paraploo" width="600" height="338" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 10845</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic" href="/digital/say-zone-doanna-heato/0001" style="--seat:#493F15">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/say-zone-doanna-heato/8K%20Window%20001-600.webp" srcset="https://media.paraploo.com/site/images/lines/say-zone-doanna-heato/8K%20Window%20001-600.webp 600w, https://media.paraploo.com/site/images/lines/say-zone-doanna-heato/8K%20Window%20001.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="10844, Paraploo" width="600" height="338" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 10844</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+</div>
+</section>
+<section class="tf-section" id="kow-kwo-poe" aria-labelledby="tf-h-kow-kwo-poe">
+<div class="tf-band tf-head"><h2 id="tf-h-kow-kwo-poe">Kow Kwo Poe</h2><a class="tf-gal" href="/digital/kow-kwo-poe/" aria-label="The whole gallery, Kow Kwo Poe">The whole gallery <span class="tf-arr" aria-hidden="true">&rarr;</span></a></div>
+<a class="tf-full tf-will tf-pic" href="/digital/kow-kwo-poe/0004" style="--seat:#6F2820">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/kow-kwo-poe/455.webp" srcset="https://media.paraploo.com/site/images/lines/kow-kwo-poe/455-600.webp 600w, https://media.paraploo.com/site/images/lines/kow-kwo-poe/455.webp 2000w" sizes="100vw" alt="09266, Paraploo" width="2000" height="1125" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-label">Collage</span><span class="tf-title">No. 09266</span><span class="tf-sub">Kow Kwo Poe</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<div class="tf-row tf-row-three">
+<a class="tf-tile tf-will tf-pic" href="/digital/kow-kwo-poe/0003" style="--seat:#682E1E">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/kow-kwo-poe/446-600.webp" srcset="https://media.paraploo.com/site/images/lines/kow-kwo-poe/446-600.webp 600w, https://media.paraploo.com/site/images/lines/kow-kwo-poe/446.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="09265, Paraploo" width="600" height="338" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 09265</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic" href="/digital/kow-kwo-poe/0002" style="--seat:#682E1E">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/kow-kwo-poe/351-600.webp" srcset="https://media.paraploo.com/site/images/lines/kow-kwo-poe/351-600.webp 600w, https://media.paraploo.com/site/images/lines/kow-kwo-poe/351.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="09264, Paraploo" width="600" height="338" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 09264</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic" href="/digital/kow-kwo-poe/0001" style="--seat:#471715">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/kow-kwo-poe/116-600.webp" srcset="https://media.paraploo.com/site/images/lines/kow-kwo-poe/116-600.webp 600w, https://media.paraploo.com/site/images/lines/kow-kwo-poe/116.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="09263, Paraploo" width="600" height="338" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 09263</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+</div>
+</section>
+<section class="tf-section" id="fois-aho-zahg" aria-labelledby="tf-h-fois-aho-zahg">
+<div class="tf-band tf-head"><h2 id="tf-h-fois-aho-zahg">Fois Aho Zahg</h2><a class="tf-gal" href="/digital/fois-aho-zahg/" aria-label="The whole gallery, Fois Aho Zahg">The whole gallery <span class="tf-arr" aria-hidden="true">&rarr;</span></a></div>
+<a class="tf-full tf-will tf-pic" href="/digital/fois-aho-zahg/0004" style="--seat:#4B3E16">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/fois-aho-zahg/1429.webp" srcset="https://media.paraploo.com/site/images/lines/fois-aho-zahg/1429-600.webp 600w, https://media.paraploo.com/site/images/lines/fois-aho-zahg/1429.webp 2000w" sizes="100vw" alt="08683, Paraploo" width="2000" height="1125" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-label">Collage</span><span class="tf-title">No. 08683</span><span class="tf-sub">Fois Aho Zahg</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<div class="tf-row tf-row-three">
+<a class="tf-tile tf-will tf-pic" href="/digital/fois-aho-zahg/0003" style="--seat:#4B3E16">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/fois-aho-zahg/771-600.webp" srcset="https://media.paraploo.com/site/images/lines/fois-aho-zahg/771-600.webp 600w, https://media.paraploo.com/site/images/lines/fois-aho-zahg/771.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="08682, Paraploo" width="600" height="338" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 08682</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic" href="/digital/fois-aho-zahg/0002" style="--seat:#682E1E">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/fois-aho-zahg/99-600.webp" srcset="https://media.paraploo.com/site/images/lines/fois-aho-zahg/99-600.webp 600w, https://media.paraploo.com/site/images/lines/fois-aho-zahg/99.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="08681, Paraploo" width="600" height="338" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 08681</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic" href="/digital/fois-aho-zahg/0001" style="--seat:#732421">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/fois-aho-zahg/13-600.webp" srcset="https://media.paraploo.com/site/images/lines/fois-aho-zahg/13-600.webp 600w, https://media.paraploo.com/site/images/lines/fois-aho-zahg/13.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="08680, Paraploo" width="600" height="338" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 08680</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+</div>
+</section>
+<section class="tf-section" id="drooles-lucid-pah-sahge" aria-labelledby="tf-h-drooles-lucid-pah-sahge">
+<div class="tf-band tf-head"><h2 id="tf-h-drooles-lucid-pah-sahge">Drooles Lucid Pah Sahge</h2><a class="tf-gal" href="/digital/drooles-lucid-pah-sahge/" aria-label="The whole gallery, Drooles Lucid Pah Sahge">The whole gallery <span class="tf-arr" aria-hidden="true">&rarr;</span></a></div>
+<a class="tf-full tf-will tf-pic" href="/digital/drooles-lucid-pah-sahge/0004" style="--seat:#010201">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/drooles-lucid-pah-sahge/Character%20Study%20II.webp" srcset="https://media.paraploo.com/site/images/lines/drooles-lucid-pah-sahge/Character%20Study%20II-600.webp 600w, https://media.paraploo.com/site/images/lines/drooles-lucid-pah-sahge/Character%20Study%20II.webp 2000w" sizes="100vw" alt="08636, Paraploo" width="2000" height="1125" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-label">Collage</span><span class="tf-title">No. 08636</span><span class="tf-sub">Drooles Lucid Pah Sahge</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<div class="tf-row tf-row-three">
+<a class="tf-tile tf-will tf-pic" href="/digital/drooles-lucid-pah-sahge/0003" style="--seat:#050402">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/drooles-lucid-pah-sahge/Character%20Study%20I-600.webp" srcset="https://media.paraploo.com/site/images/lines/drooles-lucid-pah-sahge/Character%20Study%20I-600.webp 600w, https://media.paraploo.com/site/images/lines/drooles-lucid-pah-sahge/Character%20Study%20I.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="08635, Paraploo" width="600" height="338" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 08635</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic" href="/digital/drooles-lucid-pah-sahge/0002" style="--seat:#020303">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/drooles-lucid-pah-sahge/Alive%20Spirit%20Of%20Pretty%20Gritty%20Heady%20Stuff%20II-600.webp" srcset="https://media.paraploo.com/site/images/lines/drooles-lucid-pah-sahge/Alive%20Spirit%20Of%20Pretty%20Gritty%20Heady%20Stuff%20II-600.webp 600w, https://media.paraploo.com/site/images/lines/drooles-lucid-pah-sahge/Alive%20Spirit%20Of%20Pretty%20Gritty%20Heady%20Stuff%20II.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="08634, Paraploo" width="600" height="338" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 08634</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic" href="/digital/drooles-lucid-pah-sahge/0001" style="--seat:#453E3D">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/drooles-lucid-pah-sahge/Alive%20Spirit%20Of%20Pretty%20Gritty%20Heady%20Stuff%20I-600.webp" srcset="https://media.paraploo.com/site/images/lines/drooles-lucid-pah-sahge/Alive%20Spirit%20Of%20Pretty%20Gritty%20Heady%20Stuff%20I-600.webp 600w, https://media.paraploo.com/site/images/lines/drooles-lucid-pah-sahge/Alive%20Spirit%20Of%20Pretty%20Gritty%20Heady%20Stuff%20I.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="08633, Paraploo" width="600" height="338" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 08633</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+</div>
+</section>
+<section class="tf-section" id="ah-ah-ah-ah" aria-labelledby="tf-h-ah-ah-ah-ah">
+<div class="tf-band tf-head"><h2 id="tf-h-ah-ah-ah-ah">Ah Ah Ah Ah</h2><a class="tf-gal" href="/digital/ah-ah-ah-ah/" aria-label="The whole gallery, Ah Ah Ah Ah">The whole gallery <span class="tf-arr" aria-hidden="true">&rarr;</span></a></div>
+<a class="tf-full tf-will tf-pic" href="/digital/ah-ah-ah-ah/0004" style="--seat:#5F341C">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/ah-ah-ah-ah/Ah%20Ah%20Ah%20Ah%2043.webp" srcset="https://media.paraploo.com/site/images/lines/ah-ah-ah-ah/Ah%20Ah%20Ah%20Ah%2043-600.webp 600w, https://media.paraploo.com/site/images/lines/ah-ah-ah-ah/Ah%20Ah%20Ah%20Ah%2043.webp 2000w" sizes="100vw" alt="07308, Paraploo" width="2000" height="1125" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-label">Collage</span><span class="tf-title">No. 07308</span><span class="tf-sub">Ah Ah Ah Ah</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<div class="tf-row tf-row-three">
+<a class="tf-tile tf-will tf-pic" href="/digital/ah-ah-ah-ah/0003" style="--seat:#533B18">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/ah-ah-ah-ah/Ah%20Ah%20Ah%20Ah%2017-600.webp" srcset="https://media.paraploo.com/site/images/lines/ah-ah-ah-ah/Ah%20Ah%20Ah%20Ah%2017-600.webp 600w, https://media.paraploo.com/site/images/lines/ah-ah-ah-ah/Ah%20Ah%20Ah%20Ah%2017.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="07307, Paraploo" width="600" height="338" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 07307</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic" href="/digital/ah-ah-ah-ah/0002" style="--seat:#464014">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/ah-ah-ah-ah/Ah%20Ah%20Ah%20Ah%2014-600.webp" srcset="https://media.paraploo.com/site/images/lines/ah-ah-ah-ah/Ah%20Ah%20Ah%20Ah%2014-600.webp 600w, https://media.paraploo.com/site/images/lines/ah-ah-ah-ah/Ah%20Ah%20Ah%20Ah%2014.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="07306, Paraploo" width="600" height="338" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 07306</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic" href="/digital/ah-ah-ah-ah/0001" style="--seat:#503C18">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/ah-ah-ah-ah/Ah%20Ah%20Ah%20Ah%201-600.webp" srcset="https://media.paraploo.com/site/images/lines/ah-ah-ah-ah/Ah%20Ah%20Ah%20Ah%201-600.webp 600w, https://media.paraploo.com/site/images/lines/ah-ah-ah-ah/Ah%20Ah%20Ah%20Ah%201.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="07305, Paraploo" width="600" height="338" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 07305</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+</div>
+</section>
+<section class="tf-section" id="woa-mun" aria-labelledby="tf-h-woa-mun">
+<div class="tf-band tf-head"><h2 id="tf-h-woa-mun">Woa Mun</h2><a class="tf-gal" href="/physical/woa-mun/" aria-label="The whole gallery, Woa Mun">The whole gallery <span class="tf-arr" aria-hidden="true">&rarr;</span></a></div>
+<a class="tf-full tf-will tf-pic" href="/physical/woa-mun/0004" style="--seat:#2D181B">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/physical/woa-mun/Woa%20Mun%20%20103.webp" srcset="https://media.paraploo.com/site/images/physical/woa-mun/Woa%20Mun%20%20103-600.webp 600w, https://media.paraploo.com/site/images/physical/woa-mun/Woa%20Mun%20%20103.webp 2000w" sizes="100vw" alt="07146, Paraploo" width="2000" height="1333" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-label">Placings</span><span class="tf-title">No. 07146</span><span class="tf-sub">Woa Mun</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<div class="tf-row tf-row-three">
+<a class="tf-tile tf-will tf-pic" href="/physical/woa-mun/0003" style="--seat:#210D0A">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/physical/woa-mun/Woa%20Mun%20%20102-600.webp" srcset="https://media.paraploo.com/site/images/physical/woa-mun/Woa%20Mun%20%20102-600.webp 600w, https://media.paraploo.com/site/images/physical/woa-mun/Woa%20Mun%20%20102.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="07145, Paraploo" width="600" height="400" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 07145</span><span class="tf-sub">Placings</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic" href="/physical/woa-mun/0002" style="--seat:#2F110E">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/physical/woa-mun/Woa%20Mun%20%20101-600.webp" srcset="https://media.paraploo.com/site/images/physical/woa-mun/Woa%20Mun%20%20101-600.webp 600w, https://media.paraploo.com/site/images/physical/woa-mun/Woa%20Mun%20%20101.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="07144, Paraploo" width="600" height="400" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 07144</span><span class="tf-sub">Placings</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic" href="/physical/woa-mun/0001" style="--seat:#1F0A09">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/physical/woa-mun/Woa%20Mun%20%20100-600.webp" srcset="https://media.paraploo.com/site/images/physical/woa-mun/Woa%20Mun%20%20100-600.webp 600w, https://media.paraploo.com/site/images/physical/woa-mun/Woa%20Mun%20%20100.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="07143, Paraploo" width="600" height="400" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 07143</span><span class="tf-sub">Placings</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+</div>
+</section>
+<section class="tf-section" id="desert-murat-fait" aria-labelledby="tf-h-desert-murat-fait">
+<div class="tf-band tf-head"><h2 id="tf-h-desert-murat-fait">Desert Murat Fait</h2><a class="tf-gal" href="/digital/desert-murat-fait/" aria-label="The whole gallery, Desert Murat Fait">The whole gallery <span class="tf-arr" aria-hidden="true">&rarr;</span></a></div>
+<a class="tf-full tf-will tf-pic" href="/sumi/desert-murat-fait/0004" style="--seat:#473E31">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/desert-murat-fait/desert%205.webp" srcset="https://media.paraploo.com/site/images/lines/desert-murat-fait/desert%205-600.webp 600w, https://media.paraploo.com/site/images/lines/desert-murat-fait/desert%205.webp 2000w" sizes="100vw" alt="00119, Paraploo" width="2000" height="1300" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-label">Collage</span><span class="tf-title">No. 00119</span><span class="tf-sub">Desert Murat Fait</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<div class="tf-row tf-row-three">
+<a class="tf-tile tf-will tf-pic" href="/sumi/desert-murat-fait/0003" style="--seat:#483E30">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/desert-murat-fait/desert%203b-600.webp" srcset="https://media.paraploo.com/site/images/lines/desert-murat-fait/desert%203b-600.webp 600w, https://media.paraploo.com/site/images/lines/desert-murat-fait/desert%203b.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="00118, Paraploo" width="600" height="398" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 00118</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic" href="/sumi/desert-murat-fait/0002" style="--seat:#453E32">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/desert-murat-fait/desert%203-600.webp" srcset="https://media.paraploo.com/site/images/lines/desert-murat-fait/desert%203-600.webp 600w, https://media.paraploo.com/site/images/lines/desert-murat-fait/desert%203.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="00117, Paraploo" width="600" height="398" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 00117</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic" href="/sumi/desert-murat-fait/0001" style="--seat:#453E32">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/desert-murat-fait/desert%202-600.webp" srcset="https://media.paraploo.com/site/images/lines/desert-murat-fait/desert%202-600.webp 600w, https://media.paraploo.com/site/images/lines/desert-murat-fait/desert%202.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="00116, Paraploo" width="600" height="398" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 00116</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+</div>
+</section>
+<section class="tf-section" id="shoe-whah-si-daye-sew" aria-labelledby="tf-h-shoe-whah-si-daye-sew">
+<div class="tf-band tf-head"><h2 id="tf-h-shoe-whah-si-daye-sew">Shoe Whah Si Daye Sew</h2><a class="tf-gal" href="/digital/shoe-whah-si-daye-sew/" aria-label="The whole gallery, Shoe Whah Si Daye Sew">The whole gallery <span class="tf-arr" aria-hidden="true">&rarr;</span></a></div>
+<a class="tf-full tf-will tf-pic" href="/sumi/shoe-whah-si-daye-sew/0004" style="--seat:#144646">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/shoe-whah-si-daye-sew/bosnia-2.webp" srcset="https://media.paraploo.com/site/images/lines/shoe-whah-si-daye-sew/bosnia-2-600.webp 600w, https://media.paraploo.com/site/images/lines/shoe-whah-si-daye-sew/bosnia-2.webp 2000w" sizes="100vw" alt="00023, Paraploo" width="2000" height="1545" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-label">Collage</span><span class="tf-title">No. 00023</span><span class="tf-sub">Shoe Whah Si Daye Sew</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<div class="tf-row tf-row-three">
+<a class="tf-tile tf-will tf-pic" href="/sumi/shoe-whah-si-daye-sew/0003" style="--seat:#443D42">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/shoe-whah-si-daye-sew/black%20satin%20ribbon-600.webp" srcset="https://media.paraploo.com/site/images/lines/shoe-whah-si-daye-sew/black%20satin%20ribbon-600.webp 600w, https://media.paraploo.com/site/images/lines/shoe-whah-si-daye-sew/black%20satin%20ribbon.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="00022, Paraploo" width="600" height="469" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 00022</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic" href="/sumi/shoe-whah-si-daye-sew/0002" style="--seat:#51393A">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/shoe-whah-si-daye-sew/A%20Blee%20Laye%20Two-600.webp" srcset="https://media.paraploo.com/site/images/lines/shoe-whah-si-daye-sew/A%20Blee%20Laye%20Two-600.webp 600w, https://media.paraploo.com/site/images/lines/shoe-whah-si-daye-sew/A%20Blee%20Laye%20Two.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="00021, Paraploo" width="600" height="428" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 00021</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+<a class="tf-tile tf-will tf-pic" href="/sumi/shoe-whah-si-daye-sew/0001" style="--seat:#5B333F">
+  <span class="tf-frame"><img src="https://media.paraploo.com/site/images/lines/shoe-whah-si-daye-sew/A%20Blee%20Laye%20One-600.webp" srcset="https://media.paraploo.com/site/images/lines/shoe-whah-si-daye-sew/A%20Blee%20Laye%20One-600.webp 600w, https://media.paraploo.com/site/images/lines/shoe-whah-si-daye-sew/A%20Blee%20Laye%20One.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="00020, Paraploo" width="600" height="428" loading="lazy" decoding="async"></span>
+  <span class="tf-cap"><span class="tf-cap-words"><span class="tf-title">No. 00020</span><span class="tf-sub">Collage</span></span><span class="tf-disc" aria-hidden="true"><span class="tf-glyph-plus"></span></span></span>
+</a>
+</div>
+</section>
+<nav class="tf-band tf-way" aria-label="The way on"><a class="tf-link" href="/"><span class="tf-arr-back" aria-hidden="true">&larr;</span> The front page</a></nav>
+</div>
+</main>
+
+<footer class="pp-foot"><section class="pp-foot-band pp-weekly" aria-labelledby="pp-weekly-h"><h2 class="pp-weekly-h" id="pp-weekly-h">One line a week&nbsp;...</h2><p class="pp-weekly-sample">A gull clacked its beak twice and pretended to have said something.</p><a class="pp-weekly-from" href="/words/2025-variety/chapter-five-the-bitter-coast/">From Chapter Five: The Bitter Coast <span class="arr" aria-hidden="true">&rarr;</span></a><p class="pp-weekly-line">Leave your address and one line from the writings arrives each week. Nothing else is sent, and you can stop any time.</p><div class="pp-weekly-turn"><form class="pp-weekly-form" action="https://app.kit.com/forms/10271261/subscriptions" method="post" novalidate><label class="pp-weekly-vh" for="pp-weekly-box">Your email address</label><input class="pp-weekly-box" id="pp-weekly-box" type="email" name="email_address" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="Your email address" aria-describedby="pp-weekly-note"><button class="pp-weekly-send" type="submit">Send me one</button></form><p class="pp-weekly-note" id="pp-weekly-note" role="alert"></p></div></section><nav class="pp-foot-band pp-foot-words" aria-label="Main, again"><a href="/writings">Read</a><a href="/look">Look</a><a href="/listen">Listen</a><a href="/walks">Tour</a><button type="button" data-find-open aria-haspopup="dialog">Find</button></nav><nav class="pp-foot-band pp-foot-rooms" aria-label="Side rooms"><span class="pp-foot-lead">Side rooms&nbsp;...</span><a href="/worst-braque">Worst Braque</a><a href="/decent-best-of">Decent Best Of</a><a href="/tongue-fill">Tongue Fill</a><a href="/hollow-cheek">Hollow Cheek</a><a href="/shelter-of-tomorrows-pathetic-overconfidence">Shelter of Tomorrow&rsquo;s Pathetic Overconfidence</a><a href="/after-dark">After Dark ...</a></nav><nav class="pp-foot-band pp-foot-plain" aria-label="About Paraploo"><a href="/welcome">Welcome</a><a href="/bienvenue" lang="fr" hreflang="fr">Français</a><a href="/about">About</a><a href="/faq">Questions</a><a href="/the-book">The Book</a><a href="/every-room">Every room</a><span class="pp-push"><a href="mailto:hello@paraploo.com">hello@paraploo.com</a><span>Twin Cities, Minnesota</span></span></nav><div class="pp-foot-band pp-foot-last"><span class="pp-ring"><span class="pp-ring-lead">Neighbor sites&nbsp;...</span><a class="pp-ring-icon" href="https://webring.xxiivv.com/#paraploo" target="_blank" rel="noopener" title="A ring of hand-made websites." aria-label="XXIIVV webring, opens in a new tab"><svg viewBox="0 0 300 300" width="28" height="28" focusable="false" aria-hidden="true"><path d="M201.962 210a60 60 0 10-103.924-60l-50 86.603M98.038 210a60 60 0 10103.924-60l-50-86.603M150 120a60 60 0 100 120h100"/></svg></a><span class="pp-ring-set"><a href="https://hotlinewebring.club/paraploo/previous" target="_blank" rel="noopener" title="A ring of hand-made websites. This goes to the one before." aria-label="Previous site in the Hotline Webring, opens in a new tab">&larr;</a>&nbsp;<span>Hotline Webring</span>&nbsp;<a href="https://hotlinewebring.club/paraploo/next" target="_blank" rel="noopener" title="A ring of hand-made websites. This goes to the next one." aria-label="Next site in the Hotline Webring, opens in a new tab">&rarr;</a></span><span class="pp-ring-set"><a href="https://xn--sr8hvo.ws/previous" target="_blank" rel="noopener" title="A ring of hand-made websites. This goes to the one before." aria-label="Previous site in the IndieWeb Webring, opens in a new tab">&larr;</a>&nbsp;<a href="https://xn--sr8hvo.ws/" target="_blank" rel="noopener" title="A ring of hand-made websites." aria-label="IndieWeb Webring, opens in a new tab">IndieWeb Webring</a>&nbsp;<a href="https://xn--sr8hvo.ws/next" target="_blank" rel="noopener" title="A ring of hand-made websites. This goes to the next one." aria-label="Next site in the IndieWeb Webring, opens in a new tab">&rarr;</a></span><span class="pp-ring-set"><a href="https://literring.neocities.org/?action=previous" target="_blank" rel="noopener" title="A ring of hand-made websites. This goes to the one before." aria-label="Previous site in the LiterRing, opens in a new tab">&larr;</a>&nbsp;<a href="https://literring.neocities.org/" target="_blank" rel="noopener" title="A ring of hand-made websites." aria-label="LiterRing, opens in a new tab">LiterRing</a>&nbsp;<a href="https://literring.neocities.org/?action=next" target="_blank" rel="noopener" title="A ring of hand-made websites. This goes to the next one." aria-label="Next site in the LiterRing, opens in a new tab">&rarr;</a></span></span><span><a href="/privacy">Your privacy</a>&nbsp;&middot;&nbsp;<a href="/legal-notice">Legal notice</a></span><span class="pp-push">&copy; 2026 Paraploo.</span></div></footer>
+
+<script src="/nav.js"></script>
+<script src="/tongue-filled.js"></script>
+<script src="/signs.js"></script>
+</body>
+</html>

@@ -23,7 +23,7 @@
       if (hazes[k]) hazes[k].classList.toggle('is-on', on);
     }
     var c = choices[i];
-    if (num) { num.textContent = c.getAttribute('data-num-words'); num.setAttribute('href', c.getAttribute('href')); }
+    if (num) { num.textContent = (/^\d{5}$/.test(String(c.getAttribute('data-num-words'))) ? 'No. ' + c.getAttribute('data-num-words') : c.getAttribute('data-num-words')); num.setAttribute('href', c.getAttribute('href')); }
     if (link) link.setAttribute('href', c.getAttribute('href'));
   }
   // With a pointer, the first set starts lit, so the drawing above is plainly the first set's.

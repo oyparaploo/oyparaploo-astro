@@ -44,7 +44,7 @@
   var rows = S.map(function (st, i) {
     var here = i === k - 1;
     return '<li><a href="' + url(st.href) + '"' + (here ? ' class="is-here" aria-current="page"' : '') + '>' +
-      '<span class="r-name">' + esc(st.name) + '</span><span class="r-time">' + esc(st.time) + '</span>' +
+      '<span class="r-name">' + esc((/^\d{5}$/.test(String(st.name)) ? 'No. ' + st.name : st.name)) + '</span><span class="r-time">' + esc(st.time) + '</span>' +
       '<span class="r-arrow" aria-hidden="true">&rarr;</span></a></li>';
   }).join('');
   var walkRows = function (band) {
@@ -54,7 +54,7 @@
 
   if (!last) {
     var nx = S[k], p = nx.pic;
-    var under = (nx.kind === 'writing' || nx.words) ? '<p class="wf-next-num">' + p.n + '</p>' : '';
+    var under = (nx.kind === 'writing' || nx.words) ? '<p class="wf-next-num">' + (/^\d{5}$/.test(String(p.n)) ? 'No. ' + p.n : p.n) + '</p>' : '';
     var where = (nx.kind === 'picture' && !nx.words && nx.where) ? '<p class="wf-next-where">' + esc(nx.where[0]) + '</p>' : '';
     out.push('<div class="wf-band wf-next" style="--b:' + sh[k + 1] + '"><div class="wf-in wf-next-grid">' +
       '<div class="wf-next-pic"><a href="' + url(nx.href) + '" tabindex="-1" aria-hidden="true">' + img(p, true) + '</a>' + under + '</div>' +
@@ -91,7 +91,7 @@
   if (fold && W.gift.kind === 'picture') {
     var gp = W.gift, box = fold.querySelector('.wf-gift-body');
     var fill = function () {
-      box.innerHTML = fold.open ? '<figure class="wf-gift-pic">' + img(gp.pic, false) + '<figcaption><a href="' + gp.page + '">' + gp.pic.n + '</a></figcaption></figure>' : '';
+      box.innerHTML = fold.open ? '<figure class="wf-gift-pic">' + img(gp.pic, false) + '<figcaption><a href="' + gp.page + '">' + (/^\d{5}$/.test(String(gp.pic.n)) ? 'No. ' + gp.pic.n : gp.pic.n) + '</a></figcaption></figure>' : '';
     };
     fold.addEventListener('toggle', fill);
     fill();

@@ -524,7 +524,7 @@ window.PARAPLOO_WALKS = {
      }
     },
     {
-     "href": "/words/2026-variety/white-tape-locked/?walk=wonderful-garbage",
+     "href": "/words/2026-variety/white-tape/?walk=wonderful-garbage",
      "time": "2 minutes",
      "kind": "writing",
      "name": "White Tape",
@@ -535,7 +535,7 @@ window.PARAPLOO_WALKS = {
       "w": 1800,
       "h": 1200
      },
-     "at": "/words/2026-variety/white-tape-locked/"
+     "at": "/words/2026-variety/white-tape/"
     },
     {
      "href": "/walks/wonderful-garbage/09-04735",
@@ -1895,7 +1895,7 @@ window.PARAPLOO_WALKS = {
    },
    "stops": [
     {
-     "href": "/words/2025-variety/beginning-again-and-again-revised/?walk=so-much-loss-and-news-of-healing",
+     "href": "/words/2025-variety/beginning-again-and-again/?walk=so-much-loss-and-news-of-healing",
      "time": "2 minutes",
      "kind": "writing",
      "name": "Beginning Again, and Again",
@@ -1906,7 +1906,7 @@ window.PARAPLOO_WALKS = {
       "w": 1800,
       "h": 1374
      },
-     "at": "/words/2025-variety/beginning-again-and-again-revised/"
+     "at": "/words/2025-variety/beginning-again-and-again/"
     },
     {
      "href": "/walks/so-much-loss-and-news-of-healing/02-05609",
@@ -2008,7 +2008,7 @@ window.PARAPLOO_WALKS = {
      }
     },
     {
-     "href": "/words/2025-variety/field-notes-from-the-territory-of-mending-revised/?walk=so-much-loss-and-news-of-healing",
+     "href": "/words/2025-variety/field-notes-from-the-territory-of-mending/?walk=so-much-loss-and-news-of-healing",
      "time": "2 minutes",
      "kind": "writing",
      "name": "Field Notes from the Territory of Mending",
@@ -2019,7 +2019,7 @@ window.PARAPLOO_WALKS = {
       "w": 1800,
       "h": 1382
      },
-     "at": "/words/2025-variety/field-notes-from-the-territory-of-mending-revised/"
+     "at": "/words/2025-variety/field-notes-from-the-territory-of-mending/"
     },
     {
      "href": "/walks/so-much-loss-and-news-of-healing/09-02714",
@@ -2080,7 +2080,7 @@ window.PARAPLOO_WALKS = {
    },
    "stops": [
     {
-     "href": "/words/2026-variety/a-day-beginning-final/?walk=machine-that-doesnt-eat-ties",
+     "href": "/words/2026-variety/a-day-beginning/?walk=machine-that-doesnt-eat-ties",
      "time": "1 minute",
      "kind": "writing",
      "name": "A Day Beginning",
@@ -2091,7 +2091,7 @@ window.PARAPLOO_WALKS = {
       "w": 1800,
       "h": 1308
      },
-     "at": "/words/2026-variety/a-day-beginning-final/"
+     "at": "/words/2026-variety/a-day-beginning/"
     },
     {
      "href": "/walks/machine-that-doesnt-eat-ties/02-02568",
@@ -2193,7 +2193,7 @@ window.PARAPLOO_WALKS = {
      }
     },
     {
-     "href": "/words/2026-variety/no-need-for-missile-power-locked/?walk=machine-that-doesnt-eat-ties",
+     "href": "/words/2026-variety/no-need-for-missile-power/?walk=machine-that-doesnt-eat-ties",
      "time": "3 minutes",
      "kind": "writing",
      "name": "No Need for Missile Power No Desire for Any Heretic Mongering Facade",
@@ -2204,7 +2204,7 @@ window.PARAPLOO_WALKS = {
       "w": 1800,
       "h": 1012
      },
-     "at": "/words/2026-variety/no-need-for-missile-power-locked/"
+     "at": "/words/2026-variety/no-need-for-missile-power/"
     },
     {
      "href": "/walks/machine-that-doesnt-eat-ties/09-02689",

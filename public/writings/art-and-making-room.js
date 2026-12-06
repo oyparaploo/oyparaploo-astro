@@ -66,7 +66,7 @@
     wImg.src = p.src;
     wImg.width = p.w; wImg.height = p.h;
     wImg.alt = p.num;
-    wNum.textContent = p.num;
+    wNum.textContent = (/^\d{5}$/.test(String(p.num)) ? 'No. ' + p.num : p.num);
     wNum.href = p.href;
     var pre = new Image();
     pre.src = pics[(at + 1) % n].src;

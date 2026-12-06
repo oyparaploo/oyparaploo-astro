@@ -91,10 +91,10 @@ window.BY_COLOUR = [
  {
   "key": "grays",
   "name": "Grays",
-  "swatch": "#777777",
-  "groundLight": "#e7e7e7",
+  "swatch": "#757575",
+  "groundLight": "#e6e6e6",
   "groundDark": "#221f1d",
-  "count": 2467
+  "count": 2493
  },
  {
   "key": "bw",

@@ -24,7 +24,7 @@
 
   var front = imgs[0].classList.contains('is-in') ? imgs[0] : imgs[1];
   var back = front === imgs[0] ? imgs[1] : imgs[0];
-  var cur = document.getElementById('cat-' + numA.textContent.trim()) || tiles[0];
+  var cur = document.getElementById('cat-' + numA.textContent.trim().replace(/^No\. /, '')) || tiles[0];
 
   function full(tile) { return tile.querySelector('img').getAttribute('src').replace(/-600\.webp$/, '.webp'); }
   function num(tile) { return (tile.id || '').replace(/^cat-/, ''); }
@@ -35,7 +35,7 @@
     var href = tile.getAttribute('href');
     link.setAttribute('href', href);
     numA.setAttribute('href', href);
-    numA.textContent = num(tile);
+    numA.textContent = (/^\d{5}$/.test(String(num(tile))) ? 'No. ' + num(tile) : num(tile));
     var src = full(tile);
     var alt = tile.querySelector('img').getAttribute('alt') || '';
     var swap = function () {

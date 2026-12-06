@@ -82,7 +82,7 @@
     var b = document.querySelectorAll('.still-choice');
     for (var i = 0; i < b.length; i++) {
       b[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-      b[i].setAttribute('title', on ? 'Still is on. Press to bring the motion back.' : 'Press to stop everything that moves on the site.');
+      b[i].setAttribute('title', on ? 'No motion is on. Press to bring the motion back.' : 'Press to stop everything that moves on the site.');
     }
   }
 
@@ -123,8 +123,8 @@
     if (upTimer) { clearTimeout(upTimer); upTimer = null; }
     lift(true);
     var words = on
-      ? '<strong>Still is on.</strong> Nothing on the site moves now, on any page. Press Still again to bring the motion back.'
-      : '<strong>Still is off.</strong> The motion is back.';
+      ? '<strong>No motion is on.</strong> Nothing on the site moves now, on any page. Press No motion again to bring the motion back.'
+      : '<strong>No motion is off.</strong> The motion is back.';
     for (var i = 0; i < list.length; i++) {
       list[i].innerHTML = words;
       list[i].classList.remove('is-shown');

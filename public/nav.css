@@ -256,3 +256,69 @@ html.pp-still .pp-weekly-send { transition: none; }
 html.pp-still .pp-weekly-from .arr, html.pp-still.pp-weekly-from .arr { transition: none; }
 html.pp-still .pp-weekly-from:hover .arr, html.pp-still.pp-weekly-from:hover .arr { transform: none; }
 
+
+/* ==========================================================================
+   THE HOME PAGE FIXES, EVERY PAGE'S PART (Reach, December 5, 2026, late night: "Perfect" on HTML DOCS\PREVIEWS\HOME-FIXES-WHOLE-2026-12-05;
+   SITE-ORDER\HOME-FIXES-BUILD). Word for word from the preview's fixes.css: the "No motion" button's width (item 2), the footer in
+   three sizes with the one-pixel underline (item 14), the footer in depth, and "One line a week ..." in two columns. Last in
+   nav.css, as the preview put them after it. Nothing here moves. The home page carries the same rules in its own block.
+   ========================================================================== */
+/* ---- Item 2. The button reads "No motion": the box is made wide enough for the two words and the pause mark ---- */
+html:root:root body button.still-choice { min-width: 128px; white-space: nowrap; }
+
+/* ---- Item 14. The footer in three sizes. Large: Read, Look, Listen, Tour, Find (32 pixels, as it was). Middle: the side
+   rooms, with "Side rooms ..." in front (22 pixels). Small: everything else (16 pixels), in two rows:
+   Welcome to Every room at the left with the address and the place at the right; then the neighbor sites, privacy,
+   legal notice and the copyright line. In the footer, so on every page in the build (nav_chrome.py). ---- */
+.pp-foot-rooms a, .pp-foot-rooms .pp-foot-lead { font-size: 22px; font-weight: 500; line-height: 1.3; display: inline-flex; align-items: center; min-height: 44px; }
+.pp-foot-rooms .pp-foot-lead { color: var(--ink-soft); white-space: nowrap; }
+.pp-foot-plain a, .pp-foot-plain span { font-size: 16px; }
+.pp-foot-band.pp-foot-plain { padding-top: 14px; padding-bottom: 0; border-bottom: 0; gap: 0 28px; }
+.pp-foot-band.pp-foot-last { padding-top: 0; padding-bottom: 14px; gap: 0 28px; }
+@media (max-width: 640px) { .pp-foot-rooms a, .pp-foot-rooms .pp-foot-lead { font-size: 20px; } }
+/* Reach, December 5, 2026, on the preview, pointing at a side room's name: "Do you think the underline is too bold?" Yes: at
+   22 and 32 pixels the browser's own underline is as heavy as the letters. Every footer link now takes the thin line the
+   first screen's "From ..." link has: one pixel, a little lower. */
+.pp-foot a:hover, .pp-foot a:focus-visible, .pp-foot-words button:hover { text-decoration-thickness: 1px; text-underline-offset: 6px; }
+
+/* ---- Item 14, the footer in depth (Reach, December 5, 2026, night: "This is the only area that looks fairly flat"; his
+   "yes" to four things, so the rows read as type standing in space). Nothing moves. Phones the same.
+   In the footer, so on every page in the build (nav_chrome.py, nav.css). ---- */
+/* 3. The thin lines between the footer's rows come off; only the line at the top of the footer stays. */
+.pp-foot .pp-foot-band { border-bottom: 0; position: relative; z-index: 1; }
+/* 1. A pool of light behind the large row: the first screen's rainbow, fading into the ground at the edges and downward. */
+.pp-foot .pp-foot-words { z-index: 0; }
+.pp-foot-words::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -36px; bottom: -150px; z-index: -1; pointer-events: none;
+  background: var(--foot-pool);
+  -webkit-mask-image: radial-gradient(ellipse 66% 46% at 50% 40%, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 66% 46% at 50% 40%, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
+}
+:root { --foot-pool: linear-gradient(100deg, rgba(255, 128, 160, 0.18) 0%, rgba(255, 170, 110, 0.18) 20%, rgba(255, 224, 100, 0.18) 40%, rgba(110, 215, 150, 0.16) 60%, rgba(105, 180, 255, 0.18) 80%, rgba(180, 140, 255, 0.18) 100%); }
+html[data-theme="dark"] { --foot-pool: linear-gradient(100deg, rgba(190, 30, 80, 0.18) 0%, rgba(200, 90, 20, 0.12) 20%, rgba(170, 140, 10, 0.09) 38%, rgba(20, 130, 70, 0.13) 55%, rgba(25, 90, 190, 0.18) 70%, rgba(110, 50, 190, 0.18) 82%, rgba(110, 50, 190, 0.18) 100%); }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { --foot-pool: linear-gradient(100deg, rgba(190, 30, 80, 0.18) 0%, rgba(200, 90, 20, 0.12) 20%, rgba(170, 140, 10, 0.09) 38%, rgba(20, 130, 70, 0.13) 55%, rgba(25, 90, 190, 0.18) 70%, rgba(110, 50, 190, 0.18) 82%, rgba(110, 50, 190, 0.18) 100%); } }
+/* 2. Near and far: the large row keeps its full ink; the side rooms take Soft ink; the two small rows take Faint ink.
+   All three are the site's named inks, each 4.5 to 1 or better on the ground. */
+.pp-foot .pp-foot-rooms a { color: var(--ink-soft); }
+.pp-foot .pp-foot-rooms .pp-foot-lead { color: var(--ink-faint); }
+.pp-foot .pp-foot-plain a, .pp-foot .pp-foot-plain span, .pp-foot .pp-foot-last, .pp-foot .pp-foot-last a, .pp-foot .pp-foot-last span { color: var(--ink-faint); }
+/* 4. A link pointed at comes forward: full Ink, with the one-pixel underline above. */
+.pp-foot .pp-foot-band a:hover, .pp-foot .pp-foot-band a:focus-visible, .pp-foot .pp-foot-words button:hover, .pp-foot .pp-foot-words button:focus-visible { color: var(--ink); }
+
+/* ---- Item 14, "One line a week ..." in two columns (Reach, December 5, 2026, late night: "yes", asking how to make its six
+   lines more organized). On a computer the band takes the halves grid: on the left what a visitor gets (the heading, the
+   line, where it is from); on the right how to get it (the sentence, the box and the button), its top level with the line.
+   The line breaks into two even lines. Under 1,000 pixels it stays one column, as before. No word changes; nothing moves. ---- */
+.pp-foot .pp-weekly-sample { text-wrap: balance; }
+@media (min-width: 1000px) {
+  .pp-foot .pp-weekly { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-items: start; }
+  .pp-foot .pp-weekly-h { grid-column: 1; grid-row: 1; }
+  /* Reach, the same night: "the baselines need to be lined up, because the element on the right looks cockeyed". Each
+     row now lines up on its baseline: the sentence's two lines sit on the gull line's two lines (the sentence takes the
+     gull line's 30-pixel line spacing), and the words in the box sit on the line of "From ...". */
+  .pp-foot .pp-weekly-sample { grid-column: 1; grid-row: 2; align-self: baseline; }
+  .pp-foot a.pp-weekly-from { grid-column: 1; grid-row: 3; justify-self: start; align-self: baseline; margin: 8px 0 0; }
+  .pp-foot .pp-weekly-line { grid-column: 2; grid-row: 2; align-self: baseline; margin: 18px 0 0; line-height: 30px; }
+  .pp-foot .pp-weekly-turn { grid-column: 2; grid-row: 3; align-self: baseline; margin-top: 8px; }
+}
+

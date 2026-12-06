@@ -195,7 +195,7 @@
     if (up === p) return;
     if (up) up.el.classList.remove('is-up');
     up = p;
-    if (p) { p.el.classList.add('is-up'); label.textContent = p.n; }
+    if (p) { p.el.classList.add('is-up'); label.textContent = (/^\d{5}$/.test(String(p.n)) ? 'No. ' + p.n : p.n); }
     placeLabel();
   }
   function hideGrow() {

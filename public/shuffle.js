@@ -43,7 +43,7 @@
       var what = (WHAT[t.w] || WHAT.placings)[0];
       h = '<p class="sh-what">' + what + (t.g ? ', from ' + esc(t.g) : '') + '</p>' +
           '<a class="sh-pic" href="' + esc(t.h) + '"><img src="' + esc(t.s) + '" alt="' + esc(t.a) + '" decoding="async"></a>' +
-          '<div><a class="sh-num" href="' + esc(t.h) + '"><span class="nm">' + esc(t.n) + '</span><span class="no">' + esc(t.c) + '</span></a></div>';
+          '<div><a class="sh-num" href="' + esc(t.h) + '"><span class="nm">' + esc(t.n) + '</span><span class="no">' + esc((/^\d{5}$/.test(String(t.c)) ? 'No. ' + t.c : t.c)) + '</span></a></div>';
       live.textContent = t.n + ', catalogue ' + t.c;
     } else if (t.t === 'w') {
       var poem = /^Poem/.test(t.k);
