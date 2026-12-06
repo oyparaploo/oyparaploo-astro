@@ -52,6 +52,33 @@
       '<p class="wf-label">The whole tour</p><ol class="wf-rows">' + rows + '</ol></div></nav>';
   };
 
+  /* Item 84 (TOUR-PICTURES-WHOLE-2026-12-06): under the gift, the next tour, its picture, name and time; the last tour goes round to the first. */
+  var TOUR_PICS = {
+    "running-jokes": "https://media.paraploo.com/site/images/lines/photo-realism-returning-the-joke/Flattened%20Pumpkin.webp",
+    "the-senses": "https://media.paraploo.com/site/images/lines/photo-realism-plastered-eyes-series/Eye%20Photos%20Set%20In%20Mortar.webp",
+    "wonderful-garbage": "https://media.paraploo.com/site/images/physical/materials-for-tinkering/Tinkerman%2010.webp",
+    "marks": "https://media.paraploo.com/site/images/marks/FAST%20THIN%20DUES/SLANTED%20CHARACTER%20%286%29/img159.webp",
+    "the-thing": "https://media.paraploo.com/site/images/physical/stuff-backlit/Stuff%20Backlit%2017.webp",
+    "decades-of-umbrellas": "https://media.paraploo.com/site/images/physical/night-red-cross-tent/Tenting%20Interior%203.webp",
+    "childhood-years": "https://media.paraploo.com/site/images/physical/dug-ity-dig-wonders/Black%20Soil%20Earthworms%20and%20Golden%20Yellow%20Light%2025.webp",
+    "family": "https://media.paraploo.com/site/images/physical/light-for-marine-hues/Forelight%20For%20A%20Play%20Goldmarinelife%2032B.webp",
+    "the-witnesses": "https://media.paraploo.com/site/images/lines/unknown-name-sake/Witness.webp",
+    "outside-world-inside": "https://media.paraploo.com/site/images/lines/fire-damage-prison-and-escape/Mother%20Mary%20Plus%20Hot%20Ice%20Plus%20Black%20Soil%20Water%20b.webp",
+    "so-much-loss-and-news-of-healing": "https://media.paraploo.com/site/images/physical/late-grief-sun/Late%20Mourning%20Sun%2022.webp",
+    "machine-that-doesnt-eat-ties": "https://media.paraploo.com/site/images/lines/are-you-game-messages/afton%2020.webp"
+  };
+  function nextTour() {
+    var ord = D.order, i = ord.indexOf(slug);
+    if (i < 0) return '';
+    var nk = ord[(i + 1) % ord.length], N = D.walks[nk];
+    if (!N) return '';
+    var mins = 0;
+    N.stops.forEach(function (s) { var m = /^(\d+)/.exec(s.time || ''); if (m) mins += parseInt(m[1], 10); });
+    var pic = TOUR_PICS[nk];
+    return '<a class="nt-next" href="' + url(N.href) + '">' + (pic ? '<img src="' + pic + '" alt="">' : '') +
+      '<span><span class="nt-label">Next tour</span><span class="nt-name">' + esc(N.name) + '</span>' +
+      '<span class="nt-time">' + (mins ? 'About ' + mins + ' minutes ' : '') + '&rarr;</span></span></a>';
+  }
   if (!last) {
     var nx = S[k], p = nx.pic;
     var under = (nx.kind === 'writing' || nx.words) ? '<p class="wf-next-num">' + (/^\d{5}$/.test(String(p.n)) ? 'No. ' + p.n : p.n) + '</p>' : '';
@@ -77,7 +104,7 @@
       '<h2 class="wf-gift-title">Before you go</h2>' +
       '<details class="wf-fold"><summary class="wbtn"><span class="wf-open">Open it</span><span class="wf-close">Close it</span></summary>' +
       '<div class="wf-gift-body">' + body + '</div></details>' +
-      '<p class="wf-back"><a class="w-arrow" href="' + url(D.walksHref) + '">Back to the tours ' + ARR + '</a></p></div></div>');
+      nextTour() + '<p class="wf-back"><a class="w-arrow" href="' + url(D.walksHref) + '">All the tours ' + ARR + '</a></p></div></div>');
     html.style.setProperty('--walk-last', sh[11]);
   }
   out.push('</section>');

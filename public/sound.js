@@ -34,7 +34,7 @@
   }
   function showPlaying(on){
     controls.classList.toggle('is-playing',on);play.setAttribute('aria-label',on?'Pause':'Play');playWord.textContent=on?'Pause':'Play';
-    cancelAnimationFrame(raf);if(on)tick();else draw();
+    rows.forEach(function(r,k){var s=!!on&&started&&k===cur;r.classList.toggle('is-sounding',s);var b=r.querySelector('.snd-pplay');if(b){if(!b.dataset.n)b.dataset.n=b.getAttribute('aria-label').replace(/^Play /,'');b.setAttribute('aria-label',(s?'Pause ':'Play ')+b.dataset.n)}});cancelAnimationFrame(raf);if(on)tick();else draw();
   }
   function tick(){draw();var a=audios[cur];if(a&&!a.paused&&!a.ended)raf=requestAnimationFrame(tick)}
 
@@ -71,6 +71,14 @@
     var a=get(cur);if(a.paused){var p=a.play();if(p&&p.catch)p.catch(function(){})}else a.pause();
   });
 
+  /* Item 77 (TOUR-BUILD stage 2): each line's small play button starts that piece from its beginning, or pauses it when it is the piece playing. */
+  rows.forEach(function(row,i){
+    var b=row.querySelector('.snd-pplay'); if(!b) return;
+    b.addEventListener('click',function(){
+      if(started&&i===cur){var a=get(cur);if(a.paused){var p=a.play();if(p&&p.catch)p.catch(function(){})}else a.pause()}
+      else startAt(i,0);
+    });
+  });
   rows.forEach(function(row,i){
     var line=lines[i], marker=row.querySelector('.snd-marker'), mt=marker.querySelector('span');
     function spot(e){var r=line.getBoundingClientRect();return Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))}

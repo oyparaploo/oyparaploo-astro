@@ -79,6 +79,43 @@ a:hover > .pp-arr, a:hover .pp-arr, button:hover .pp-arr { transform: translateX
 .lob-words span { max-width: 15.5em; font-family: var(--face-head); font-stretch: 112%; font-style: italic; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 26px; line-height: 1.22; color: var(--ink-soft); }
 .lob-words-short { display: none; }
 .lob-last { white-space: nowrap; }
+/* Items 1, 8, 12 (December 6, 2026): the opening bands of Read, Look and Listen, the newest piece on the right. */
+/* The Read page's opening band in two halves: the word Read and its sentence on the left,
+   the newest writing on the right. The whole right block is one link to that writing. */
+.lob-band.rd-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 88px); align-items: end; }
+.rd-new { display: block; align-self: end; margin: 0 0 4px; padding: 6px 0 6px clamp(24px, 2.6vw, 40px); border-left: 1px solid var(--line); color: var(--ink); text-decoration: none; max-width: 620px; }
+.lob-band .rd-new-kind { margin: 0 0 10px; max-width: none; font-family: 'Inter', sans-serif; font-stretch: normal; letter-spacing: normal; font-size: 16px; line-height: 1.4; font-weight: 500; color: var(--ink-soft); }
+.lob-band .rd-new-title { margin: 0 0 12px; max-width: none; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: clamp(28px, 2.7vw, 38px); line-height: 1.14; color: var(--ink-title, var(--ink)); }
+.rd-new-title .pp-arr { opacity: 0; transform: translateX(-6px); transition: opacity 0.2s ease, transform 0.25s ease; }
+.rd-new:hover .rd-new-title .pp-arr, .rd-new:focus-visible .rd-new-title .pp-arr { opacity: 1; transform: translateX(0); }
+.lob-band .rd-new-lines { margin: 0; max-width: none; font-family: 'Inter', sans-serif; font-stretch: normal; letter-spacing: normal; font-weight: 400; font-size: 19px; line-height: 1.55; color: var(--ink); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.rd-new:focus-visible { outline: 2px solid var(--ink); outline-offset: 8px; border-radius: 3px; }
+@media (hover: none) { .rd-new-title .pp-arr { opacity: 1; transform: none; } }
+@media (max-width: 900px) {
+  .lob-band.rd-split { grid-template-columns: minmax(0, 1fr); }
+  .rd-new { margin: 28px 0 0; padding: 22px 0 0; border-left: 0; border-top: 1px solid var(--line); max-width: none; }
+}
+@media (max-width: 640px) {
+  .lob-band .rd-new-title { font-size: 26px; }
+  .lob-band .rd-new-lines { font-size: 18px; }
+}
+.lob-band.lk-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 88px); align-items: end; }
+.lk-new { display: block; justify-self: start; align-self: end; margin: 0; padding: 0 0 0 clamp(24px, 2.6vw, 40px); border-left: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.lk-new img { display: block; height: clamp(180px, 19vw, 260px); width: auto; max-width: 100%; object-fit: contain; }
+.lob-band .lk-new-name { margin: 12px 0 0; max-width: none; font-family: 'Inter', sans-serif; font-stretch: normal; letter-spacing: normal; font-size: 16px; line-height: 1.4; font-weight: 500; color: var(--ink-soft); }
+.lk-new-name .pp-arr { opacity: 0; transform: translateX(-6px); transition: opacity 0.2s ease, transform 0.25s ease; }
+.lk-new:hover .lk-new-name .pp-arr, .lk-new:focus-visible .lk-new-name .pp-arr { opacity: 1; transform: translateX(0); }
+.lk-new:focus-visible { outline: 2px solid var(--ink); outline-offset: 8px; border-radius: 3px; }
+@media (hover: none) { .lk-new-name .pp-arr { opacity: 1; transform: none; } }
+@media (max-width: 900px) {
+  .lob-band.lk-split { grid-template-columns: minmax(0, 1fr); }
+  .lk-new { margin: 28px 0 0; padding: 22px 0 0; border-left: 0; border-top: 1px solid var(--line); justify-self: stretch; }
+  .lk-new img { width: 100%; height: auto; }
+}
+/* Listen's band: the same halves as Read's, its own class for the grid. */
+.lob-band.ls-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 88px); align-items: end; }
+@media (max-width: 900px) { .lob-band.ls-split { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------- The Placings set page, Hanging Holes Frame, as it stands live ---------- */
 /* ---------- The short footer ---------- */
 /* ---------- Find: one front desk, full screen, in the look of the Art menu ---------- */
@@ -1008,6 +1045,29 @@ html.pp-still .er .pp-arr { transition: none !important; transform: none !import
 
 /* Read, Brought Back Up ...: a writing's first line stands under its name in at most two lines, as the Writings page's row held it to one */
 #rd-again-list .lob-what { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+/* ==== TOUR-BUILD stage 2, December 6, 2026 (SITE-ORDER\TOUR-LIST-2026-12-05.md, items 5, 9, 13, 45) ==== */
+/* The one shared mat: the space round a picture, the quiet mat of the homepage Look row. */
+:root { --pic-mat: #efe8dd; --pic-mat-on: #e8dfd0; --col-seat: var(--pic-mat); --col-seat-on: var(--pic-mat-on); }
+html[data-theme="dark"] { --pic-mat: #221a14; --pic-mat-on: #2c2119; --col-seat: var(--pic-mat); --col-seat-on: var(--pic-mat-on); }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) { --pic-mat: #221a14; --pic-mat-on: #2c2119; --col-seat: var(--pic-mat); --col-seat-on: var(--pic-mat-on); }
+}
+/* Item 5: the Look page's six pictures share one shape, three wide by two tall, each filling its column edge to edge;
+   the picture sits whole and centred inside it, never cropped, never past its own dots. */
+.pp-look .lob-pic { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; margin: 0 0 18px; background: var(--pic-mat); }
+.pp-look .lob-pic img { position: absolute; inset: 0; margin: auto; display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; }
+/* Items 9 and 13: on phones each picture, and the Listen quote, runs the full width of the screen; heading and words under it. */
+@media (max-width: 640px) {
+  .pp-look .lob-door, .pp-listen .lob-door { display: block; padding: 22px 0; }
+  .pp-look .lob-pic { grid-row: auto; margin: 0 0 14px; }
+  .pp-listen .lob-pic { grid-row: auto; height: auto; margin: 0 0 14px; }
+  .pp-listen .lob-pic:not(.lob-lines):not(.lob-words) img { width: 100%; max-height: none; }
+  .pp-listen .lob-lines { height: 100px; }
+  .pp-listen .lob-words-long { display: block; }
+  .pp-listen .lob-words-short { display: none; }
+  .pp-listen .lob-words span { max-width: none; font-size: 22px; line-height: 1.25; }
+  .pp-look .lob-glimpse, .pp-listen .lob-glimpse { margin-left: 0; }
+}
 
 /* harmony 11: on phones these links are 44 pixels tall to the finger, with a little room between; nothing changes on a computer */
 @media (max-width: 600px) {

@@ -254,6 +254,16 @@ html.pp-still .snd-back a:hover .snd-arr, html.pp-still.snd-back a:hover .snd-ar
    screen: the page slides sideways and the Shuffle icon is cut off. Found November 23, 2026, on the live Colorful
    Intersections page and in the test of this build; Reach: mend all three Sound pages. */
 *, *::before, *::after { box-sizing: border-box; }
+/* ==== TOUR-BUILD stage 2, December 6, 2026 (items 77 and 78) ==== */
+/* Item 77: each of Colorful Intersections' thirteen lines carries the same small play button beside its number as Ear Reverence's pieces do. */
+@media (min-width: 601px) { .snd-row { grid-template-columns: 124px 1fr 56px; } }
+.snd-row .snd-num { display: inline-flex; align-items: center; gap: 12px; }
+.snd-row .snd-pplay { margin: -6px 0 -6px -6px; }
+.snd-row.is-sounding .snd-pplay .snd-i-play { display: none; }
+.snd-row.is-sounding .snd-pplay .snd-i-pause { display: block; }
+.snd-row.is-now .snd-pplay svg { fill: var(--snd-accent); }
+/* Item 78: on phones Ear Reverence's eight numbers sit in two even rows of four. */
+@media (max-width: 600px) { .snd-jump { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 0; } }
 
 /* harmony 45: the pointer time at 16 pixels, full strength (ruled December 1, 2026) */
 .snd-marker span { font-size: 16px; }

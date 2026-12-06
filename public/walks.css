@@ -146,8 +146,8 @@ html.on-walk .sky.sky-foot .sky-top { background: linear-gradient(to bottom, var
 /* the next-stop band (block 114) */
 .wf-next { padding: 96px 0 104px; }
 .wf-next-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 64px; align-items: center; }
-.wf-next-pic a { display: inline-block; line-height: 0; }
-.wf-next-pic img { display: block; max-width: 100%; max-height: 62vh; width: auto; height: auto; }
+.wf-next-pic a { display: block; line-height: 0; }
+.wf-next-pic img { display: block; width: 100%; max-width: 100%; height: auto !important; max-height: 62vh; object-fit: contain; object-position: left center; }
 .wf-next-num { margin-top: 12px !important; font-size: 16px; line-height: 1.5; }
 .wf-next-name { font-size: clamp(34px, 3.4vw, 56px); line-height: 1.05; letter-spacing: var(--cut-spacing); text-wrap: balance; }
 .wf-next-where { margin-top: 12px !important; font-size: 18px; }
@@ -208,6 +208,19 @@ html.on-walk .sky.sky-foot .sky-top { background: linear-gradient(to bottom, var
 .wf-gift-pic img { display: block; max-width: 100%; max-height: 72vh; width: auto; height: auto; }
 .wf-gift-pic figcaption { margin-top: 12px; font-size: 16px; line-height: 1.5; }
 .wf-back { margin-top: 56px !important; }
+/* Items 82 and 84 (December 6, 2026): a picture in each numbered row of a tour's list, and the next tour at the end of a walk. */
+.wo-row.tp .r-half.r-num{display:flex;align-items:center;gap:22px;font-size:18px}
+.wo-row.tp .tp-img{display:block;height:84px;width:auto;max-width:168px;object-fit:contain;flex:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+@media(max-width:700px){.wo-row.tp .r-words{row-gap:12px}.wo-row.tp .r-half.r-num{flex-direction:column;align-items:flex-start;gap:10px}.wo-row.tp .tp-img{height:110px;max-width:100%}}
+.wo-row.tp .r-words{align-items:center}
+.nt-next{display:grid;grid-template-columns:auto 1fr;column-gap:28px;align-items:center;margin:48px 0 0;max-width:760px;color:var(--w-warm);text-decoration:none}
+.nt-next img{display:block;height:150px;width:auto;max-width:240px;object-fit:contain;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.nt-label{display:block;font-size:16px;margin-bottom:8px}
+.nt-name{display:block;font-family:'Archivo',sans-serif;font-weight:500;font-stretch:112%;font-size:clamp(26px,2.6vw,40px);line-height:1.1}
+.nt-time{display:block;font-size:18px;margin-top:8px}
+.nt-next:hover .nt-name,.nt-next:focus-visible .nt-name{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+@media(max-width:700px){.nt-next{grid-template-columns:1fr;row-gap:16px}.nt-next img{height:130px}}
+
 
 /* ---- narrower windows and phones ---- */
 @media (max-width: 999px) {

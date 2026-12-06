@@ -89,7 +89,7 @@ html:root body .site-header {
 .wb-pic img { width: auto; max-height: 470px; transition: transform 0.4s var(--ease); }
 /* Every Title, then Handwritten Every Which Way, each stands as its own band after the six, with a
    full-width line and air over it. */
-.hw-band-wrap, .tt-band-wrap { border-top: 1px solid var(--rule); margin-top: 120px; }
+.hw-band-wrap, .tt-band-wrap { border-top: 1px solid var(--rule); margin-top: 0; }
 /* Every Title's band shows the page's own first five rows, as they stand on the page. */
 .wb-stamps { display: block; min-width: 0; align-self: center; border-bottom: 1px solid var(--band-ink); }
 .st-row {
@@ -204,7 +204,7 @@ html:root body .site-header {
   .wb-line { font-size: 20px; margin-top: 16px; }
   .go { padding-top: 20px; font-size: 36px; }
   .wb-pic img { max-height: none; }
-  .hw-band-wrap, .tt-band-wrap { margin-top: 72px; }
+  .hw-band-wrap, .tt-band-wrap { margin-top: 0; }
   .st-row { grid-template-columns: 104px minmax(0, 1fr); grid-template-areas: "pic w" "pic n"; column-gap: 16px; row-gap: 2px; }
   .st-row .st-pic { grid-area: pic; }
   .st-row .w { grid-area: w; font-size: 22px; align-self: end; }
@@ -471,6 +471,21 @@ html.ps-large .wall .tile img { width: 100%; }
   html.ps-small .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; row-gap: 32px; }
 }
 /* ---------- end of THE CHANGE ---------- */
+/* ==== TOUR-BUILD stage 2, December 6, 2026 (items 19, 20, 21, 22, 31, 44) ==== */
+/* Items 22 and 44: in Light the ten bands and the opening band of every page behind Marks take a warm pale paper tone, #ece6dc, in place of
+   the cold grey. Dark is not touched: the build's own Dark rules on these same bands are more specific and still win. */
+.way-band[style*="--band-dark"], .page-top.band[style*="--band:#c8c8c8"] { background: #ece6dc; }
+/* Item 19: Every Title and Handwritten Every Which Way meet the band above on the same thin line as every other band. */
+.tt-band-wrap .way-band, .hw-band-wrap .way-band { border-top: 1px solid var(--ground); }
+/* Item 20: the arrow stands right after the band's name; the last word and the arrow never part. */
+.wb-name .nw { white-space: nowrap; }
+.wb-name .arr { font-weight: 500; }
+/* Item 21: the opening drawing's name and number, small and readable, directly under it; the watch line follows. */
+.open-pic .cap { margin-top: 14px; font-size: 16px; line-height: 1.4; }
+.open-pic .cap .w { font-weight: 500; }
+.open-pic .cap .n { margin-left: 0; }
+/* Item 31: where long and short names share a list, every name takes the one size the longest needs. */
+.rows:has(.row-group) .row-name { font-size: clamp(24px, 2.2vw, 34px); line-height: 1.15; }
 
 /* harmony 3: in Dark the grey title band of a Marks wall takes the dark partner the Marks room's own bands wear (#292929), its words Ink's dark value */
 html[data-theme="dark"] .page-top.band[style*="--band:#c8c8c8"] { background: #292929; --band-ink: var(--ink); color: var(--ink); --cut-spacing: 0.01em; }
