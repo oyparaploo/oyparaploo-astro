@@ -606,6 +606,58 @@ html.pp-still .back-link span, html.pp-still.back-link span { transform: none !i
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/bad-best-of.css">
+<style id="bbl-styles">
+/* Decent Best Of: the loved ones (LOVED-ONES, December 6, 2026). The partner of Worst Braque's rough ones. A flat band across the
+   Pictures view: twenty-four pieces of older work, each whole at its own shape (no crop, no frame), pressing one opens it whole.
+   The band is pale in Light and made deep in Dark (the hue kept), words in Ink on both. */
+.bb-loved { --bbl-band: #efe6d6; background: var(--bbl-band); color: var(--ink);
+  margin: -104px calc(var(--edge, 24px) * -1) 104px; padding: 104px 0 96px; }
+html[data-theme="dark"] .bb-loved { --bbl-band: #2a241c; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .bb-loved { --bbl-band: #2a241c; } }
+.bb-loved :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.bbl-head { padding: 0 var(--edge, 24px); margin-bottom: 48px; }
+.bbl-title { margin: 0; font-family: 'Archivo', sans-serif; font-weight: 500; font-stretch: 112%; font-size: clamp(34px, 4vw, 48px); line-height: 1; color: var(--ink-title, var(--ink)); letter-spacing: var(--cut-spacing); }
+.bbl-line { margin: 14px 0 0; max-width: 34em; font-family: 'Inter', sans-serif; font-size: 20px; line-height: 1.45; color: var(--ink); }
+.bbl-grid { list-style: none; margin: 0; padding: 0 var(--edge, 24px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px var(--column-gap, 32px); }
+.bbl-cell { min-width: 0; }
+.bbl-piece { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; }
+.bbl-piece img { display: block; width: 100%; height: auto; }
+.bbl-name { margin: 14px 0 0; font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.4; color: var(--ink); }
+.bbl-door { margin: 0; padding: 72px var(--edge, 24px) 0; }
+.bbl-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 12px 22px; border: 1.5px solid var(--ink); border-radius: 999px;
+  background: var(--ink); color: var(--bbl-band); font: 600 16px/1 'Inter', sans-serif; text-decoration: none; transition: background .2s, color .2s; }
+.bbl-btn:hover, .bbl-btn:focus-visible { background: transparent; color: var(--ink); }
+.bbl-arr { display: inline-block; transition: transform .2s ease; }
+.bbl-btn:hover .bbl-arr, .bbl-btn:focus-visible .bbl-arr { transform: translateX(4px); }
+/* the piece seen whole: never larger than its own pixels */
+.bbl-view { position: fixed; inset: 0; z-index: 100000; background: #0c0b09; color: var(--dk-ink, #d9d7ce); display: grid; grid-template-rows: 1fr auto; }
+.bbl-view[hidden] { display: none; }
+.bbl-view-pic { margin: 0; display: flex; align-items: center; justify-content: center; padding: 56px 72px 12px; min-height: 0; }
+.bbl-view-pic img { display: block; max-width: 100%; max-height: calc(100vh - 150px); width: auto; height: auto; object-fit: contain; }
+.bbl-view-bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 24px 22px; }
+.bbl-view-name { margin: 0; font: 600 20px/1.35 'Inter', sans-serif; color: var(--dk-ink, #d9d7ce); }
+.bbl-view-from { margin: 2px 0 0; font: 400 17px/1.4 'Inter', sans-serif; }
+.bbl-view-from a { color: var(--dk-ink, #d9d7ce); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.bbl-view-go { display: flex; align-items: center; gap: 12px; font: 400 16px/1 'Inter', sans-serif; color: var(--dk-soft, #b3aa9f); }
+.bbl-round { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--dk-ink, #d9d7ce); background: transparent; color: var(--dk-ink, #d9d7ce); display: inline-flex; align-items: center;
+  justify-content: center; cursor: pointer; transition: background .2s, color .2s; }
+.bbl-round:hover, .bbl-round:focus-visible { background: var(--dk-ink, #d9d7ce); color: #0c0b09; }
+.bbl-round svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.bbl-view :focus-visible { outline: 2px solid var(--dk-ink, #d9d7ce); outline-offset: 4px; }
+.bbl-close { position: absolute; top: 14px; right: 18px; }
+@media (max-width: 1100px) { .bbl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .bb-loved { margin-top: -64px; padding: 72px 0 64px; }
+  .bbl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+  .bbl-view-pic { padding: 56px 10px 8px; } .bbl-view-bar { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .bbl-btn, .bbl-arr, .bbl-round { transition: none; } .bbl-btn:hover .bbl-arr { transform: none; } }
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .bbl-btn, html.pp-still.bbl-btn, html.pp-still .bbl-arr, html.pp-still.bbl-arr, html.pp-still .bbl-round, html.pp-still.bbl-round { transition: none; }
+html.pp-still .bbl-btn:hover .bbl-arr, html.pp-still.bbl-btn:hover .bbl-arr { transform: none; }
+
+html.pp-still .bbl-btn, html.pp-still .bbl-arr, html.pp-still .bbl-round { transition: none; }
+</style>
 <style>:root { --tones: linear-gradient(to right, #ECE1DF 0% 4%, #F4ECD7 4% 8%, #F4E5D7 8% 12%, #F4E3D7 12% 16%, #EEE1DD 16% 20%, #E7E4E4 20% 24%, #F4E4D7 24% 28%, #E9E2E8 28% 32%, #EDE6DE 32% 36%, #F4E1D7 36% 40%, #E1E3EA 40% 44%, #EAE4E1 44% 48%, #EBE5E0 48% 52%, #EDE4DE 52% 56%, #EAE4E1 56% 60%, #E6E5E6 60% 64%, #E6E5E6 64% 68%, #F4ECD7 68% 72%, #F4F2D7 72% 76%, #E6E6E6 76% 80%, #E6E5E5 80% 84%, #E6E6E6 84% 88%, #E6E6E6 88% 92%, #ECE3DF 92% 96%, #EDE3DE 96% 100%); --bb-hero: #2C1E1B; }</style>
 <link rel="stylesheet" href="/sun-moon.css">
 <link rel="stylesheet" href="/still.css">
@@ -651,7 +703,7 @@ html.pp-still .back-link span, html.pp-still.back-link span { transform: none !i
 <script src="/page-change.js"></script>
 <meta property="og:title" content="Decent Best Of">
 <meta property="og:description" content="Decent Best Of. Our own picks, writings and pictures, taken off the front door. Paraploo.">
-<meta property="og:image" content="https://media.paraploo.com/site/images/lines/longest-assortment-ever/003%20Window-600.webp">
+<meta property="og:image" content="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-01-600.webp">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://paraploo.com/decent-best-of">
 <meta name="twitter:card" content="summary_large_image">
@@ -765,6 +817,121 @@ html.pp-still .back-link span, html.pp-still.back-link span { transform: none !i
 <p class="bb-turn"><a class="bb-btn bb-solid" href="#pictures" data-view="pictures">The pictures <span class="bb-arr" aria-hidden="true">&rarr;</span></a></p>
 </section>
 <section class="bb-view" id="pictures" aria-labelledby="bb-tab-pictures">
+<section class="bb-loved" id="loved" aria-labelledby="bbl-name">
+  <div class="bbl-head">
+    <h2 class="bbl-title" id="bbl-name">The loved ones</h2>
+    <p class="bbl-line">Twenty-four pieces of older work that we kept loving. Press one to see it whole.</p>
+  </div>
+  <ul class="bbl-grid">
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="0" aria-label="The Loved Ones (One), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-01-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-01-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-01-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (One)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="1" aria-label="The Loved Ones (Two), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-02-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-02-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-02-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Two)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="2" aria-label="The Loved Ones (Three), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-03-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-03-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-03-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Three)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="3" aria-label="The Loved Ones (Four), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-04-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-04-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-04-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Four)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="4" aria-label="The Loved Ones (Five), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-05-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-05-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-05-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Five)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="5" aria-label="The Loved Ones (Six), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-06-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-06-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-06-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Six)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="6" aria-label="The Loved Ones (Seven), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-07-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-07-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-07-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Seven)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="7" aria-label="The Loved Ones (Eight), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-08-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-08-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-08-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Eight)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="8" aria-label="The Loved Ones (Nine), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-09-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-09-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-09-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Nine)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="9" aria-label="The Loved Ones (Ten), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-10-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-10-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-10-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Ten)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="10" aria-label="The Loved Ones (Eleven), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-11-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-11-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-11-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Eleven)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="11" aria-label="The Loved Ones (Twelve), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-12-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-12-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-12-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Twelve)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="12" aria-label="The Loved Ones (Thirteen), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-13-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-13-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-13-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Thirteen)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="13" aria-label="The Loved Ones (Fourteen), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-14-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-14-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-14-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Fourteen)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="14" aria-label="The Loved Ones (Fifteen), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-15-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-15-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-15-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Fifteen)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="15" aria-label="The Loved Ones (Sixteen), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-16-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-16-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-16-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Sixteen)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="16" aria-label="The Loved Ones (Seventeen), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-17-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-17-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-17-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Seventeen)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="17" aria-label="The Loved Ones (Eighteen), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-18-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-18-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-18-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Eighteen)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="18" aria-label="The Loved Ones (Nineteen), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-19-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-19-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-19-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Nineteen)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="19" aria-label="The Loved Ones (Twenty), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-20-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-20-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-20-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Twenty)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="20" aria-label="The Loved Ones (Twenty-One), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-21-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-21-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-21-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Twenty-One)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="21" aria-label="The Loved Ones (Twenty-Two), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-22-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-22-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-22-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Twenty-Two)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="22" aria-label="The Loved Ones (Twenty-Three), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-23-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-23-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-23-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Twenty-Three)</p>
+    </li>
+    <li class="bbl-cell">
+      <button type="button" class="bbl-piece" data-i="23" aria-label="The Loved Ones (Twenty-Four), open it whole"><img src="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-24-600.webp" srcset="https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-24-600.webp 600w, https://media.paraploo.com/site/images/collage/the-loved-ones/loved-ones-24-1200.webp 1200w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" width="1200" height="927" alt="" loading="lazy" decoding="async"></button>
+      <p class="bbl-name">The Loved Ones (Twenty-Four)</p>
+    </li>
+  </ul>
+  <p class="bbl-door"><a class="bbl-btn" href="/worst-braque">The rough ones <span class="bbl-arr" aria-hidden="true">&rarr;</span></a></p>
+  <div class="bbl-view" id="bbl-view" role="dialog" aria-modal="true" aria-label="A loved piece, whole" hidden>
+    <figure class="bbl-view-pic"><img id="bbl-view-img" src="" alt=""></figure>
+    <div class="bbl-view-bar">
+      <div><p class="bbl-view-name" id="bbl-view-name"></p><p class="bbl-view-from"><a id="bbl-view-own" href="#" target="_blank" rel="noopener">Its own size, in a new tab</a></p></div>
+      <div class="bbl-view-go"><span id="bbl-view-count"></span>
+        <button type="button" class="bbl-round" id="bbl-prev" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="bbl-round" id="bbl-next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+    <button type="button" class="bbl-round bbl-close" id="bbl-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</section>
 <ul class="bb-row">
 <li class="bb-cell bb-will">
   <a class="bb-tile bb-pic" href="/digital/longest-assortment-ever/0002" style="--seat:#ECE1DF" tabindex="-1" aria-hidden="true"><img src="https://media.paraploo.com/site/images/lines/longest-assortment-ever/003%20Window-600.webp" srcset="https://media.paraploo.com/site/images/lines/longest-assortment-ever/003%20Window-600.webp 600w, https://media.paraploo.com/site/images/lines/longest-assortment-ever/003%20Window.webp 2000w" sizes="(max-width: 700px) 92vw, 31vw" alt="14314, Paraploo" width="600" height="355" loading="lazy" decoding="async"></a>
@@ -898,5 +1065,35 @@ html.pp-still .back-link span, html.pp-still.back-link span { transform: none !i
 
 <script src="/nav.js"></script>
 <script src="/bad-best-of.js"></script>
+<script id="bbl-script">
+/* Decent Best Of: the loved ones open whole (LOVED-ONES, December 6, 2026). */
+(function () {
+  var band = document.querySelector('.bb-loved'); if (!band) return;
+  var BASE = "https://media.paraploo.com/site/images/collage/the-loved-ones/", LIST = [{"name": "The Loved Ones (One)", "f": "loved-ones-01"}, {"name": "The Loved Ones (Two)", "f": "loved-ones-02"}, {"name": "The Loved Ones (Three)", "f": "loved-ones-03"}, {"name": "The Loved Ones (Four)", "f": "loved-ones-04"}, {"name": "The Loved Ones (Five)", "f": "loved-ones-05"}, {"name": "The Loved Ones (Six)", "f": "loved-ones-06"}, {"name": "The Loved Ones (Seven)", "f": "loved-ones-07"}, {"name": "The Loved Ones (Eight)", "f": "loved-ones-08"}, {"name": "The Loved Ones (Nine)", "f": "loved-ones-09"}, {"name": "The Loved Ones (Ten)", "f": "loved-ones-10"}, {"name": "The Loved Ones (Eleven)", "f": "loved-ones-11"}, {"name": "The Loved Ones (Twelve)", "f": "loved-ones-12"}, {"name": "The Loved Ones (Thirteen)", "f": "loved-ones-13"}, {"name": "The Loved Ones (Fourteen)", "f": "loved-ones-14"}, {"name": "The Loved Ones (Fifteen)", "f": "loved-ones-15"}, {"name": "The Loved Ones (Sixteen)", "f": "loved-ones-16"}, {"name": "The Loved Ones (Seventeen)", "f": "loved-ones-17"}, {"name": "The Loved Ones (Eighteen)", "f": "loved-ones-18"}, {"name": "The Loved Ones (Nineteen)", "f": "loved-ones-19"}, {"name": "The Loved Ones (Twenty)", "f": "loved-ones-20"}, {"name": "The Loved Ones (Twenty-One)", "f": "loved-ones-21"}, {"name": "The Loved Ones (Twenty-Two)", "f": "loved-ones-22"}, {"name": "The Loved Ones (Twenty-Three)", "f": "loved-ones-23"}, {"name": "The Loved Ones (Twenty-Four)", "f": "loved-ones-24"}];
+  var view = document.getElementById('bbl-view'), img = document.getElementById('bbl-view-img'), nm = document.getElementById('bbl-view-name');
+  var own = document.getElementById('bbl-view-own'), cnt = document.getElementById('bbl-view-count');
+  var cur = -1, opener = null;
+  function show(i) {
+    cur = (i + LIST.length) % LIST.length; var p = LIST[cur], u = BASE + p.f;
+    img.src = u + '.webp'; img.srcset = u + '-1200.webp 1200w, ' + u + '.webp 2000w'; img.sizes = '(max-width: 700px) 100vw, 2000px'; img.alt = p.name;
+    nm.textContent = p.name; cnt.textContent = (cur + 1) + ' of ' + LIST.length; own.href = u + '-full.webp';
+  }
+  function open(i, from) { opener = from; show(i); view.hidden = false; document.documentElement.style.overflow = 'hidden'; document.getElementById('bbl-close').focus(); }
+  function close() { view.hidden = true; document.documentElement.style.overflow = ''; if (opener) opener.focus(); }
+  band.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.bbl-piece'); if (b) open(+b.getAttribute('data-i'), b); });
+  document.getElementById('bbl-close').addEventListener('click', close);
+  document.getElementById('bbl-prev').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('bbl-next').addEventListener('click', function () { show(cur + 1); });
+  view.addEventListener('click', function (e) { if (e.target === view || e.target.closest('.bbl-view-pic') && e.target.tagName !== 'IMG') close(); });
+  document.addEventListener('keydown', function (e) {
+    if (view.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); }
+    else if (e.key === 'Tab') { var f = [].slice.call(view.querySelectorAll('button, a[href]')); var a = document.activeElement, k = f.indexOf(a);
+      if (e.shiftKey && k <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && k === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+  });
+})();
+</script>
 </body>
 </html>
