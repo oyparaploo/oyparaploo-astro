@@ -106,10 +106,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "09988",
-     "name": "09988",
+     "name": "Returning the Joke",
+     "numbered": true,
      "words": null,
      "where": [
-      "Collage · Photo Realism Returning the Joke",
+      "Collage · Photo Realism",
       "/digital/photo-realism/"
      ],
      "family": false,
@@ -171,10 +172,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "09981",
-     "name": "09981",
+     "name": "Returning the Joke",
+     "numbered": true,
      "words": null,
      "where": [
-      "Collage · Photo Realism Returning the Joke",
+      "Collage · Photo Realism",
       "/digital/photo-realism/"
      ],
      "family": false,
@@ -244,10 +246,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "13979",
-     "name": "13979",
+     "name": "Eye Trois Medley",
+     "numbered": true,
      "words": null,
      "where": [
-      "Collage · Eye Trois Medley",
+      "Collage",
       "/digital/eye-trois-medley/"
      ],
      "family": false,
@@ -292,10 +295,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "00072",
-     "name": "00072",
+     "name": "Ga Assortment",
+     "numbered": true,
      "words": null,
      "where": [
-      "Sumi Brush Drawings · Ga Assortment",
+      "Sumi Brush Drawings",
       "/digital/ga-assortment/"
      ],
      "family": false,
@@ -429,10 +433,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "04557",
-     "name": "04557",
+     "name": "Materials for Tinkering",
+     "numbered": true,
      "words": null,
      "where": [
-      "Placings · Materials for Tinkering",
+      "Placings",
       "/physical/materials-for-tinkering/"
      ],
      "family": false,
@@ -508,10 +513,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "03909",
-     "name": "03909",
+     "name": "Get the Stuff Out",
+     "numbered": true,
      "words": null,
      "where": [
-      "Placings · Get the Stuff Out",
+      "Placings",
       "/physical/get-the-stuff-out/"
      ],
      "family": false,
@@ -542,10 +548,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "04735",
-     "name": "04735",
+     "name": "Mister Sandman Garbage",
+     "numbered": true,
      "words": null,
      "where": [
-      "Placings · Mister Sandman Garbage",
+      "Placings",
       "/physical/mister-sandman-garbage/"
      ],
      "family": false,
@@ -660,10 +667,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "00223",
-     "name": "00223",
+     "name": "Eclipse",
+     "numbered": true,
      "words": null,
      "where": [
-      "Handwritten Every Which Way · Eclipse",
+      "Handwritten Every Which Way",
       "/mind-mapping/eclipse/"
      ],
      "family": false,
@@ -694,10 +702,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "00001",
-     "name": "00001",
+     "name": "Fluid Ink Instrumental",
+     "numbered": true,
      "words": null,
      "where": [
-      "Sumi Brush Drawings · Fluid Ink Instrumental",
+      "Sumi Brush Drawings",
       "/digital/fluid-ink-instrumental/"
      ],
      "family": false,
@@ -728,10 +737,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "19756",
-     "name": "19756",
+     "name": "Volume One",
+     "numbered": true,
      "words": null,
      "where": [
-      "Nicely Displayed Text · Volume One",
+      "Nicely Displayed Text",
       "/digital/red-stain/volume-one/"
      ],
      "family": false,
@@ -801,10 +811,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "03260",
-     "name": "03260",
+     "name": "Blue Glass Ball and More",
+     "numbered": true,
      "words": null,
      "where": [
-      "Placings · Blue Glass Ball and More",
+      "Placings",
       "/physical/blue-glass-ball-and-more/"
      ],
      "family": false,
@@ -880,10 +891,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "06688",
-     "name": "06688",
+     "name": "Unlabeled Package",
+     "numbered": true,
      "words": null,
      "where": [
-      "Placings · Unlabeled Package",
+      "Placings",
       "/physical/unlabeled-package/"
      ],
      "family": false,
@@ -914,10 +926,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "03949",
-     "name": "03949",
+     "name": "Handin Pocket Still Life",
+     "numbered": true,
      "words": null,
      "where": [
-      "Placings · Handin Pocket Still Life",
+      "Placings",
       "/physical/handin-pocket-still-life/"
      ],
      "family": false,
@@ -1037,10 +1050,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "05065",
-     "name": "05065",
+     "name": "Night Red Cross Tent",
+     "numbered": true,
      "words": null,
      "where": [
-      "Placings · Night Red Cross Tent",
+      "Placings",
       "/physical/night-red-cross-tent/"
      ],
      "family": false,
@@ -1102,10 +1116,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "04906",
-     "name": "04906",
+     "name": "Night Home",
+     "numbered": true,
      "words": null,
      "where": [
-      "Placings · Night Home",
+      "Placings",
       "/physical/night-home/"
      ],
      "family": false,
@@ -1175,10 +1190,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "03775",
-     "name": "03775",
+     "name": "DUG-ITY Dig Wonders",
+     "numbered": true,
      "words": null,
      "where": [
-      "Placings · DUG-ITY Dig Wonders",
+      "Placings",
       "/physical/dug-ity-dig-wonders/"
      ],
      "family": false,
@@ -1254,10 +1270,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "03784",
-     "name": "03784",
+     "name": "DUG-ITY Dig Wonders",
+     "numbered": true,
      "words": null,
      "where": [
-      "Placings · DUG-ITY Dig Wonders",
+      "Placings",
       "/physical/dug-ity-dig-wonders/"
      ],
      "family": false,
@@ -1288,10 +1305,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "03231",
-     "name": "03231",
+     "name": "Beauty Sleeps Here",
+     "numbered": true,
      "words": null,
      "where": [
-      "Placings · Beauty Sleeps Here",
+      "Placings",
       "/physical/beauty-sleeps-here/"
      ],
      "family": false,
@@ -1406,10 +1424,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "05364",
-     "name": "05364",
+     "name": "Orange Fur Project",
+     "numbered": true,
      "words": null,
      "where": [
-      "Placings · Orange Fur Project",
+      "Placings",
       "/physical/orange-fur-project/"
      ],
      "family": false,
@@ -1471,10 +1490,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "04033",
-     "name": "04033",
+     "name": "Host the Most",
+     "numbered": true,
      "words": null,
      "where": [
-      "Placings · Host the Most",
+      "Placings",
       "/physical/host-the-most/"
      ],
      "family": false,
@@ -1544,10 +1564,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "14774",
-     "name": "14774",
+     "name": "Biggest Mosaic Ever",
+     "numbered": true,
      "words": null,
      "where": [
-      "Collage · Longest Assortment Ever",
+      "Collage",
       "/digital/longest-assortment-ever/"
      ],
      "family": false,
@@ -1623,10 +1644,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "04354",
-     "name": "04354",
+     "name": "Kiwanuk Questions",
+     "numbered": true,
      "words": null,
      "where": [
-      "Placings · Kiwanuk Questions",
+      "Placings",
       "/physical/kiwanuk-questions/"
      ],
      "family": false,
@@ -1657,10 +1679,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "14715",
-     "name": "14715",
+     "name": "Biggest Mosaic Ever",
+     "numbered": true,
      "words": null,
      "where": [
-      "Collage · Longest Assortment Ever",
+      "Collage",
       "/digital/longest-assortment-ever/"
      ],
      "family": false,
@@ -1775,10 +1798,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "10760",
-     "name": "10760",
+     "name": "Fire Damage Prison and Escape",
+     "numbered": true,
      "words": null,
      "where": [
-      "Collage · Fire Damage Prison and Escape",
+      "Collage",
       "/digital/fire-damage-prison-and-escape/"
      ],
      "family": false,
@@ -1840,10 +1864,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "02931",
-     "name": "02931",
+     "name": "After a Storm Interpretations",
+     "numbered": true,
      "words": null,
      "where": [
-      "Placings · After a Storm Interpretations",
+      "Placings",
       "/physical/after-a-storm-interpretations/"
      ],
      "family": false,
@@ -1913,10 +1938,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "05609",
-     "name": "05609",
+     "name": "Pray for Destroyed Mirrors",
+     "numbered": true,
      "words": null,
      "where": [
-      "Placings · Pray for Destroyed Mirrors",
+      "Placings",
       "/physical/pray-for-destroyed-mirrors/"
      ],
      "family": false,
@@ -1992,10 +2018,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "10793",
-     "name": "10793",
+     "name": "Hear Us Cry and Flow",
+     "numbered": true,
      "words": null,
      "where": [
-      "Collage · Hear Us Cry and Flow",
+      "Collage",
       "/digital/hear-us-cry-and-flow/"
      ],
      "family": false,
@@ -2143,10 +2170,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "20168",
-     "name": "20168",
+     "name": "Capitalized Statements",
+     "numbered": true,
      "words": null,
      "where": [
-      "Words as Pictures · Capitalized Statements",
+      "Words as Pictures",
       "/writings/words-as-pictures/capitalized-statements/"
      ],
      "family": false,
@@ -2177,10 +2205,11 @@ window.PARAPLOO_WALKS = {
      "time": "1 minute",
      "kind": "picture",
      "n": "08230",
-     "name": "08230",
+     "name": "Are You Game Messages",
+     "numbered": true,
      "words": null,
      "where": [
-      "Collage · Are You Game Messages",
+      "Collage",
       "/digital/text-based-visual-works/are-you-game-messages/"
      ],
      "family": false,

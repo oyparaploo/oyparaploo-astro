@@ -37,6 +37,16 @@
   var ARR = '<span class="arr" aria-hidden="true">&rarr;</span>';
   html.classList.add('on-walk');
 
+  /* Item 80 (TOUR-BUILD stage 4): a page opened from a tour (?walk= in its address) says so at the top: "Tour > the tour > its own name", as the picture
+     stops already do. Opened any other way it keeps its own trail. */
+  var trailList = doc.querySelector('.pp-trail ol');
+  if (trailList && q.get('walk')) {
+    var me = trailList.querySelector('[aria-current="page"]');
+    var own = me ? me.textContent : String(doc.title || '').split(' \u00b7 ')[0];
+    trailList.innerHTML = '<li><a href="' + url(D.walksHref) + '">Tour</a></li><li><a href="' + url(W.href) + '">' + esc(W.name) + '</a></li>' +
+      '<li><span aria-current="page">' + esc(own) + '</span></li>';
+  }
+
   var out = [];
   out.push('<section class="walk-foot" aria-label="' + esc(W.name) + '">');
   out.push('<div class="wf-band wf-part" style="--b:' + sh[k] + '"><p class="wf-in">Part of <a href="' + url(W.href) + '"><em>' + esc(W.name) + '</em></a></p></div>');
@@ -57,7 +67,7 @@
     "running-jokes": "https://media.paraploo.com/site/images/lines/photo-realism-returning-the-joke/Flattened%20Pumpkin.webp",
     "the-senses": "https://media.paraploo.com/site/images/lines/photo-realism-plastered-eyes-series/Eye%20Photos%20Set%20In%20Mortar.webp",
     "wonderful-garbage": "https://media.paraploo.com/site/images/physical/materials-for-tinkering/Tinkerman%2010.webp",
-    "marks": "https://media.paraploo.com/site/images/marks/FAST%20THIN%20DUES/SLANTED%20CHARACTER%20%286%29/img159.webp",
+    "marks": "https://media.paraploo.com/site/images/marks-chalk/FAST%20THIN%20DUES/LOOPS%20HOPES%20%2826%29/img171-600.webp",
     "the-thing": "https://media.paraploo.com/site/images/physical/stuff-backlit/Stuff%20Backlit%2017.webp",
     "decades-of-umbrellas": "https://media.paraploo.com/site/images/physical/night-red-cross-tent/Tenting%20Interior%203.webp",
     "childhood-years": "https://media.paraploo.com/site/images/physical/dug-ity-dig-wonders/Black%20Soil%20Earthworms%20and%20Golden%20Yellow%20Light%2025.webp",
@@ -81,7 +91,7 @@
   }
   if (!last) {
     var nx = S[k], p = nx.pic;
-    var under = (nx.kind === 'writing' || nx.words) ? '<p class="wf-next-num">' + (/^\d{5}$/.test(String(p.n)) ? 'No. ' + p.n : p.n) + '</p>' : '';
+    var under = (nx.kind === 'writing' || nx.words || nx.numbered) ? '<p class="wf-next-num">' + (/^\d{5}$/.test(String(p.n)) ? 'No. ' + p.n : p.n) + '</p>' : '';
     var where = (nx.kind === 'picture' && !nx.words && nx.where) ? '<p class="wf-next-where">' + esc(nx.where[0]) + '</p>' : '';
     out.push('<div class="wf-band wf-next" style="--b:' + sh[k + 1] + '"><div class="wf-in wf-next-grid">' +
       '<div class="wf-next-pic"><a href="' + url(nx.href) + '" tabindex="-1" aria-hidden="true">' + img(p, true) + '</a>' + under + '</div>' +

@@ -52,7 +52,8 @@
   }
   function figure(row, size) {
     return '<figure class="hung-item hung-' + size + '" id="cat-' + row[0] + '">' +
-      '<img ' + src(row) + ' sizes="' + IMG_SIZES[size] + '" width="' + row[4] + '" height="' + row[5] + '" alt="' + esc(row[6]) + '" loading="lazy" decoding="async">' +
+      '<a class="hung-pic" href="' + esc(row[1]) + '">' +   // item 49 (TOUR-BUILD stage 4c): the whole picture opens the page its number opens
+      '<img ' + src(row) + ' sizes="' + IMG_SIZES[size] + '" width="' + row[4] + '" height="' + row[5] + '" alt="' + esc(row[6]) + '" loading="lazy" decoding="async"></a>' +
       '<figcaption><a class="gallery-item" href="' + esc(row[1]) + '">' + row[0] + '</a></figcaption></figure>';
   }
   function arrival(row, c) {

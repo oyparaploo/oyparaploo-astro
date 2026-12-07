@@ -122,6 +122,23 @@
   opacity: 1;
   color: var(--ink);
 }
+/* Items 35, 46 and 52 (TOUR-BUILD stage 4b, December 6, 2026): Previous and Next name the gallery they lead to, small above, as the Marks and
+   Placings feet do. The words and the arrow are set over the 18-pixel foot-link rule in chrome.css. */
+.hung-body .gallery-nextprev { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 32px; padding-top: 24px; padding-bottom: 32px; }
+.hung-body .gallery-nextprev .gal-link { display: flex; flex-direction: column; min-height: 44px; max-width: 48%; }
+.hung-body .gallery-nextprev .gal-next { align-items: flex-end; text-align: right; margin-left: auto; }
+.hung-body .gallery-nextprev .gal-prev { align-items: flex-start; text-align: left; }
+html:root:root body.hung-body .gallery-nextprev .gal-where { font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 500; line-height: 1.4; }
+html:root:root body.hung-body .gallery-nextprev .gal-word,
+html:root:root body.hung-body .gallery-nextprev .gal-word .arrow-glyph { font-family: 'Archivo', sans-serif; font-weight: 500; font-stretch: 112%; font-size: clamp(30px, 3.6vw, 52px); line-height: 1; letter-spacing: var(--cut-spacing); white-space: nowrap; }
+html:root:root body.hung-body .gallery-nextprev .gal-word { margin-top: 6px; }
+html:root:root body.hung-body .gallery-nextprev .gal-word .arrow-glyph { display: inline-block; transition: transform 0.25s ease; }
+@media (hover: hover) { .gallery-nextprev .gal-next:hover .arrow-glyph { transform: translateX(10px); } .gallery-nextprev .gal-prev:hover .arrow-glyph { transform: translateX(-10px); } }
+@media (max-width: 700px) { .hung-body .gallery-nextprev .gal-link { max-width: 100%; } html:root:root body.hung-body .gallery-nextprev .gal-word, html:root:root body.hung-body .gallery-nextprev .gal-word .arrow-glyph { font-size: 30px; } }
+@media (prefers-reduced-motion: reduce) { .gallery-nextprev .gal-word .arrow-glyph { transition: none; transform: none !important; } }
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .gallery-nextprev .gal-word .arrow-glyph, html.pp-still.gallery-nextprev .gal-word .arrow-glyph { transition: none; transform: none !important; }
+
 
 @media (max-width: 700px) {
   .hung-body .gallery-grid { padding: 0 16px 32px; }
