@@ -1557,7 +1557,7 @@ html.pp-still .rule-ribbon { display: none; }
       var H = window.innerHeight || 800, still = calm();
       for (var i = 0; i < R.length; i++) {
         var o = R[i], g = o.group.getBoundingClientRect(), h = o.head.getBoundingClientRect();
-        var open = !still && h.top > H / 3;            // open until the heading reaches the upper third of the screen
+        var open = !still && h.top > H / 2;            // open until the heading reaches the middle of the screen
         var off = g.top > H;                            // below the screen: it stands open, ready for the next arrival
         if (open === o.open) continue;
         if (o.open === null || off) { o.el.classList.add('no-glide'); o.el.classList.toggle('is-open', open); void o.el.offsetWidth; o.el.classList.remove('no-glide'); }
