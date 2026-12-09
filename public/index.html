@@ -923,7 +923,11 @@ html.pp-still .rule-ribbon { display: none; }
     if (fade && !calm()) { void deal.offsetWidth; deal.classList.add('is-dealt'); }
     typeIt(d); firstShow = false;
   }
-  show(pick(), false);
+  // December 9, 2026 (Reach: "confirm"): every visit opens on Steady The Ground, so the typed answer presents itself at once;
+  // it counts as seen, and "Another ..." deals the other lines as before.
+  var steadyFirst = data.filter(function (x) { return x.i === TYPED_ID; })[0];
+  if (steadyFirst) { var sn = readSeen(); if (sn.indexOf(steadyFirst.i) < 0) { sn.push(steadyFirst.i); saveSeen(sn); } }
+  show(steadyFirst || pick(), false);
   act.hidden = false;
   // The first line stays until "Another ..." is pressed. If it proves a little too tall once the faces arrive, the
   // screen grows for it, as it does for any long line; it is never changed under the reader's eyes.
