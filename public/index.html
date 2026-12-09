@@ -323,6 +323,16 @@ a.laugh-another { text-decoration: none; }
   .laugh-act .laugh-send { margin-left: 0; }
 }
 </style>
+<style id="typed-afterthought">
+/* December 9, 2026 (from 8-hand.com): Faith Judge's answer types itself out, as a search box would.
+   The untyped letters hold their place unseen, so nothing on the screen moves while it types. */
+.tw-rest { visibility: hidden; }
+.tw-cur { display: inline-block; width: 0.06em; min-width: 2px; height: 0.86em; margin: 0 0.04em 0 0.02em; vertical-align: -0.06em; background: currentColor; animation: tw-blink 1.05s steps(1) infinite; }
+.tw-cur.is-typing { animation: none; }
+@keyframes tw-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tw-cur { display: none; } .tw-rest { visibility: visible; } }
+html.pp-still .tw-cur { display: none; } html.pp-still .tw-rest { visibility: visible; }
+</style>
 <style id="look-dissolve-style">
 /* The Look dissolve, round two (December 3, 2026). Three identical frames, 4 to 3, each filled edge to edge by one quiet
    mat that is the same in all three and never changes: #efe8dd in Light (a step deeper than the homepage cream), #221a14
@@ -873,13 +883,45 @@ html.pp-still .rule-ribbon { display: none; }
     if (typeof window.ppCalm === 'function') return window.ppCalm();
     try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
   }
+  // December 9, 2026: the typed afterthought (from 8-hand.com). Only Steady The Ground types: Inside Out's
+  // line shows whole, then Faith Judge's answer types itself out letter by letter behind a blinking cursor, as a
+  // search box would. His words are the same characters as before. With Still on, it shows whole and still.
+  var TYPED_ID = 'reach-steady-the-ground', twTimer = 0, firstShow = true;
+  function twStop() { if (twTimer) { clearTimeout(twTimer); twTimer = 0; } }
+  function typeIt(d) {
+    twStop();
+    if (d.i !== TYPED_ID || calm()) return;
+    var parts = d.t.split('\n'), second = parts[1] || '', cut = second.indexOf(':');
+    if (parts.length !== 2 || cut < 0) return;
+    var head = second.slice(0, cut + 1), rest = second.slice(cut + 1), lead = rest.match(/^\s*/)[0], said = rest.slice(lead.length);
+    line.setAttribute('aria-label', d.t.replace(/\n/g, ' '));
+    line.innerHTML = '<span aria-hidden="true">' + esc(parts[0]) + '<br>' + esc(head + lead) +
+      '<span class="tw-done"></span><span class="tw-cur"></span><span class="tw-rest">' + esc(said) + '</span></span>';
+    var done = line.querySelector('.tw-done'), cur = line.querySelector('.tw-cur'), left = line.querySelector('.tw-rest');
+    var n = 0, wait = firstShow ? 1700 : 900;   // on arrival, after the window blinds have opened
+    function step() {
+      if (calm()) { done.textContent = said; left.textContent = ''; cur.remove(); twTimer = 0; return; }
+      cur.classList.add('is-typing');
+      n++; done.textContent = said.slice(0, n); left.textContent = said.slice(n);
+      if (n < said.length) {
+        var ch = said.charAt(n - 1);
+        twTimer = setTimeout(step, ch === ' ' ? 110 : 55 + Math.round(Math.random() * 45));
+      } else {
+        cur.classList.remove('is-typing');
+        twTimer = setTimeout(function () { cur.remove(); twTimer = 0; }, 3200);   // blinks a moment, then goes
+      }
+    }
+    twTimer = setTimeout(step, wait);
+  }
   function show(d, fade) {
+    twStop(); line.removeAttribute('aria-label');
     current = d;
     root.setAttribute('data-ground', d.g);   // November 20, 2026: the homepage wears the ground of the writing its line comes from
     fill(inner, d);
     if (sendEl) sendEl.hidden = !!d.c;   // Reach's lines have no address of their own, so no "Send this"
     deal.classList.remove('is-dealt');
     if (fade && !calm()) { void deal.offsetWidth; deal.classList.add('is-dealt'); }
+    typeIt(d); firstShow = false;
   }
   show(pick(), false);
   act.hidden = false;
