@@ -332,6 +332,10 @@ a.laugh-another { text-decoration: none; }
 .tw-cur.is-typing { animation: none; }
 @keyframes tw-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tw-cur { display: none; } .tw-rest { visibility: visible; } }
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .tw-cur, html.pp-still.tw-cur { display: none; }
+html.pp-still .tw-rest, html.pp-still.tw-rest { visibility: visible; }
+
 html.pp-still .tw-cur { display: none; } html.pp-still .tw-rest { visibility: visible; }
 </style>
 <style id="look-dissolve-style">
@@ -974,6 +978,197 @@ html.pp-still .rule-ribbon { display: none; }
   window.ppLaugh = { count: data.length, render: render, data: data, show: show, fits: fits, room: room };  // for checking only
 })();
 </script>
+
+
+<section class="scene" aria-labelledby="scene-title">
+<style>
+/* The play on the home page, in the Sound room's ruled language (COLORFUL-INTERSECTIONS-RULED-2026-11-20):
+   a thin ring and the word Play, and the play shown as a line drawn from its own sound. */
+.scene { --sc-played: #8A674D; --sc-point: #5F6D7D; background: var(--door-ground); color: var(--ink); padding: 72px var(--edge) 80px; border-top: 1px solid rgba(128,118,104,.28); }
+html[data-theme="dark"] .scene { --sc-played: #9F7C61; --sc-point: #7D8B9B; --sc-fill: brightness(.52) saturate(.8); --sc-who: brightness(.78) saturate(.62); --sc-ahead-op: .55; --sc-ahead: saturate(.42) brightness(1.5); }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .scene { --sc-played: #9F7C61; --sc-point: #7D8B9B; --sc-fill: brightness(.52) saturate(.8); --sc-who: brightness(.78) saturate(.62); --sc-ahead-op: .55; --sc-ahead: saturate(.42) brightness(1.5); } }
+.scene-in { max-width: 1000px; margin: 0 auto; }
+.scene-title { font-family: var(--face-head); font-weight: 500; font-stretch: 112%; font-size: 44px; line-height: 1.08; letter-spacing: var(--cut-spacing); text-wrap: balance; }
+.scene-say { margin-top: 14px !important; font-size: 20px; line-height: 1.5; color: var(--ink-soft); }
+.scene-row { display: flex; align-items: center; gap: 18px; margin-top: 34px; }
+.scene-play { display: inline-flex; align-items: center; gap: 14px; font: inherit; font-size: 18px; color: var(--ink-soft); background: none; border: 0; padding: 0; cursor: pointer; }
+.scene-ring { width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid var(--ink-soft); display: grid; place-items: center; transition: border-color .2s ease; }
+.scene-play svg { width: 20px; height: 20px; fill: var(--ink-soft); transition: fill .2s ease; }
+.scene-play .i-pause { display: none; }
+.scene.is-playing .scene-play .i-play { display: none; }
+.scene.is-playing .scene-play .i-pause { display: block; }
+.scene-play:hover, .scene-play:focus-visible { color: var(--sc-point); outline: none; }
+.scene-play:hover .scene-ring, .scene-play:focus-visible .scene-ring { border-color: var(--sc-point); }
+.scene-play:hover svg, .scene-play:focus-visible svg { fill: var(--sc-point); }
+.scene-play:focus-visible .scene-ring { outline: 1px solid var(--sc-point); outline-offset: 4px; }
+.scene-time { margin-left: auto; font-size: 16px; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scene-wave { position: relative; height: 72px; margin-top: 26px; cursor: pointer; touch-action: manipulation; outline: none; -webkit-tap-highlight-color: transparent; }
+.scene-wave svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+.scene-wave path { fill: none; stroke-linejoin: round; stroke-linecap: butt; vector-effect: non-scaling-stroke; }
+.scene-wave .ahead path { stroke-width: var(--sc-sw, 9px); stroke-opacity: var(--sc-ahead-op, .6); }
+.scene-wave .ahead { filter: var(--sc-ahead, none); }
+.scene-wave .played path { stroke-width: var(--sc-sw, 9px); }
+.scene-wave .v0 { stroke: var(--ink-soft); } .scene-wave .v1 { stroke: var(--sc-played); }
+.scene-wave .v2 { stroke: #5F9A5A; } .scene-wave .v3 { stroke: #8660A8; } .scene-wave .v4 { stroke: #4A78B0; }
+.scene-wave .v5 { stroke: #B8621B; } .scene-wave .v6 { stroke: #C0483A; } .scene-wave .v7 { stroke: #3F8F8C; }
+.scene-wave .played { clip-path: inset(-6px calc(100% - var(--p, 0%)) -6px -6px); filter: var(--sc-fill, brightness(.93) saturate(1.05)); }
+.scene-wave:focus-visible { outline: 1px solid var(--sc-point); outline-offset: 6px; }
+.scene-mark { position: absolute; top: -6px; bottom: -6px; width: 1px; background: var(--sc-point); pointer-events: none; }
+.scene-tip { position: absolute; bottom: calc(100% + 10px); transform: translateX(-50%); font-size: 14px; line-height: 1.3; color: var(--sc-point); white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
+.scene-open { margin-top: 30px; font: inherit; font-weight: 600; font-size: 18px; color: var(--ink); background: none; border: 1px solid currentColor; border-radius: 999px; padding: 10px 22px; cursor: pointer; }
+.scene-open .arr-down { display: inline-block; transition: transform .3s var(--ease); }
+.scene-open[aria-expanded="true"] .arr-down { transform: rotate(180deg); }
+.scene-words { margin-top: 24px; max-height: 60vh; overflow-y: auto; border-top: 1px solid rgba(128,118,104,.28); border-bottom: 1px solid rgba(128,118,104,.28); }
+.scene-words ol { list-style: none; margin: 0; padding: 8px 0; }
+.scene-line { display: block; width: 100%; text-align: left; font: inherit; color: var(--ink-soft); background: none; border: 0; border-left: 3px solid transparent; padding: 12px 16px; cursor: pointer; transition: color .3s, border-color .3s; }
+.scene-who { display: block; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: .09em; margin-bottom: 4px; }
+.scene-dir { font-style: italic; color: var(--ink-faint); }
+.scene-said { display: block; font-size: 19px; line-height: 1.55; }
+.scene-who { color: var(--who, inherit); filter: var(--sc-who, none); }
+.scene-line.w0 { --who: var(--ink-soft); } .scene-line.w1 { --who: var(--sc-played); } .scene-line.w2 { --who: #5F9A5A; } .scene-line.w3 { --who: #8660A8; }
+.scene-line.w4 { --who: #4A78B0; } .scene-line.w5 { --who: #B8621B; } .scene-line.w6 { --who: #C0483A; } .scene-line.w7 { --who: #3F8F8C; }
+.scene-line.is-now { color: var(--ink); border-left-color: var(--who, var(--sc-played)); }
+@media (hover: hover) { .scene-line:hover { color: var(--ink); } }
+@media (max-width: 800px) {
+  .scene { padding: 48px var(--edge) 56px; }
+  .scene-title { font-size: 31px; }
+  .scene-say { font-size: 18px; }
+  .scene-ring { width: 52px; height: 52px; }
+  .scene-wave { height: 48px; --sc-sw: 6px; }
+  .scene-said { font-size: 18px; }
+  .scene-open { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .scene-line, .scene-open .arr-down, .scene-ring, .scene-play svg { transition: none; } }
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .scene-line, html.pp-still.scene-line, html.pp-still .scene-open .arr-down, html.pp-still.scene-open .arr-down, html.pp-still .scene-ring, html.pp-still.scene-ring, html.pp-still .scene-play svg, html.pp-still.scene-play svg { transition: none; }
+
+</style>
+<div class="scene-in">
+  <span class="kind">A conversation for hankering voices · 8 minutes 19 seconds</span>
+  <h2 class="scene-title" id="scene-title">The Meal Has Been Finalized, for Now</h2>
+  <p class="scene-say">If able-bodied, everything is a performance.</p>
+  <div class="scene-row">
+    <button type="button" class="scene-play" aria-label="Play The Meal Has Been Finalized, for Now">
+      <span class="scene-ring">
+        <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5v13l11-6.5z"/></svg>
+        <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h3.6v13H5zM11.4 3.5H15v13h-3.6z"/></svg>
+      </span>
+      <span class="scene-word">Play</span>
+    </button>
+    <span class="scene-time"><span class="scene-at">0:00</span> of 8:19</span>
+  </div>
+  <div class="scene-wave" tabindex="0" role="slider" aria-label="Where in the conversation" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0">
+    <svg class="ahead" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="v0" d="M0.0 6.25H6.0 M8.2 6.25H31.3 M994.0 6.25H1000.0"/><path class="v1" d="M126.0 18.75H207.4 M216.5 18.75H250.6 M265.1 18.75H281.3 M327.6 18.75H409.2 M423.2 18.75H458.4 M544.0 18.75H562.4 M573.7 18.75H622.1 M636.1 18.75H663.9 M671.8 18.75H707.1 M715.2 18.75H785.6 M810.2 18.75H830.9 M857.0 18.75H885.6"/><path class="v2" d="M489.8 31.25H505.4 M665.6 31.25H670.8 M908.3 31.25H966.1"/><path class="v3" d="M33.5 43.75H39.2 M47.1 43.75H59.2 M86.8 43.75H124.9 M469.5 43.75H488.7 M786.7 43.75H809.0 M887.0 43.75H907.2"/><path class="v4" d="M282.7 56.25H318.7 M520.9 56.25H543.0 M832.6 56.25H855.1 M967.3 56.25H981.5"/><path class="v5" d="M60.2 68.75H74.1 M208.6 68.75H214.8 M251.6 68.75H263.2 M506.6 68.75H519.2 M709.0 68.75H713.8"/><path class="v6" d="M564.3 81.25H572.3 M623.2 81.25H634.9"/><path class="v7" d="M40.4 93.75H45.4 M76.1 93.75H85.4 M319.8 93.75H326.4 M410.9 93.75H422.2 M460.3 93.75H468.1 M984.5 93.75H990.0"/></svg>
+    <svg class="played" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="v0" d="M0.0 6.25H6.0 M8.2 6.25H31.3 M994.0 6.25H1000.0"/><path class="v1" d="M126.0 18.75H207.4 M216.5 18.75H250.6 M265.1 18.75H281.3 M327.6 18.75H409.2 M423.2 18.75H458.4 M544.0 18.75H562.4 M573.7 18.75H622.1 M636.1 18.75H663.9 M671.8 18.75H707.1 M715.2 18.75H785.6 M810.2 18.75H830.9 M857.0 18.75H885.6"/><path class="v2" d="M489.8 31.25H505.4 M665.6 31.25H670.8 M908.3 31.25H966.1"/><path class="v3" d="M33.5 43.75H39.2 M47.1 43.75H59.2 M86.8 43.75H124.9 M469.5 43.75H488.7 M786.7 43.75H809.0 M887.0 43.75H907.2"/><path class="v4" d="M282.7 56.25H318.7 M520.9 56.25H543.0 M832.6 56.25H855.1 M967.3 56.25H981.5"/><path class="v5" d="M60.2 68.75H74.1 M208.6 68.75H214.8 M251.6 68.75H263.2 M506.6 68.75H519.2 M709.0 68.75H713.8"/><path class="v6" d="M564.3 81.25H572.3 M623.2 81.25H634.9"/><path class="v7" d="M40.4 93.75H45.4 M76.1 93.75H85.4 M319.8 93.75H326.4 M410.9 93.75H422.2 M460.3 93.75H468.1 M984.5 93.75H990.0"/></svg>
+    <span class="scene-mark" hidden></span><span class="scene-tip" hidden></span>
+  </div>
+  <audio class="scene-audio" preload="metadata" src="https://media.paraploo.com/site/audio/the-meal-has-been-finalized-for-now-v7.mp3"></audio>
+  <button type="button" class="scene-open" aria-expanded="false" aria-controls="scene-words">Read along <span class="arr-down" aria-hidden="true">&darr;</span></button>
+  <div class="scene-words" id="scene-words" hidden><ol>
+<li><button type="button" class="scene-line w0" data-t="0.0"><span class="scene-who">NarRator</span><span class="scene-said">The Meal Has Been Finalized, for Now</span></button></li>
+<li><button type="button" class="scene-line w0" data-t="4.1"><span class="scene-who">NarRator</span><span class="scene-said">(Paraploo, The Elder, Young Ploo (elder Paraploo&#x27;s grandnibling), Lavan Decigale, Bleu Grit, AukAwk Sprog, Otto, and Reach Chimes)</span></button></li>
+<li><button type="button" class="scene-line w3" data-t="16.7"><span class="scene-who">Lavan</span><span class="scene-said">Good evening, Reach. What&#x27;s your next move?</span></button></li>
+<li><button type="button" class="scene-line w7" data-t="20.14"><span class="scene-who">Reach</span><span class="scene-said">A Michael Jackson moonwalk dance.</span></button></li>
+<li><button type="button" class="scene-line w3" data-t="23.5"><span class="scene-who">Lavan</span><span class="scene-said">Do you want it animated, written, or a clocked feature for a Paraploo placemaking skit?</span></button></li>
+<li><button type="button" class="scene-line w5" data-t="30.02"><span class="scene-who">AukAwk</span><span class="scene-said">No one can recreate a believable Michael Jackson likeness. We could bring back and add the hologram technique for it.</span></button></li>
+<li><button type="button" class="scene-line w7" data-t="37.94"><span class="scene-who">Reach</span><span class="scene-said">I can do the moonwalk with, more sweaty than usual, bare feet.</span></button></li>
+<li><button type="button" class="scene-line w3" data-t="43.29"><span class="scene-who">Lavan</span><span class="scene-said">Yes, but bare feet are actually a problem. The moonwalk works by one foot sliding backward while the other lifts up onto the tip of the toes. Bare skin on most floors grips, and sweat makes it even worse, because moist skin sticks and drags, instead of gliding.</span></button></li>
+<li><button type="button" class="scene-line w1" data-t="62.88"><span class="scene-who">Paraploo, The Elder</span><span class="scene-said">Here is what helps: A Smooth, hard, polished wood floor. No tile. No linoleum. No carpet. Make sure the floor and your feet are dry. Sweat sticks; a lot of it can unpredictably slip. Dancers always wipe their feet and the floor. <em class="scene-dir">(pause)</em> Smooth-bottomed cotton socks on a hard floor slide much better than bare feet. Something else that helps is <em class="scene-dir">~</em> dance talc, or cornstarch. A light dusting on the feet cuts the stickiness. Make sure it doesn&#x27;t get on the floor. Slipping across a stage sideways is the worst risk.</span></button></li>
+<li><button type="button" class="scene-line w5" data-t="104.06"><span class="scene-who">AukAwk</span><span class="scene-said">Would it help if I put sandpaper under my feet?</span></button></li>
+<li><button type="button" class="scene-line w1" data-t="108.02"><span class="scene-who">Paraploo, The Elder</span><span class="scene-said">Oh no, sandpaper would do the opposite. It grips, and a moonwalk dance needs a surface where your feet slide smoothly. The rough paper would also scrape bare skin, especially on the sliding feet. You want less friction, not more.</span></button></li>
+<li><button type="button" class="scene-line w5" data-t="125.5"><span class="scene-who">AukAwk</span><span class="scene-said">I have a pair of expensive sandals that have durable fine sandpaper adhered to the soles.</span></button></li>
+<li><button type="button" class="scene-line w1" data-t="132.24"><span class="scene-who">Paraploo, The Elder</span><span class="scene-said">Gritty soles grip the floor, and that dance needs a sole that slides. They could also seriously scratch the floor.</span></button></li>
+<li><button type="button" class="scene-line w4" data-t="141.03"><span class="scene-who">Bleu</span><span class="scene-said">The exception is if the soles are really suede or sanded leather. Dancers use those on wood, and they slide well. If you can drag a finger across the sole and it feels soft like suede rather than gritty sandpaper, they might work. Test them on a hard polyurethane coated floor.</span></button></li>
+<li><button type="button" class="scene-line w7" data-t="159.52"><span class="scene-who">Reach</span><span class="scene-said">Would it work if I made a big water puddle to slide through?</span></button></li>
+<li><button type="button" class="scene-line w1" data-t="163.43"><span class="scene-who">Paraploo, The Elder</span><span class="scene-said">A puddle would also make it worse. A wet floor is slippery in the wrong way. Your feet slide unpredictably, often sideways or even out from under you, and the moonwalk needs a very controlled glide. Damp skin sticks to smooth polished wood floors, especially in certain spots, which can pull you off balance. That&#x27;s a good way to fall and injure your wrists, and tailbone. It&#x27;s also a hazard for anyone else moving through. Stick with a dry, smooth floor and socks. If you want it even slicker, a light dusting of cornstarch on the soles of your Florsheim black leather loafers will do the job.</span></button></li>
+<li><button type="button" class="scene-line w7" data-t="205.01"><span class="scene-who">Reach</span><span class="scene-said">I bet some man-made ice would be perfect for this. It can help make the sandpaper slide better.</span></button></li>
+<li><button type="button" class="scene-line w1" data-t="211.14"><span class="scene-who">Paraploo, The Elder</span><span class="scene-said">Ice would be a bad idea, and the sandpaper makes it worse. Grit grips ice, which is why sand is thrown on icy sidewalks. The moonwalk needs controlled sliding, and ice can cause uncontrolled slipping. Smooth dry floor and socks.</span></button></li>
+<li><button type="button" class="scene-line w7" data-t="229.64"><span class="scene-who">Reach</span><span class="scene-said">What if I wear a really good helmet that protects my entire head?</span></button></li>
+<li><button type="button" class="scene-line w3" data-t="234.24"><span class="scene-who">Lavan</span><span class="scene-said">A helmet protects your head, but you can still hurt your wrists, tailbone, and or hip, which are the usual injuries from falling on ice or a wet floor.</span></button></li>
+<li><button type="button" class="scene-line w2" data-t="244.36"><span class="scene-who">Young Ploo</span><span class="scene-said">If you want the safest ice glide, you could use a smooth floor, socks, a helmet, wrist guards, and knee pads.</span></button></li>
+<li><button type="button" class="scene-line w5" data-t="252.74"><span class="scene-who">AukAwk</span><span class="scene-said">I know someone who has some really slippery wing tip shoes that have really smooth leather soles.</span></button></li>
+<li><button type="button" class="scene-line w4" data-t="259.87"><span class="scene-who">Bleu</span><span class="scene-said">So it should be a dry floor, shiny shoes that have a firm fit. Clean soles <em class="scene-dir">(pause)</em> dirt on them will catch, so wipe them clean before you start.</span></button></li>
+<li><button type="button" class="scene-line w1" data-t="271.4"><span class="scene-who">Paraploo, The Elder</span><span class="scene-said">Start slowly <em class="scene-dir">(pause)</em> smooth hard leather glides more than socks. Take your first few slides gently.</span></button></li>
+<li><button type="button" class="scene-line w6" data-t="281.5"><span class="scene-who">Otto</span><span class="scene-said">I don&#x27;t have access to a floor that&#x27;s like the floor of a bowling alley.</span></button></li>
+<li><button type="button" class="scene-line w1" data-t="286.2"><span class="scene-who">Paraploo, The Elder</span><span class="scene-said">You don&#x27;t need a bowling alley. The approach area there is polished maple, and the lanes are oiled, which you should never step on. Bowling alleys also require bowling shoes. If you don&#x27;t have a good floor at home for doing the moonwalk, a standard four by eight sheet of smooth shiny hardboard or laminate, laid flat, gives you a glide surface anywhere.</span></button></li>
+<li><button type="button" class="scene-line w6" data-t="310.9"><span class="scene-who">Otto</span><span class="scene-said">You&#x27;re right, I once danced after knocking down all the pins and badly bruised my hip.</span></button></li>
+<li><button type="button" class="scene-line w1" data-t="317.34"><span class="scene-who">Paraploo, The Elder</span><span class="scene-said">It also shows why I keep pushing the safety points <em class="scene-dir">(pause)</em> A hard fall on polished wood hurts even without ice or water. If the hip is still sore, check with a doctor before you dance on it.</span></button></li>
+<li><button type="button" class="scene-line w2" data-t="332.06"><span class="scene-who">Young Ploo</span><span class="scene-said">I like people watching me do anything well.</span></button></li>
+<li><button type="button" class="scene-line w1" data-t="335.13"><span class="scene-who">Paraploo, The Elder</span><span class="scene-said">That&#x27;s a good thing to know about yourself. And plenty of other things can attract an audience without any risk to your body <em class="scene-dir">(pause)</em> A spoken word reading or pop up anywhere puppet show, for a couple examples. What would you most like people to watch you do well?</span></button></li>
+<li><button type="button" class="scene-line w5" data-t="353.72"><span class="scene-who">AukAwk</span><span class="scene-said">Clip my toenails</span></button></li>
+<li><button type="button" class="scene-line w1" data-t="356.79"><span class="scene-who">Paraploo, The Elder</span><span class="scene-said">I can&#x27;t help with that right now, since I don&#x27;t have very good control using my hands, but I can coach you. Soften your feet first <em class="scene-dir">(pause)</em> Clip after a shower, bath, or foot soak, when the nails are easiest to cut. Cut straight across <em class="scene-dir">(pause)</em> Rounded corners are how ingrown nails start. Use the right type of clippers <em class="scene-dir">(pause)</em> Toenail clippers are larger and straighter than fingernail clippers. Finish with a file <em class="scene-dir">(pause)</em> Smooth any sharp edges.</span></button></li>
+<li><button type="button" class="scene-line w3" data-t="392.48"><span class="scene-who">Lavan</span><span class="scene-said">My first choice for a staged physical performance <em class="scene-dir">~</em> is to use a large spade shovel to pour clumpy dry dirt onto the back of a crawling baby.</span></button></li>
+<li><button type="button" class="scene-line w1" data-t="404.2"><span class="scene-who">Paraploo, The Elder</span><span class="scene-said">A steel shovel is even less safe around an actual toddler, much less an infant. The heavy blade and the weight of the dirt could hurt him, her, them.</span></button></li>
+<li><button type="button" class="scene-line w4" data-t="415.38"><span class="scene-who">Bleu</span><span class="scene-said">If this is for the puppet show, a steel shovel would work fine. Use a stuffed or puppet baby, a sandbox, and soft dry dirt or sand so the dirt looks right on camera.</span></button></li>
+<li><button type="button" class="scene-line w1" data-t="427.55"><span class="scene-who">Paraploo, The Elder</span><span class="scene-said">A baby&#x27;s back isn&#x27;t strong enough for that, whatever the age. A tool that has a sharp steel edge could injure them, and I won&#x27;t help with that. If you&#x27;re just joking, I&#x27;m happy to lend my legs for the puppet show, or anything else.</span></button></li>
+<li><button type="button" class="scene-line w3" data-t="442.52"><span class="scene-who">Lavan</span><span class="scene-said">What if I use a standard flat plastic shovel (no metal or steel) to pour fine playground sand onto the crawling baby&#x27;s back?</span></button></li>
+<li><button type="button" class="scene-line w2" data-t="453.15"><span class="scene-who">Young Ploo</span><span class="scene-said">That&#x27;s safer than a spade shovel and a pile of crusty dirt. A little fine sand sprinkled from a plastic scoop is beach play, as long as a few things are taken into consideration: A parent or caregiver says yes first. It should be their okay. Keep the sand away from the eyes and mouth is the main risk. Crawling babies often put their hand in their mouth. Pour a little bit at a time. Don&#x27;t dump a lot of it, and stop if the baby starts fussing. It should be clean sand that has no germs.</span></button></li>
+<li><button type="button" class="scene-line w4" data-t="482.59"><span class="scene-who">Bleu</span><span class="scene-said">A robotic doll can create the same laugh with far less risk. You can rent one and bring it back whenever you want to.</span></button></li>
+<li><button type="button" class="scene-line w7" data-t="491.16"><span class="scene-who">Reach</span><span class="scene-said">I lost track of what we were doing before this.</span></button></li>
+<li><button type="button" class="scene-line w0" data-t="495.88"><span class="scene-who">NarRator</span><span class="scene-said">The Meal Has Been Finalized, for Now</span></button></li>
+  </ol></div>
+</div>
+<script>
+/* The play on the home page: the ring and Play, the score for eight voices (one dash per spoken line, one level per voice),
+   and a read-along that marks the line being spoken. Pressing the drawn line or a written line plays from there. */
+(function () {
+  var sec = document.querySelector('.scene'); if (!sec) return;
+  var DUR = 498.88;
+  var au = sec.querySelector('.scene-audio'), btn = sec.querySelector('.scene-play'), word = sec.querySelector('.scene-word'),
+      wave = sec.querySelector('.scene-wave'), played = sec.querySelector('.played'),
+      markEl = sec.querySelector('.scene-mark'), tip = sec.querySelector('.scene-tip'), at = sec.querySelector('.scene-at'),
+      open = sec.querySelector('.scene-open'), box = sec.querySelector('.scene-words'),
+      lines = [].slice.call(sec.querySelectorAll('.scene-line')), now = -1;
+  var ts = lines.map(function (b) { return parseFloat(b.getAttribute('data-t')); });
+  var who = lines.map(function (b) { return b.querySelector('.scene-who').textContent; });
+  function dur() { return au.duration && isFinite(au.duration) ? au.duration : DUR; }
+  function fmt(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function idx(t) { var i = -1; for (var k = 0; k < ts.length; k++) if (ts[k] <= t + 0.05) i = k; return i; }
+  function draw() {
+    var t = au.currentTime;
+    played.style.setProperty('--p', (100 * t / dur()).toFixed(2) + '%');
+    at.textContent = fmt(t); wave.setAttribute('aria-valuenow', Math.round(t));
+    var i = idx(t);
+    if (i === now) return;
+    if (now >= 0) lines[now].classList.remove('is-now');
+    now = i;
+    if (i < 0) return;
+    lines[i].classList.add('is-now');
+    if (!box.hidden) {
+      var b = lines[i], top = b.offsetTop - box.offsetTop;
+      if (top < box.scrollTop || top + b.offsetHeight > box.scrollTop + box.clientHeight)
+        box.scrollTo({ top: Math.max(0, top - box.clientHeight / 3), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+  }
+  btn.addEventListener('click', function () { if (au.paused) au.play(); else au.pause(); });
+  au.addEventListener('play', function () { sec.classList.add('is-playing'); word.textContent = 'Pause'; btn.setAttribute('aria-label', 'Pause'); });
+  au.addEventListener('pause', function () { sec.classList.remove('is-playing'); word.textContent = 'Play'; btn.setAttribute('aria-label', 'Play The Meal Has Been Finalized, for Now'); });
+  au.addEventListener('ended', function () { au.currentTime = 0; draw(); });
+  au.addEventListener('timeupdate', draw);
+  function spot(e) { var r = wave.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); }
+  wave.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    var f = spot(e), t = f * dur(), i = idx(t);
+    markEl.hidden = tip.hidden = false;
+    markEl.style.left = tip.style.left = (f * 100) + '%';
+    tip.textContent = fmt(t) + (i >= 0 ? ' · ' + who[i] : '');
+  });
+  wave.addEventListener('pointerleave', function () { markEl.hidden = tip.hidden = true; });
+  wave.addEventListener('click', function (e) { au.currentTime = spot(e) * dur(); au.play(); draw(); });
+  wave.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') au.currentTime = Math.min(dur(), au.currentTime + 5);
+    else if (e.key === 'ArrowLeft') au.currentTime = Math.max(0, au.currentTime - 5);
+    else return;
+    e.preventDefault(); draw();
+  });
+  open.addEventListener('click', function () {
+    var show = box.hidden; box.hidden = !show; open.setAttribute('aria-expanded', show ? 'true' : 'false');
+    if (show && now >= 0) { var i = now; lines[i].classList.remove('is-now'); now = -2; draw(); }
+  });
+  lines.forEach(function (b, i) { b.addEventListener('click', function () { au.currentTime = ts[i]; au.play(); draw(); }); });
+})();
+</script>
+</section>
 
 <section class="what-it-is" aria-label="What Paraploo is"><p>Paraploo is the practice of B. W. Otto, multisensory visual artist in the Twin Cities, Minnesota. Works consist of Writings; Marks (pen drawings); Placings, or placemaking projects, pictures and spoken word of handmade things, and of found things changed or affected with tools; Mosaics and Collages. We call it Wonderful Garbage.</p>
 <style>.what-it-is{padding:80px 24px}.what-it-is p{max-width:750px;margin:0;font-family:Inter,system-ui,sans-serif;font-size:22px;line-height:1.5;color:var(--ink)}@media (max-width:600px){.what-it-is{padding:56px 24px}.what-it-is p{font-size:19px}}</style></section>
