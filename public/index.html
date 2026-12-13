@@ -744,21 +744,21 @@ html.pp-still .rule-ribbon { display: none; }
 <section class="front-words" aria-label="What this place is">
 <div class="fw-in"><p>At Paraploo we write, draw, and make stuff from discarded and collected items. It's all "Wonderful Garbage," thousands of pieces of it, arranged in different ways. Some of it makes perfect sense. Some of it is made up for how it sounds, or just is.</p></div>
 <style>
-.front-words{padding:64px var(--edge,24px) 60px;border-bottom:1px solid var(--rule);font-family:Inter,system-ui,sans-serif}
+.front-words{padding:112px var(--edge,24px) 60px;border-bottom:1px solid var(--rule);font-family:Inter,system-ui,sans-serif}
 .fw-in{width:100%;max-width:1000px;margin:0 auto}
-.front-words p{margin:0;max-width:none;margin-left:var(--fw-start,261px);text-align:left;font-size:23px;line-height:1.5;font-weight:400;letter-spacing:0;color:#D24E14;text-wrap:pretty}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .front-words p{color:#FF7A3D}}
-html[data-theme="dark"] .front-words p{color:#FF7A3D}
+.front-words p{margin:0;max-width:none;margin-left:var(--fw-start,261px);text-align:left;font-size:23px;line-height:1.5;font-weight:500;letter-spacing:0;color:#D24E14;text-wrap:pretty}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .front-words p{color:#a69d8d}}
+html[data-theme="dark"] .front-words p{color:#a69d8d}
 @media (max-width:900px){.front-words{padding-top:48px;padding-bottom:44px}.front-words p{font-size:21px}}
 @media (max-width:600px){.front-words p{margin-left:0}.front-words{padding-top:32px;padding-bottom:30px}.front-words p{font-size:19px}}
 </style>
 </section>
 <script>
 (function(){var p=document.querySelector('.front-words p'),w=document.querySelector('.fw-in');
-function set(){var b=document.querySelector('.laugh-send');
+function set(){var b=document.querySelector('.laugh-act .laugh-another:not(.laugh-send)');
  if(!p||!w||!b||window.innerWidth<=600||!b.offsetWidth){p&&p.style.removeProperty('--fw-start');return;}
  var x=b.getBoundingClientRect().right-w.getBoundingClientRect().left; if(x>0)p.style.setProperty('--fw-start',x+'px');}
-window.addEventListener('load',set);window.addEventListener('resize',set);if(document.fonts)document.fonts.ready.then(set);setTimeout(set,600);})();
+window.addEventListener('load',set);window.addEventListener('resize',set);if(document.fonts)document.fonts.ready.then(set);setTimeout(set,600);setTimeout(set,1500);var a=document.querySelector('.laugh-act');if(a&&window.MutationObserver)new MutationObserver(set).observe(a,{attributes:true,attributeFilter:['hidden']});})();
 </script>
 
 <section class="laugh" aria-label="A line from the writings">
