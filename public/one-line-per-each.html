@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Line Per Each · Paraploo</title>
+<meta name="description" content="A troupe of names. Every one gets their own line.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:wght@600&display=swap" rel="stylesheet">
+<script src="/still.js"></script>
+<link rel="stylesheet" href="/chrome.css?v=20260927-arrows">
+<link rel="stylesheet" href="/nav.css">
+<script src="/nav.js" defer></script>
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/rooms.css">
+<style id="thread-door">
+.site-header { box-sizing: border-box; }  /* as on the Welcome page: the header stays inside the window */
+/* ==========================================================================
+   The front door as one thread, made whole November 6, 2026, from the shape
+   Reach confirmed November 5 (claude/FRONT-DOOR-THREAD-SPEC-2026-11-05.md).
+   Emergence Magazine gives the skeleton: one writing arrives on the first
+   screen, then Read, Look, Listen and one walk (Craig Mod), with one of
+   Reach's own lines set large between the groups (Maira Kalman).
+   ========================================================================== */
+:root {
+  --edge: 24px;
+  --col: 32px;
+  --air: 144px;
+  --reading: 750px;
+  --face-head: 'Archivo', 'Inter', sans-serif;
+  --door-ground: var(--ground);            /* the front door's cream, kept */
+  --rule: rgba(17, 17, 17, 0.18);
+  --arrive-ground: #120d0a;          /* under the haze, before the picture loads */
+  --walk-band: #E6EADF;              /* Wonderful Garbage's own green (#3B4931), made pale */
+  --ease: cubic-bezier(0.4, 0, 0.1, 1);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    --door-ground: var(--ground);
+    --rule: rgba(217, 215, 206, 0.2);
+    --walk-band: #1A2015;            /* the walk's own green, its deep end */
+  }
+}
+html[data-theme="dark"] {
+  --door-ground: var(--ground);
+  --rule: rgba(217, 215, 206, 0.2);
+  --walk-band: #1A2015;
+}
+html:root:root body { background: var(--door-ground); color: var(--ink); --chrome-ground: var(--door-ground); }
+html:root:root body .site-header { background: var(--door-ground); }
+html:root:root body { margin: 0; font-family: 'Inter', sans-serif; font-size: 18px; line-height: 1.6; overflow-x: clip; }
+.door *, .door *::before, .door *::after { box-sizing: border-box; }
+.door p, .door h1, .door h2, .door h3, .door figure { margin: 0; text-wrap: pretty; }
+.door a { color: inherit; text-decoration: none; }
+.door img { display: block; max-width: 100%; height: auto; }
+.door :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.kind { display: block; font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+.arr { display: inline-block; transition: transform .3s var(--ease); }
+@media (hover: hover) { a:hover .arr { transform: translateX(5px); } }
+
+/* ---------- 1. The arrival: one writing fills the first screen ---------- */
+.arrive {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: var(--arrive-ground); color: var(--ink-on-dark);
+  min-height: calc(100svh - 120px);
+  display: flex; align-items: center;
+}
+/* The photograph's own haze runs edge to edge; the photograph itself stays whole. */
+.arrive-haze { position: absolute; inset: -80px; z-index: -1; }
+.arrive-haze img { width: 100%; height: 100%; max-width: none; object-fit: cover; filter: blur(48px) saturate(1.15) brightness(0.62); }
+.arrive-haze::after { content: ""; position: absolute; inset: 0; background: rgba(12, 9, 7, 0.52); }
+.arrive-in {
+  width: 100%; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: var(--col); align-items: center; padding: 48px var(--edge);
+}
+.arrive-words { max-width: 620px; }
+.arrive-title {
+  font-family: var(--face-head); font-weight: 500; font-stretch: 112%;
+  font-size: 48px; line-height: 1.04; letter-spacing: var(--cut-spacing); margin: 0 0 28px !important;
+  text-wrap: balance;
+}
+.arrive-lines { font-size: 20px; line-height: 1.62; }
+.arrive-lines p + p { margin-top: 14px; }
+.arrive .on { display: inline-flex; gap: 8px; margin-top: 26px; font-weight: 600; font-size: 18px; }
+@media (hover: hover) { .arrive-read:hover .arrive-title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; } }
+.arrive-fig { justify-self: end; }
+.arrive-pic img { width: auto; max-width: 100%; max-height: calc(100svh - 260px); min-height: 0; }
+.arrive-fig figcaption { margin-top: 12px; font-size: 16px; line-height: 1.35; text-align: right; }
+.cap-link .cap-nm { display: block; }
+.cap-link .cap-no { display: block; color: rgba(var(--ink-on-dark-rgb, 217, 215, 206), 0.82); }
+@media (hover: hover) { .cap-link:hover .cap-nm { text-decoration: underline; } }
+
+/* ---------- 2. A line between the groups (Maira Kalman) ---------- */
+.thread { margin: var(--air) var(--edge); text-align: center; }
+.thread a { display: inline-block; max-width: 1320px; }
+.thread-words {
+  font-family: var(--face-head); font-weight: 500; font-stretch: 112%;
+  font-size: 58px; line-height: 1.08; letter-spacing: var(--cut-spacing); text-wrap: balance;
+} :where(.thread-words) { color: var(--ink-title); }
+.thread-from { display: inline-flex; gap: 8px; margin-top: 24px; font-size: 18px; font-weight: 500; color: var(--ink-soft); }
+@media (hover: hover) { .thread a:hover .thread-words { color: var(--accent); } }
+
+/* ---------- 3 to 6. The groups ---------- */
+.group { margin: var(--air) var(--edge) 0; padding-top: 36px; border-top: 1px solid var(--ink); }
+.thread + .group { margin-top: 0; }
+.group-name {
+  font-family: var(--face-head); font-weight: 500; font-stretch: 112%;
+  font-size: 48px; line-height: 1; letter-spacing: var(--cut-spacing); margin-bottom: 48px !important;
+} :where(.group-name) { color: var(--ink-title); }
+.t {
+  font-family: var(--face-head); font-weight: 500; font-stretch: 112%;
+  font-size: 28px; line-height: 1.14; letter-spacing: var(--cut-spacing); margin-bottom: 14px !important;
+  text-wrap: balance;
+} :where(.t) { color: var(--ink-title); }
+.first { font-size: 18px; line-height: 1.6; color: var(--ink-soft); }
+.by { font-size: 18px; font-weight: 600; margin: -6px 0 12px !important; }
+@media (hover: hover) { a:hover .t, a:hover .set, a:hover .stop-line { color: var(--accent); } }
+
+/* Three of a kind, side by side, thin lines between (Read and Listen). */
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.three > * { padding: 0 var(--col); border-left: 1px solid var(--rule); }
+.three > :first-child { padding-left: 0; border-left: 0; }
+.three > :last-child { padding-right: 0; }
+
+/* Look: one straight row, tops level, every picture whole at its own shape. */
+.prow { display: flex; gap: var(--col); align-items: flex-start; }
+.prow > a { flex: var(--ar) 1 0; min-width: 0; display: block; }
+.prow img { width: 100%; }
+.cap { margin-top: 14px; font-size: 18px; line-height: 1.4; }
+.cap .kind { margin-bottom: 2px; }
+.cap .set { display: block; font-family: var(--face-head); font-weight: 500; font-stretch: 112%; font-size: 24px; line-height: 1.15; letter-spacing: var(--cut-spacing); } :where(.cap .set) { color: var(--ink-title); }
+.cap .no { display: block; margin-top: 4px; color: var(--ink-soft); }
+
+/* One walk, on its own colour (Craig Mod). */
+.group.walk { margin: 0; padding: 72px var(--edge) 88px; border-top: 0; background: var(--walk-band); }
+.walk-name { font-family: var(--face-head); font-weight: 500; font-stretch: 112%; font-size: 32px; line-height: 1.1; margin: -24px 0 10px !important; letter-spacing: var(--cut-spacing); } :where(.walk-name) { color: var(--ink-title); }
+.walk-line { font-size: 22px; line-height: 1.45; max-width: var(--reading); }
+.stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col); margin-top: 48px; }
+.stop img { width: 100%; }
+.stop-name { display: block; margin-top: 16px; font-size: 18px; font-weight: 600; }
+.stop-line { font-family: var(--face-head); font-weight: 500; font-stretch: 112%; font-size: 26px; line-height: 1.18; margin-top: 6px !important; letter-spacing: var(--cut-spacing); } :where(.stop-line) { color: var(--ink-title); }
+.door-btn {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 56px;
+  font-weight: 600; font-size: 18px; line-height: 1;
+  padding: 14px 18px; border: 1.5px solid var(--ink); border-radius: 5px;
+  color: var(--ink); background: transparent;
+  transition: background-color .3s ease, color .3s ease;
+}
+@media (hover: hover) { .door-btn:hover { background: var(--ink); color: var(--walk-band); } }
+.door-btn:active { background: var(--ink); color: var(--walk-band); }
+
+/* ---------- 7. The doors at the foot, unchanged ---------- */
+.foot-doors { display: flex; flex-wrap: wrap; gap: 64px; margin: 0 var(--edge) 96px; padding-top: 40px; border-top: 1px solid var(--ink); }
+.walk + .foot-doors { margin-top: var(--air); }
+.home-door { font-family: var(--face-head); font-weight: 500; font-stretch: 112%; font-size: 24px; color: var(--ink-title, var(--ink)); letter-spacing: var(--cut-spacing); }
+.home-door:hover { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) { .arr, .door-btn { transition: none; } }
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .arr, html.pp-still.arr, html.pp-still .door-btn, html.pp-still.door-btn { transition: none; }
+
+
+/* ---------- Narrower windows ---------- */
+@media (max-width: 1100px) {
+  .arrive-title { font-size: 40px; }
+  .thread-words { font-size: 46px; }
+}
+/* The phone (The Atavist): one column, every picture full width, a thin rule between pieces, a picture on the first screen. */
+@media (max-width: 800px) {
+  :root { --air: 96px; }
+  .arrive { min-height: 0; display: block; }
+  .arrive-in { grid-template-columns: minmax(0, 1fr); padding: 0 0 40px; gap: 0; }
+  .arrive-fig { order: -1; justify-self: stretch; }
+  .arrive-pic img { width: 100%; max-height: none; }
+  .arrive-fig figcaption { text-align: left; padding: 10px var(--edge) 0; }
+  .cap-link .cap-nm, .cap-link .cap-no { display: inline; }
+  .cap-link .cap-no { margin-left: 8px; }
+  .arrive-words { padding: 28px var(--edge) 0; }
+  .arrive-title { font-size: 34px; line-height: 1.08; margin-bottom: 20px !important; }
+  .arrive-lines { font-size: 19px; }
+  .thread-words { font-size: 34px; line-height: 1.12; }
+  .thread { text-align: left; }
+  .group-name { font-size: 36px; margin-bottom: 32px !important; }
+  .t { font-size: 24px; }
+  .three { grid-template-columns: minmax(0, 1fr); }
+  .three > * { padding: 28px 0 0 !important; border-left: 0 !important; border-top: 1px solid var(--rule); margin-top: 28px; }
+  .three > :first-child { padding-top: 0 !important; border-top: 0; margin-top: 0; }
+  .prow { flex-direction: column; gap: 0; }
+  .prow > a { flex: none; width: auto; margin: 0 calc(-1 * var(--edge)); }
+  .prow > a + a { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--rule); }
+  .prow .cap { padding: 0 var(--edge); }
+  .group.walk { padding: 56px var(--edge) 64px; }
+  .walk-name { font-size: 28px; margin-top: -16px !important; }
+  .walk-line { font-size: 20px; }
+  .stops { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 36px; }
+  .stop { margin: 0 calc(-1 * var(--edge)); display: block; }
+  .stop + .stop { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--rule); }
+  .stop-name, .stop-line { padding: 0 var(--edge); }
+  .stop-line { font-size: 24px; }
+  .door-btn { margin-top: 40px; }
+  .foot-doors { flex-direction: column; gap: 24px; }
+}
+
+/* November 20, 2026: the ground changes with the line, in the line's own time (.2s); at once under Still or less motion. */
+@property --ground { syntax: '<color>'; inherits: true; initial-value: #faf5ee; }
+html { transition: --ground .2s ease; }
+@media (prefers-reduced-motion: reduce) { html { transition: none; } }
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still { transition: none; }
+
+html.pp-still { transition: none; }
+/* ---------- 0. The laugh: one funny line, alone and large (claude/HUMOR-FRONT-RULED-2026-11-19.md) ----------
+   The homepage's first screen, above the arrival. One line in Reach's exact words, the writing it came from
+   as a door, and "Another ...". Nine tenths of the window: the top of the arrival shows below it.
+   --laugh-top is where the page begins under the date strip and the header, set by the script below. */
+.laugh {
+  min-height: calc(90svh - var(--laugh-top, 112px));
+  display: flex; align-items: center;
+  padding: 56px var(--edge);
+  background: var(--door-ground); color: var(--ink);
+}
+.laugh-in { width: 100%; max-width: 1000px; margin: 0 auto; }
+.laugh-line {
+  font-family: var(--face-head); font-weight: 500; font-stretch: 112%;
+  font-size: 44px; line-height: 1.1; letter-spacing: var(--cut-spacing);
+  text-wrap: pretty; overflow-wrap: break-word;
+} :where(.laugh-line) { color: var(--ink-title); }
+.laugh-line.is-long { font-size: 32px; line-height: 1.18; letter-spacing: var(--cut-spacing); }
+.laugh-line strong { font-weight: inherit; }   /* the writing's bold marks: the heading face is already bold */
+/* The door: "From", the title and its arrow, as the three lines lower on the homepage read (Reach's yes,
+   November 19, 2026); only the title takes the underline. The title's last word never parts from the arrow,
+   so the arrow is never alone on a line when a title wraps. */
+.laugh-from { display: inline-block; margin-top: 28px; font-size: 18px; font-weight: 500; color: var(--ink); }
+.laugh-keep { white-space: nowrap; }
+.laugh-from .arr { margin-left: 3px; }
+@media (hover: hover) {
+  .laugh-from:hover .laugh-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+}
+.laugh-act { margin-top: 40px; }
+.laugh-another {
+  appearance: none; -webkit-appearance: none; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 13px 18px;
+  font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px; line-height: 1;
+  border: 1.5px solid var(--ink); border-radius: 5px; background: transparent; color: var(--ink);
+  transition: background-color .3s ease, color .3s ease;
+}
+@media (hover: hover) { .laugh-another:hover { background: var(--ink); color: var(--door-ground); } }
+.laugh-another:active { background: var(--ink); color: var(--door-ground); }
+.laugh-another:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+/* The change: the new line and its title fade in over 0.2 seconds; with Still or less motion, an instant swap. */
+.laugh-deal.is-dealt { animation: laugh-fade .2s ease; }
+@keyframes laugh-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .laugh-deal.is-dealt { animation: none; } .laugh-another { transition: none; } }
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still .laugh-deal.is-dealt, html.pp-still.laugh-deal.is-dealt { animation: none; }
+html.pp-still .laugh-another, html.pp-still.laugh-another { transition: none; }
+
+/* The phone: the same screen in the same order; the line 28 pixels, 22 for longer ones; the button full width, 44 tall.
+   A long line is never cut: the screen grows instead. */
+@media (max-width: 800px) {
+  .laugh { padding: 40px var(--edge); }
+  .laugh-line { font-size: 28px; line-height: 1.16; }
+  .laugh-line.is-long { font-size: 22px; line-height: 1.3; }
+  .laugh-from { margin-top: 22px; }
+  .laugh-act { margin-top: 32px; }
+  .laugh-another { display: flex; width: 100%; height: 44px; padding: 0 18px; }
+}
+
+
+/* ---------- Send this: an address for each line (confirmed November 20, 2026) ----------
+   A second button beside "Another ...", the same button, 12 pixels to its right. On a computer it copies the line
+   and its address and reads "Copied" for two seconds; a phone opens its own share sheet. On a phone the two
+   buttons sit side by side, each half the width, so the screen does not grow. On a line's own page
+   "Another ..." is a link to the homepage, dressed as the same button. */
+.laugh-send { margin-left: 12px; }
+.laugh-send[hidden] { display: none; }
+a.laugh-another { text-decoration: none; }
+@media (max-width: 800px) {
+  .laugh-act:not([hidden]) { display: flex; gap: 12px; }
+  .laugh-act .laugh-another { flex: 1 1 0; width: auto; min-width: 0; padding: 0 8px; }
+  .laugh-act .laugh-send { margin-left: 0; }
+}
+</style>
+<link rel="stylesheet" href="/sun-moon.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://paraploo.com/#organization",
+      "name": "Paraploo",
+      "alternateName": "Oyparaploo",
+      "url": "https://paraploo.com/",
+      "founder": { "@id": "https://paraploo.com/#person" },
+      "sameAs": [
+        "https://www.youtube.com/@oyparaploo",
+        "https://www.reddit.com/user/oyparaploo/",
+        "https://bsky.app/profile/paraploo.com"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://paraploo.com/#person",
+      "name": "B. W. Otto",
+      "description": "Paraploo is the practice of B. W. Otto, multisensory visual artist in the Twin Cities, Minnesota. Works consist of Writings; Marks (pen drawings); Placings, or placemaking projects, pictures and spoken word of handmade things, and of found things changed or affected with tools; Mosaics and Collages. We call it Wonderful Garbage.",
+      "url": "https://paraploo.com/",
+      "worksFor": { "@id": "https://paraploo.com/#organization" },
+      "sameAs": [
+        "https://www.youtube.com/@oyparaploo",
+        "https://www.reddit.com/user/oyparaploo/",
+        "https://bsky.app/profile/paraploo.com"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paraploo.com/#website",
+      "name": "Paraploo",
+      "url": "https://paraploo.com/",
+      "publisher": { "@id": "https://paraploo.com/#organization" }
+    }
+  ]
+}
+</script>
+<script src="/page-change.js"></script>
+<link rel="canonical" href="https://paraploo.com/one-line-per-each">
+<link rel="stylesheet" href="/still.css">
+<meta property="og:title" content="One Line Per Each">
+<meta property="og:description" content="A troupe of names. Every one gets their own line.">
+<meta property="og:image" content="https://media.paraploo.com/site/images/physical/believable/Believable%203%20B-600.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://paraploo.com/one-line-per-each">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="pp-room pp-one-line-per-each">
+<a class="pp-skip" href="#pp-main">Skip to the page</a>
+<div class="theme-strip"><span class="theme-date"><span class="sun-moon" aria-hidden="true"><svg class="sm-sun" viewBox="0 0 24 24" width="22" height="22" focusable="false" stroke-width="1.2"><circle cx="12" cy="12" r="4.2"/><path d="M12 5.4L12 1.2M8.7 6.28L7.5 4.21M6.28 8.7L2.65 6.6M5.4 12L3 12M6.28 15.3L2.65 17.4M8.7 17.72L7.5 19.79M12 18.6L12 22.8M15.3 17.72L16.5 19.79M17.72 15.3L21.35 17.4M18.6 12L21 12M17.72 8.7L21.35 6.6M15.3 6.28L16.5 4.21"/></svg><svg class="sm-moon" viewBox="0 0 24 24" width="22" height="22" focusable="false" stroke-width="1.2"><path d="M11.76 3.5A8.51 8.51 0 1 0 20.18 15.28A7.33 7.33 0 0 1 11.76 3.5Z"/></svg></span><span class="theme-date-full"></span><span class="theme-date-short"></span></span><span class="theme-controls"><button type="button" class="theme-choice" data-theme-choice="light">Light</button><span class="theme-dot"> &middot; </span><button type="button" class="theme-choice" data-theme-choice="dark">Dark</button><span class="still-rule" aria-hidden="true"></span><button type="button" class="still-choice" aria-pressed="false">No motion</button></span></div>
+<header class="pp-head" id="pp-head"><div class="pp-head-row"><a class="pp-mark" href="/">Paraploo</a><nav class="pp-words" aria-label="Main"><span class="pp-word"><a href="/writings" data-line="Stories, poems, plays, essays and letters, with the funny lines first." data-panel="read">Read</a></span><span class="pp-word"><a href="/look" data-line="Pen drawings, found things placed and photographed, collage, photographs and films." data-panel="look">Look</a></span><span class="pp-word"><a href="/listen" data-line="Favorite songs, experimental sound, and writings to read out loud." data-panel="listen">Listen</a></span><span class="pp-word"><a href="/walks" data-line="Guided tours through the writings and the pictures. Each one says how long it takes." data-panel="tour">Tour</a></span></nav><button class="pp-find-btn" type="button" data-find-open aria-haspopup="dialog" data-line="Search, or let Paraploo choose something for you."><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6"/><path d="M13.2 13.2 18 18"/></svg> Find</button></div><p class="pp-line" id="pp-line" aria-hidden="true"></p></header>
+<nav class="pp-trail" aria-label="Where you are"><ol><li><a href="/writings">Read</a></li><li><span aria-current="page">One Line Per Each</span></li></ol></nav>
+<main class="pp-room-main door" id="pp-main">
+
+<style id="one-line-per-each">
+/* One Line Per Each (words confirmed by Reach, December 13, 2026; third round the same day).
+   On the homepage: one whole joke, two more names with their lines held back, and the link.
+   On its own page: every name once, small, with its one line large under it, in alphabetical order, numbered.
+   Nothing to press, nothing hidden, nothing dealt. */
+.olpe { background: var(--door-ground); color: var(--ink); padding: 88px var(--edge) 96px; border-top: 1px solid rgba(128,118,104,.28); }
+.olpe-in { max-width: 1000px; margin: 0 auto; }
+.olpe-who { margin: 0 0 10px; font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: normal; color: var(--ink); }
+.olpe-num { display: inline-block; min-width: 2.2em; font-weight: 400; color: var(--ink-faint, var(--ink-soft)); font-variant-numeric: tabular-nums; }
+.olpe-line { margin: 0; max-width: none; font-family: var(--face-head); font-weight: 500; font-stretch: 112%; font-size: 40px; line-height: 1.14; letter-spacing: var(--cut-spacing); text-wrap: pretty; overflow-wrap: break-word; color: var(--ink-title, var(--ink)); }
+/* the teaser */
+.olpe-tease { display: block; color: inherit; text-decoration: none; }
+.olpe-held { list-style: none; margin: 44px 0 0; padding: 0; }
+.olpe-held li { margin: 0; padding: 0; font-family: var(--face-head); font-weight: 500; font-stretch: 112%; font-size: 40px; line-height: 1.2; letter-spacing: var(--cut-spacing); color: var(--ink-soft); }
+.olpe-go { display: inline-flex; gap: 10px; margin-top: 40px; font-size: 24px; font-weight: 600; color: var(--ink); }
+.olpe-tease:hover .olpe-go-words, .olpe-tease:focus-visible .olpe-go-words { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.olpe-tease:focus-visible { outline: 2px solid var(--ink); outline-offset: 8px; }
+/* the page of its own */
+.olpe-page { border-top: 0; padding-top: 88px; }
+.olpe-title { margin: 0; font-family: var(--face-head); font-weight: 500; font-stretch: 112%; font-size: 64px; line-height: 1.08; letter-spacing: var(--cut-spacing); text-wrap: balance; color: var(--ink-title, var(--ink)); }
+.olpe-say { margin: 14px 0 0 !important; font-size: 20px; line-height: 1.5; color: var(--ink-soft); }
+.olpe-all { margin-top: 64px; }
+.olpe-one { padding: 56px 0; border-top: 1px solid rgba(128,118,104,.28); }
+.olpe-one .olpe-line + .olpe-who { margin-top: 28px; }
+.olpe-second { padding-left: 2.2em; }
+.olpe-end { margin-top: 40px; border-top: 2px solid var(--ink); }
+.olpe-end .olpe-one:first-child { border-top: 0; }
+.olpe-end .olpe-one:last-child { padding-bottom: 0; }
+@media (max-width: 800px) {
+  .olpe { padding: 56px var(--edge) 64px; }
+  .olpe-line { font-size: 26px; line-height: 1.2; }
+  .olpe-held { margin-top: 32px; }
+  .olpe-held li { font-size: 26px; }
+  .olpe-go { font-size: 20px; margin-top: 28px; }
+  .olpe-page { padding-top: 56px; }
+  .olpe-title { font-size: 40px; }
+  .olpe-say { font-size: 18px; }
+  .olpe-all { margin-top: 40px; }
+  .olpe-one { padding: 38px 0; }
+  .olpe-one .olpe-line + .olpe-who { margin-top: 22px; }
+  .olpe-end { margin-top: 28px; }
+}
+
+/* ---- Fourth round, December 13, 2026: a look made for this page's own mechanism ----
+   1. Beats: each pause in a line starts a new row, one step to the right, so the line is read in its own timing.
+   2. Letters: the troupe stands in alphabetical order, so each letter is a large capital that stays beside its names
+      while they pass, and a row of the letters at the top jumps to each.
+   3. Two voices: in the closing lines the second voice answers from two steps to the right.
+   No motion anywhere; nothing hidden; nothing to press. */
+.olpe { --olpe-step: 44px; }
+.olpe-beat { display: block; padding-left: calc(var(--olpe-step) * var(--i)); }
+.olpe-az { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 44px 0 0 -10px; }
+.olpe-az a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font-family: var(--face-head); font-weight: 500; font-stretch: 112%; font-size: 26px; line-height: 1; color: var(--ink-soft); text-decoration: none; border-radius: 4px; }
+.olpe-az a:hover, .olpe-az a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.olpe-az a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.olpe-all { margin-top: 56px; padding-top: 64px; border-top: 1px solid rgba(128,118,104,.28); }
+.olpe-letter { display: grid; grid-template-columns: 170px minmax(0, 1fr); padding: 64px 0 8px; border-top: 1px solid rgba(128,118,104,.28); scroll-margin-top: 110px; }
+.olpe-cap { position: sticky; top: 150px; align-self: start; margin: 0; font-family: var(--face-head); font-weight: 500; font-stretch: 112%; font-size: 132px; line-height: .8; letter-spacing: var(--cut-spacing); color: var(--ink-soft); }
+.olpe-one { padding: 0 0 72px; border-top: 0; }
+.olpe-line { font-size: 38px; line-height: 1.16; }
+.olpe-end { margin-top: 0; padding-top: 72px; border-top: 2px solid var(--ink); }
+.olpe-end .olpe-one:last-child { padding-bottom: 0; }
+.olpe-answer { margin: 30px 0 0 calc(var(--olpe-step) * 2); }
+.olpe-second { padding-left: 0; }
+@media (max-width: 800px) {
+  .olpe { --olpe-step: 16px; }
+  .olpe-az { margin-top: 28px; gap: 0 2px; }
+  .olpe-az a { font-size: 22px; }
+  .olpe-all { margin-top: 36px; padding-top: 40px; }
+  .olpe-end { padding-top: 48px; }
+  .olpe-letter { display: block; padding: 36px 0 0; }
+  .olpe-cap { position: static; font-size: 64px; line-height: .9; padding-bottom: 28px; }
+  .olpe-cap:empty { display: none; }
+  .olpe-one { padding: 0 0 48px; }
+  .olpe-line { font-size: 25px; line-height: 1.22; }
+  .olpe-answer { margin-top: 22px; }
+}
+</style>
+
+<style id="one-line-per-each-birds-view">
+/* ---- Sixth round, December 13, 2026: the bird's view ----
+   Top: the whole troupe seen from above. Each group hangs from one heavy line as a stack of its own names, one block a
+   name, so the stack's length is the group's size: ten makes a long stack, three a short one, and the eight together
+   step down like a staircase. A group title or a name jumps straight to its place below.
+   Below: the same groups, in the same order, each under the same heavy line; the group's title stays beside its lines
+   while they pass, so after a jump the title of the group landed in is on screen. Numbered 1 to 45.
+   No motion; nothing hidden; nothing to press to read a line; nothing dealt at random. */
+.olpe-page { --olpe-tile: color-mix(in srgb, var(--ink) 6%, var(--door-ground)); --olpe-tile-on: color-mix(in srgb, var(--ink) 15%, var(--door-ground)); --olpe-hdr: 72px; --olpe-pin: 40px; }
+.olpe.olpe-page { padding-top: 44px; }
+.olpe-page .olpe-in { max-width: 1392px; }
+.olpe-top { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 36px; row-gap: 10px; }
+.olpe-top .olpe-title { font-size: 56px; }
+.olpe-top .olpe-say { margin: 0 !important; }
+.olpe-map { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 20px; row-gap: 48px; align-items: start; margin: 30px 0 0; scroll-margin-top: 96px; }
+.olpe-field { min-width: 0; }
+.olpe-field-head { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 0 10px; border-bottom: 3px solid var(--ink); color: var(--ink); text-decoration: none; }
+.olpe-field-title { font-family: var(--face-head); font-weight: 500; font-stretch: 112%; font-size: 30px; line-height: 1.04; letter-spacing: var(--cut-spacing); color: var(--ink-title, var(--ink)); }
+.olpe-field-span { margin-top: 4px; font-size: 18px; line-height: 1.3; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.olpe-field-head:hover .olpe-field-title, .olpe-field-head:focus-visible .olpe-field-title { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 2px; }
+.olpe-stack { list-style: none; margin: 0; padding: 0; }
+.olpe-stack li { margin: 0; padding: 0; border-bottom: 1px solid rgba(128,118,104,.28); }
+.olpe-stack a { display: flex; flex-direction: column; justify-content: center; min-height: 46px; padding: 9px 14px 11px; background: var(--olpe-tile); font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 400; line-height: 1.28; color: var(--ink); text-decoration: none; overflow-wrap: break-word; }
+.olpe-stack a:hover, .olpe-stack a:focus-visible { background: var(--olpe-tile-on); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.olpe-map a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.olpe-tile-n, .olpe-tile-2 { font-weight: 600; color: var(--ink); }
+.olpe-tile-o { color: var(--ink-soft); }
+.olpe-tile-num { color: var(--ink-faint, var(--ink-soft)); font-variant-numeric: tabular-nums; }
+.olpe-tile-2 { margin-top: 3px; }
+/* seventh round: one whole entry shown first, so a stranger sees what a name is and what its line is; then one sentence of direction */
+.olpe-sample { margin: 34px 0 0; padding: 30px 0 34px; border-top: 1px solid rgba(128,118,104,.28); border-bottom: 1px solid rgba(128,118,104,.28); }
+.olpe-about { margin: 34px 0 0; padding: 34px 0 0; border-top: 1px solid rgba(128,118,104,.28); }
+.olpe-about-title { margin: 0 0 22px !important; font-family: var(--face-head); font-weight: 500; font-stretch: 112%; font-size: 34px; line-height: 1.1; letter-spacing: var(--cut-spacing); color: var(--ink-title, var(--ink)); }
+.olpe-about-words { columns: 2; column-gap: 56px; }
+.olpe-about-words p { margin: 0 0 18px !important; font-size: 20px; line-height: 1.5; color: var(--ink); break-inside: avoid; }
+.olpe-map { margin-top: 44px !important; }
+.olpe-all { margin-top: 104px; padding-top: 0; border-top: 0; }
+.olpe-group { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 56px; padding: 56px 0 0; border-top: 3px solid var(--ink); scroll-margin-top: 24px; }
+.olpe-group + .olpe-group { margin-top: 32px; }
+.olpe-group-head { position: sticky; top: var(--olpe-pin); align-self: start; padding-bottom: 40px; }
+/* when the site's own header slides back in, the group title moves down to sit just under it */
+body:has(.pp-head.is-pinned:not(.is-away)) .olpe-group-head { top: calc(var(--olpe-hdr) + var(--olpe-pin)); }
+.olpe-group-title { margin: 0; font-family: var(--face-head); font-weight: 500; font-stretch: 112%; font-size: 52px; line-height: 1.02; letter-spacing: var(--cut-spacing); text-wrap: balance; color: var(--ink-title, var(--ink)); }
+.olpe-group-span { margin: 14px 0 0 !important; font-size: 20px; line-height: 1.3; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.olpe-up { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 10px; font-size: 18px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.olpe-up:hover, .olpe-up:focus-visible { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.olpe-group .olpe-one { padding: 0 0 72px; border-top: 0; scroll-margin-top: 112px; }
+/* the number stands on its own row above the name, both flush left with the line (Reach, December 13, 2026) */
+.olpe-group .olpe-num { display: block; min-width: 0; margin: 0 0 2px; }
+.olpe-group .olpe-one:last-child { padding-bottom: 80px; }
+.olpe-group .olpe-answer { margin: 30px 0 0 calc(var(--olpe-step) * 2); }
+@media (max-width: 800px) {
+  .olpe-page { --olpe-hdr: 101px; --olpe-pin: 0px; }
+  .olpe.olpe-page { padding-top: 48px; }
+  .olpe-top .olpe-title { font-size: 40px; }
+  .olpe-map { display: block; margin-top: 30px; scroll-margin-top: 110px; }
+  .olpe-field { margin-top: 26px; }
+  .olpe-field-head { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 12px; min-height: 44px; padding: 0 0 8px; }
+  .olpe-field-title { font-size: 26px; }
+  .olpe-field-span { margin: 0; }
+  .olpe-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding-top: 10px; }
+  .olpe-stack li { border-bottom: 0; }
+  .olpe-stack a { height: 100%; min-height: 50px; padding: 4px 12px; line-height: 1.15; border-radius: 4px; }
+  .olpe-tile-o { display: none; }   /* on a phone the map keeps the names only; with the openings it would be as long as the page itself */
+  .olpe-tile-n, .olpe-tile-2 { font-weight: 500; }
+  .olpe-sample { margin-top: 24px; padding: 22px 0 24px; }
+  .olpe-about { margin-top: 24px; padding-top: 24px; }
+  .olpe-about-title { font-size: 26px; margin-bottom: 16px !important; }
+  .olpe-about-words { columns: 1; }
+  .olpe-about-words p { font-size: 18px; }
+  .olpe-map { margin-top: 30px !important; }
+  .olpe-all { margin-top: 64px; }
+  .olpe-group { display: block; padding-top: 0; }
+  .olpe-group + .olpe-group { margin-top: 24px; }
+  .olpe-group-head { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; margin: 0 0 30px; padding: 12px 0 6px; background: var(--door-ground); border-bottom: 1px solid rgba(128,118,104,.28); }
+  .olpe-group-title { font-size: 32px; }
+  .olpe-group-span { margin: 0 !important; font-size: 18px; }
+  .olpe-up { margin: 0 0 0 auto; }
+  .olpe-group .olpe-one { padding-bottom: 48px; scroll-margin-top: 210px; }
+  .olpe-group .olpe-one:last-child { padding-bottom: 56px; }
+  .olpe-group .olpe-answer { margin-top: 22px; }
+}
+</style>
+
+<style id="one-line-per-each-colour-fields">
+/* ---- Eighth round (TEST), December 13, 2026: the colour fields ----
+   From two parts Reach ruled perfect: the Art page's word blocks (the words themselves are the picture, very large,
+   no boxes) and the Hofesh colour-run menu (each item its own colour). Each of the eight groups is a full-width field
+   of one colour, walked around the site's own palette (nav.css): Writings rose, Plum, Favorite Songs violet, Marks blue,
+   Ocean, Collage green, Ochre, Terracotta. Light: the pale partner of each colour, Ink on it at 9 to 1 or better.
+   Dark: the deep colour, made deeper with its hue kept until Ink's dark value (#bcb3a3 today) reads at 7 to 1 or
+   better on it (the site's own band rule). Second test: one large word per field, the group's name, as the Art page's word blocks
+   carry one kind's word; beside it the names as quiet rows, number, name, opening. A bigger group makes a bigger field. Below, each group's title
+   panel and top line carry its field's colour. Nothing moves; nothing is hidden; nothing is dealt. */
+.olpe-page { overflow-x: clip; }
+.olpe-map > .olpe-field:nth-child(1), .olpe-all > .olpe-group:nth-child(1) { --f: #E8A3AE; }
+.olpe-map > .olpe-field:nth-child(2), .olpe-all > .olpe-group:nth-child(2) { --f: #D9A7C0; }
+.olpe-map > .olpe-field:nth-child(3), .olpe-all > .olpe-group:nth-child(3) { --f: #CDB2E0; }
+.olpe-map > .olpe-field:nth-child(4), .olpe-all > .olpe-group:nth-child(4) { --f: #A8C3E6; }
+.olpe-map > .olpe-field:nth-child(5), .olpe-all > .olpe-group:nth-child(5) { --f: #9CC3D3; }
+.olpe-map > .olpe-field:nth-child(6), .olpe-all > .olpe-group:nth-child(6) { --f: #A6D1B2; }
+.olpe-map > .olpe-field:nth-child(7), .olpe-all > .olpe-group:nth-child(7) { --f: #E3C27A; }
+.olpe-map > .olpe-field:nth-child(8), .olpe-all > .olpe-group:nth-child(8) { --f: #E6A585; }
+html[data-theme="dark"] .olpe-map > .olpe-field:nth-child(1), html[data-theme="dark"] .olpe-all > .olpe-group:nth-child(1) { --f: #53071B; }
+html[data-theme="dark"] .olpe-map > .olpe-field:nth-child(2), html[data-theme="dark"] .olpe-all > .olpe-group:nth-child(2) { --f: #431730; }
+html[data-theme="dark"] .olpe-map > .olpe-field:nth-child(3), html[data-theme="dark"] .olpe-all > .olpe-group:nth-child(3) { --f: #381948; }
+html[data-theme="dark"] .olpe-map > .olpe-field:nth-child(4), html[data-theme="dark"] .olpe-all > .olpe-group:nth-child(4) { --f: #06274C; }
+html[data-theme="dark"] .olpe-map > .olpe-field:nth-child(5), html[data-theme="dark"] .olpe-all > .olpe-group:nth-child(5) { --f: #002A3D; }
+html[data-theme="dark"] .olpe-map > .olpe-field:nth-child(6), html[data-theme="dark"] .olpe-all > .olpe-group:nth-child(6) { --f: #002E13; }
+html[data-theme="dark"] .olpe-map > .olpe-field:nth-child(7), html[data-theme="dark"] .olpe-all > .olpe-group:nth-child(7) { --f: #3E1F00; }
+html[data-theme="dark"] .olpe-map > .olpe-field:nth-child(8), html[data-theme="dark"] .olpe-all > .olpe-group:nth-child(8) { --f: #500E00; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .olpe-map > .olpe-field:nth-child(1), html:not([data-theme="light"]) .olpe-all > .olpe-group:nth-child(1) { --f: #53071B; }
+  html:not([data-theme="light"]) .olpe-map > .olpe-field:nth-child(2), html:not([data-theme="light"]) .olpe-all > .olpe-group:nth-child(2) { --f: #431730; }
+  html:not([data-theme="light"]) .olpe-map > .olpe-field:nth-child(3), html:not([data-theme="light"]) .olpe-all > .olpe-group:nth-child(3) { --f: #381948; }
+  html:not([data-theme="light"]) .olpe-map > .olpe-field:nth-child(4), html:not([data-theme="light"]) .olpe-all > .olpe-group:nth-child(4) { --f: #06274C; }
+  html:not([data-theme="light"]) .olpe-map > .olpe-field:nth-child(5), html:not([data-theme="light"]) .olpe-all > .olpe-group:nth-child(5) { --f: #002A3D; }
+  html:not([data-theme="light"]) .olpe-map > .olpe-field:nth-child(6), html:not([data-theme="light"]) .olpe-all > .olpe-group:nth-child(6) { --f: #002E13; }
+  html:not([data-theme="light"]) .olpe-map > .olpe-field:nth-child(7), html:not([data-theme="light"]) .olpe-all > .olpe-group:nth-child(7) { --f: #3E1F00; }
+  html:not([data-theme="light"]) .olpe-map > .olpe-field:nth-child(8), html:not([data-theme="light"]) .olpe-all > .olpe-group:nth-child(8) { --f: #500E00; }
+}
+/* the title: a little larger than before, not shouting */
+.olpe-top .olpe-title { font-size: clamp(52px, 5.4vw, 76px); line-height: 1; }
+/* the fields: edge to edge of the window, the words inside held to the page's own width */
+.olpe-map { display: block; margin: 72px 0 0 calc(50% - 50vw) !important; width: 100vw; }
+.olpe-field { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 48px; align-items: start;
+  background: var(--f); padding: 64px max(var(--edge), calc(50vw - 696px)) 72px; }
+/* the one large word: the group's name */
+.olpe-field-head { display: block; padding: 0; border: 0; margin: 0; min-height: 44px; }
+.olpe-field-title { display: block; font-size: clamp(40px, 4.2vw, 60px); line-height: 1; color: var(--ink); }
+.olpe-field-head:hover .olpe-field-title, .olpe-field-head:focus-visible .olpe-field-title { text-decoration: underline; text-underline-offset: .14em; text-decoration-thickness: 2px; }
+/* beside it, the names as rows */
+.olpe-stack { display: block; border-top: 1px solid color-mix(in srgb, var(--ink) 40%, transparent); }
+.olpe-stack li { border-bottom: 1px solid color-mix(in srgb, var(--ink) 40%, transparent); }
+.olpe-stack a { display: grid; grid-template-columns: 44px minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "num n o" "num two o";
+  column-gap: 20px; align-items: baseline; min-height: 44px; padding: 15px 0 14px; background: transparent; color: var(--ink); line-height: 1.3; }
+.olpe-stack a:hover, .olpe-stack a:focus-visible { background: transparent; text-decoration: none; }
+.olpe-stack a:hover .olpe-tile-n, .olpe-stack a:focus-visible .olpe-tile-n { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+.olpe-tile-num { grid-area: num; font-size: 17px; font-weight: 500; color: var(--ink); }
+.olpe-tile-n { grid-area: n; font-family: var(--face-head); font-weight: 500; font-stretch: 112%; font-size: 24px; line-height: 1.2; letter-spacing: var(--cut-spacing); color: var(--ink); }
+.olpe-tile-o { grid-area: o; font-size: 18px; line-height: 1.4; color: var(--ink); }
+.olpe-tile-2 { grid-area: two; margin-top: 2px; font-family: var(--face-head); font-weight: 500; font-stretch: 112%; font-size: 20px; line-height: 1.2; letter-spacing: var(--cut-spacing); padding-left: 20px; color: var(--ink); }
+.olpe-map a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* below: each group carries its field's colour */
+.olpe-all { margin-top: 96px; }
+.olpe-group { border-top: 8px solid var(--f); padding-top: 48px; }
+.olpe-group-head { background: var(--f); padding: 22px 24px 18px; }
+.olpe-group-title, .olpe-up { color: var(--ink); }
+@media (max-width: 1000px) {
+  .olpe-field { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+}
+@media (max-width: 800px) {
+  .olpe-map { margin-top: 44px !important; }
+  .olpe-field { padding: 36px var(--edge) 40px; margin-top: 0; row-gap: 18px; }
+  .olpe-field-title { font-size: 34px; }
+  .olpe-stack { display: block; padding-top: 0; }
+  .olpe-stack a { grid-template-columns: 36px minmax(0, 1fr); grid-template-areas: "num n" "num two"; column-gap: 10px; height: auto; padding: 11px 0 10px; border-radius: 0; }
+  .olpe-tile-n { font-size: 21px; }
+  .olpe-tile-2 { font-size: 18px; padding-left: 14px; }
+  .olpe-tile-num { font-size: 16px; }
+  .olpe-all { margin-top: 48px; }
+  .olpe-group { border-top: 0; padding-top: 0; }
+  .olpe-group + .olpe-group { margin-top: 16px; }
+  .olpe-group-head { background: var(--f); margin: 0 calc(-1 * var(--edge)) 30px; padding: 12px var(--edge) 6px; border-bottom: 0; }
+}
+</style>
+
+<style id="one-line-per-each-flush-left">
+/* ---- Tenth round, December 14, 2026: every line flush left (Reach: "Would this read easier if it was flush left?") ----
+   Each beat still takes its own row, but no beat steps to the right: every row starts at the same left edge as the
+   number and the name, so a long beat that runs onto a second row reads as plain text. The second voice in Two voices
+   still answers from the right (.olpe-answer keeps its own margin). Page only; the homepage is not touched. */
+.olpe-page .olpe-beat { padding-left: 0; }
+</style>
+
+<style id="one-line-per-each-quiet">
+/* ---- Eleventh round, December 14, 2026: quiet and literary (Reach: "Would it be much classier if these colors were
+   very quiet and subdued? More literary." and, of the top: "the layout and style look like a generic product on the shelf").
+   1. One grid for the whole page: a left column of 300 pixels for the large headings and a reading column beside it,
+      the same two columns the lines below already stand in. The top now uses them too: the title alone with air around it,
+      then his writing as a foreword, its title in the left column and its four paragraphs in one reading column.
+   2. Tinted paper: each group keeps its own colour from the site's palette (the same --f as the ninth round), mixed
+      lightly into the page ground, 28 per cent in Light and 45 per cent in Dark. Page ground stands between the fields,
+      so no two tints ever touch. The group title panel and the top edge below carry the same tint.
+   3. The cast list in each field is quieter: the group's name a step smaller, thinner rules between the names,
+      each name's opening in Soft ink. Nothing moves; nothing is hidden; nothing is dealt. */
+.olpe-page { --olpe-col: 300px; --olpe-gap: 56px; --olpe-amt: 28%; --olpe-quiet: var(--ink-soft); --olpe-rule: color-mix(in srgb, var(--ink) 16%, transparent); }
+/* in Dark, Soft ink on the tints falls under 7 to 1 (6.5 on Ochre), so numbers and openings there take Ink */
+html[data-theme="dark"] .olpe-page { --olpe-amt: 45%; --olpe-quiet: var(--ink); }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .olpe-page { --olpe-amt: 45%; --olpe-quiet: var(--ink); } }
+.olpe-map > .olpe-field, .olpe-all > .olpe-group { --t: color-mix(in srgb, var(--f) var(--olpe-amt), var(--door-ground)); }
+/* the title, alone, with air */
+.olpe.olpe-page { padding-top: 104px; }
+.olpe-top { display: block; }
+.olpe-top .olpe-title { font-size: clamp(56px, 6.2vw, 92px); line-height: .98; }
+/* his writing as a foreword, on the page's own two columns */
+.olpe-about { display: grid; grid-template-columns: var(--olpe-col) minmax(0, 1fr); column-gap: var(--olpe-gap); margin: 88px 0 0; padding: 40px 0 0; border-top: 1px solid var(--olpe-rule); }
+.olpe-about-title { margin: 0 !important; font-size: 30px; line-height: 1.12; text-wrap: balance; }
+.olpe-about-words { columns: auto; max-width: 690px; }
+.olpe-about-words p { margin: 0 0 24px !important; font-size: 21px; line-height: 1.62; break-inside: auto; text-wrap: pretty; }
+.olpe-about-words p:last-child { margin-bottom: 0 !important; }
+/* the fields: tinted paper, edge to edge, page ground between them */
+.olpe-map { margin-top: 112px !important; }
+.olpe-field { grid-template-columns: var(--olpe-col) minmax(0, 1fr); column-gap: var(--olpe-gap); background: var(--t); padding: 56px max(var(--edge), calc(50vw - 696px)) 64px; }
+.olpe-field + .olpe-field { margin-top: 40px; }
+.olpe-field-title { font-size: clamp(36px, 3.4vw, 46px); line-height: 1.02; }
+.olpe-stack { border-top: 1px solid var(--olpe-rule); max-width: 940px; }
+.olpe-stack li { border-bottom: 1px solid var(--olpe-rule); }
+.olpe-stack a { grid-template-columns: 40px minmax(0, 5fr) minmax(0, 7fr); padding: 14px 0 13px; }
+.olpe-tile-num { color: var(--olpe-quiet); font-weight: 400; }
+.olpe-tile-n { font-size: 23px; }
+.olpe-tile-o { color: var(--olpe-quiet); }
+/* below: the same tint on the title panel and the top edge */
+.olpe-all { margin-top: 120px; }
+.olpe-group { grid-template-columns: var(--olpe-col) minmax(0, 1fr); column-gap: var(--olpe-gap); border-top-color: var(--t); }
+.olpe-group-head { background: var(--t); }
+@media (max-width: 1000px) {
+  .olpe-about { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .olpe-field { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 800px) {
+  .olpe.olpe-page { padding-top: 56px; }
+  .olpe-top .olpe-title { font-size: 46px; max-width: 8.4ch; }
+  .olpe-about { margin-top: 44px; padding-top: 28px; row-gap: 18px; }
+  .olpe-about-title { font-size: 26px; }
+  .olpe-about-words p { font-size: 18px; line-height: 1.6; margin-bottom: 18px !important; }
+  .olpe-map { margin-top: 56px !important; }
+  .olpe-field + .olpe-field { margin-top: 24px; }
+  .olpe-field { padding: 34px var(--edge) 36px; }
+  .olpe-field-title { font-size: 32px; }
+  .olpe-stack a { grid-template-columns: 36px minmax(0, 1fr); padding: 11px 0 10px; }
+  .olpe-tile-n { font-size: 21px; }
+  .olpe-all { margin-top: 56px; }
+}
+</style>
+<section class="olpe olpe-page" aria-labelledby="olpe-title">
+<div class="olpe-in">
+  <header class="olpe-top">
+    <h1 class="olpe-title" id="olpe-title">One Line Per Each</h1>
+  </header>
+  <div class="olpe-about">
+    <h2 class="olpe-about-title">It's All in a Name and a Line</h2>
+    <div class="olpe-about-words">
+      <p>Each character here confesses something about themselves. Something was tried, it went wrong, and here is where things stand now. No one else is the butt of the joke, and no character knows they are funny. It might be a small disaster at the dinner table, at work, or in the family, told with an expressionless face. The made-up name sets up the comedy and the line finishes it.</p>
+      <p>This is a particular kind of wordplay. Most wordplay out there is a pun you read. Ours on this page is more like mishearing. Many names sound like an ordinary phrase that someone caught wrong and took for a person. Some are two plain words pushed together until they sound like somebody. Some are a real name bent a little, or given an apostrophe at the right place. Others add a mark for the eye that changes the meaning. These are words mistaken for people and pets.</p>
+      <p>We do not know everything about these characters. Each line grew out of the character and their name. We sense this is one of a kind stuff, with no order to follow. Smoothly or roughly spoken, tell us how names come to you.</p>
+      <p>The lines are sorted by what they are about: the body, stuff that happens at work, the name itself, the different types of families that exist today, eating, the home, and how adults treat each other. Start anywhere.</p>
+    </div>
+  </div>
+  <nav class="olpe-map" id="olpe-map" aria-label="All the groups">
+    <div class="olpe-field">
+      <a class="olpe-field-head" href="/one-line-per-each#olpe-g-1"><span class="olpe-field-title">The body</span></a>
+      <ul class="olpe-stack"><li><a href="/one-line-per-each#olpe-n-1"><span class="olpe-tile-num">1</span><span class="olpe-tile-n">Sa Horty Pim</span><span class="olpe-tile-o">They measure our height with Christmas wreaths ...</span></a></li><li><a href="/one-line-per-each#olpe-n-2"><span class="olpe-tile-num">2</span><span class="olpe-tile-n">Frosty Mane</span><span class="olpe-tile-o">The hair is always cold ...</span></a></li><li><a href="/one-line-per-each#olpe-n-3"><span class="olpe-tile-num">3</span><span class="olpe-tile-n">Nimble Fluffhead</span><span class="olpe-tile-o">We can get through any fence ...</span></a></li><li><a href="/one-line-per-each#olpe-n-4"><span class="olpe-tile-num">4</span><span class="olpe-tile-n">Quick Feet</span><span class="olpe-tile-o">The feet came home last night ...</span></a></li><li><a href="/one-line-per-each#olpe-n-5"><span class="olpe-tile-num">5</span><span class="olpe-tile-n">Tummy Walin</span><span class="olpe-tile-o">We went on the silent retreat ...</span></a></li><li><a href="/one-line-per-each#olpe-n-6"><span class="olpe-tile-num">6</span><span class="olpe-tile-n">Ell Whirring</span><span class="olpe-tile-o">The whirring is us ...</span></a></li><li><a href="/one-line-per-each#olpe-n-7"><span class="olpe-tile-num">7</span><span class="olpe-tile-n">Shoulder Hand</span><span class="olpe-tile-o">We tried to clap at the school play ...</span></a></li><li><a href="/one-line-per-each#olpe-n-8"><span class="olpe-tile-num">8</span><span class="olpe-tile-n">Derrick Gif</span><span class="olpe-tile-o">A derrick is for heavy lifting ...</span></a></li><li><a href="/one-line-per-each#olpe-n-9"><span class="olpe-tile-num">9</span><span class="olpe-tile-n">Berry Bones</span><span class="olpe-tile-o">We bruise easy ...</span></a></li><li><a href="/one-line-per-each#olpe-n-10"><span class="olpe-tile-num">10</span><span class="olpe-tile-n">Wound Privat</span><span class="olpe-tile-o">The wound is private ...</span></a></li></ul>
+    </div>
+    <div class="olpe-field">
+      <a class="olpe-field-head" href="/one-line-per-each#olpe-g-2"><span class="olpe-field-title">The job</span></a>
+      <ul class="olpe-stack"><li><a href="/one-line-per-each#olpe-n-11"><span class="olpe-tile-num">11</span><span class="olpe-tile-n">Parasol Gun</span><span class="olpe-tile-o">They gave us the gun for the door job ...</span></a></li><li><a href="/one-line-per-each#olpe-n-12"><span class="olpe-tile-num">12</span><span class="olpe-tile-n">Goon Ox’Brien</span><span class="olpe-tile-o">It got too cold to be scary outside ...</span></a></li><li><a href="/one-line-per-each#olpe-n-13"><span class="olpe-tile-num">13</span><span class="olpe-tile-n">Troll Tearz</span><span class="olpe-tile-o">We are supposed to scare the goats ...</span></a></li><li><a href="/one-line-per-each#olpe-n-14"><span class="olpe-tile-num">14</span><span class="olpe-tile-n">Cow Wall</span><span class="olpe-tile-o">They needed a fence ...</span></a></li><li><a href="/one-line-per-each#olpe-n-15"><span class="olpe-tile-num">15</span><span class="olpe-tile-n">Finch Coats</span><span class="olpe-tile-o">We whistle while we sew ...</span></a></li><li><a href="/one-line-per-each#olpe-n-16"><span class="olpe-tile-num">16</span><span class="olpe-tile-n">Sod Hopper</span><span class="olpe-tile-o">We were told to work the soil ...</span></a></li><li><a href="/one-line-per-each#olpe-n-17"><span class="olpe-tile-num">17</span><span class="olpe-tile-n">Emmett Fire(d)</span><span class="olpe-tile-o">We still go in every morning ...</span></a></li><li><a href="/one-line-per-each#olpe-n-18"><span class="olpe-tile-num">18</span><span class="olpe-tile-n">What Wendall Doing</span><span class="olpe-tile-o">Still nothing ...</span></a></li></ul>
+    </div>
+    <div class="olpe-field">
+      <a class="olpe-field-head" href="/one-line-per-each#olpe-g-3"><span class="olpe-field-title">The name</span></a>
+      <ul class="olpe-stack"><li><a href="/one-line-per-each#olpe-n-19"><span class="olpe-tile-num">19</span><span class="olpe-tile-n">Boogy Kess Jee Jee</span><span class="olpe-tile-o">The name takes so long to say ...</span></a></li><li><a href="/one-line-per-each#olpe-n-20"><span class="olpe-tile-num">20</span><span class="olpe-tile-n">Storm'Song Wah!</span><span class="olpe-tile-o">We tried whispering the name at the library ...</span></a></li><li><a href="/one-line-per-each#olpe-n-21"><span class="olpe-tile-num">21</span><span class="olpe-tile-n">Mister Blue’Grade</span><span class="olpe-tile-o">We polish the apostrophe on Sundays ...</span></a></li><li><a href="/one-line-per-each#olpe-n-22"><span class="olpe-tile-num">22</span><span class="olpe-tile-n">Doen Chano</span><span class="olpe-tile-o">They ask if we are done ...</span></a></li><li><a href="/one-line-per-each#olpe-n-23"><span class="olpe-tile-num">23</span><span class="olpe-tile-n">Tobias Fold</span><span class="olpe-tile-o">We fold ...</span></a></li><li><a href="/one-line-per-each#olpe-n-24"><span class="olpe-tile-num">24</span><span class="olpe-tile-n">Coo Hey Tellus</span><span class="olpe-tile-o">We coo ...</span></a></li><li><a href="/one-line-per-each#olpe-n-25"><span class="olpe-tile-num">25</span><span class="olpe-tile-n">Seraphina Everdim</span><span class="olpe-tile-o">Every room we walk into gets a little darker ...</span></a></li></ul>
+    </div>
+    <div class="olpe-field">
+      <a class="olpe-field-head" href="/one-line-per-each#olpe-g-4"><span class="olpe-field-title">The family</span></a>
+      <ul class="olpe-stack"><li><a href="/one-line-per-each#olpe-n-26"><span class="olpe-tile-num">26</span><span class="olpe-tile-n">Reginald Regina</span><span class="olpe-tile-o">Grandfather left us the mustache comb ...</span></a></li><li><a href="/one-line-per-each#olpe-n-27"><span class="olpe-tile-num">27</span><span class="olpe-tile-n">Watery Manure</span><span class="olpe-tile-o">Grandpa’s manure won ribbons ...</span></a></li><li><a href="/one-line-per-each#olpe-n-28"><span class="olpe-tile-num">28</span><span class="olpe-tile-n">Mr. Blue Grade</span><span class="olpe-tile-o">We got a blue grade in school once ...</span></a></li><li><a href="/one-line-per-each#olpe-n-29"><span class="olpe-tile-num">29</span><span class="olpe-tile-n">Basil Alpha'Bet</span><span class="olpe-tile-o">We bet the house we could say the alphabet ...</span></a></li><li><a href="/one-line-per-each#olpe-n-30"><span class="olpe-tile-num">30</span><span class="olpe-tile-n">Blind Spot</span><span class="olpe-tile-o">We are in every family picture ...</span></a></li><li><a href="/one-line-per-each#olpe-n-31"><span class="olpe-tile-num">31</span><span class="olpe-tile-n">Flavio Taterworth</span><span class="olpe-tile-o">We had the family portrait done ...</span></a></li></ul>
+    </div>
+    <div class="olpe-field">
+      <a class="olpe-field-head" href="/one-line-per-each#olpe-g-5"><span class="olpe-field-title">The table</span></a>
+      <ul class="olpe-stack"><li><a href="/one-line-per-each#olpe-n-32"><span class="olpe-tile-num">32</span><span class="olpe-tile-n">Amoeba Cloud</span><span class="olpe-tile-o">We are one cell ...</span></a></li><li><a href="/one-line-per-each#olpe-n-33"><span class="olpe-tile-num">33</span><span class="olpe-tile-n">Roy Witheredspoon</span><span class="olpe-tile-o">The spoon was fine when we got it ...</span></a></li><li><a href="/one-line-per-each#olpe-n-34"><span class="olpe-tile-num">34</span><span class="olpe-tile-n">Ezekiel Thundersoup</span><span class="olpe-tile-o">We give the weather at supper ...</span></a></li><li><a href="/one-line-per-each#olpe-n-35"><span class="olpe-tile-num">35</span><span class="olpe-tile-n">Rad Sensus</span><span class="olpe-tile-o">We took a vote on lunch ...</span></a></li></ul>
+    </div>
+    <div class="olpe-field">
+      <a class="olpe-field-head" href="/one-line-per-each#olpe-g-6"><span class="olpe-field-title">The house</span></a>
+      <ul class="olpe-stack"><li><a href="/one-line-per-each#olpe-n-36"><span class="olpe-tile-num">36</span><span class="olpe-tile-n">Camp Piller</span><span class="olpe-tile-o">We do have a house ...</span></a></li><li><a href="/one-line-per-each#olpe-n-37"><span class="olpe-tile-num">37</span><span class="olpe-tile-n">Worst Bidet</span><span class="olpe-tile-o">There was a parade for the household fixtures ...</span></a></li><li><a href="/one-line-per-each#olpe-n-38"><span class="olpe-tile-num">38</span><span class="olpe-tile-n">Céleste Theory</span><span class="olpe-tile-o">We have a theory about where the other sock goes ...</span></a></li></ul>
+    </div>
+    <div class="olpe-field">
+      <a class="olpe-field-head" href="/one-line-per-each#olpe-g-7"><span class="olpe-field-title">Other people</span></a>
+      <ul class="olpe-stack"><li><a href="/one-line-per-each#olpe-n-39"><span class="olpe-tile-num">39</span><span class="olpe-tile-n">Misery Libaux</span><span class="olpe-tile-o">Misery loves company ...</span></a></li><li><a href="/one-line-per-each#olpe-n-40"><span class="olpe-tile-num">40</span><span class="olpe-tile-n">Purr Hapzz</span><span class="olpe-tile-o">We said we would curl and sleep on it ...</span></a></li><li><a href="/one-line-per-each#olpe-n-41"><span class="olpe-tile-num">41</span><span class="olpe-tile-n">Backside Dia</span><span class="olpe-tile-o">Nobody knows our face ...</span></a></li><li><a href="/one-line-per-each#olpe-n-42"><span class="olpe-tile-num">42</span><span class="olpe-tile-n">Choke Liora</span><span class="olpe-tile-o">We choke ...</span></a></li></ul>
+    </div>
+    <div class="olpe-field">
+      <a class="olpe-field-head" href="/one-line-per-each#olpe-g-8"><span class="olpe-field-title">Two voices</span></a>
+      <ul class="olpe-stack"><li><a href="/one-line-per-each#olpe-n-43"><span class="olpe-tile-num">43</span><span class="olpe-tile-n">Pump Purple Stick Figure</span><span class="olpe-tile-o">All of our visitors will follow us with their Eyes today, so Ears, Nose, Tongue, Skin, be prepared.</span><span class="olpe-tile-2">Hope and Grace</span></a></li><li><a href="/one-line-per-each#olpe-n-44"><span class="olpe-tile-num">44</span><span class="olpe-tile-n">Secret Smile</span><span class="olpe-tile-o">When this art gets out there, we will never have to work another day in our life.</span><span class="olpe-tile-2">Prairie Mountain</span></a></li><li><a href="/one-line-per-each#olpe-n-45"><span class="olpe-tile-num">45</span><span class="olpe-tile-n">Inside Out</span><span class="olpe-tile-o">Steady the ground.</span><span class="olpe-tile-2">Faith Judge</span></a></li></ul>
+    </div>
+  </nav>
+  <div class="olpe-all">
+  <section class="olpe-group" id="olpe-g-1" aria-labelledby="olpe-gt-1">
+    <div class="olpe-group-head"><h2 class="olpe-group-title" id="olpe-gt-1">The body</h2><a class="olpe-up" href="/one-line-per-each#olpe-map">All the groups <span aria-hidden="true">&uarr;</span></a></div>
+    <div class="olpe-group-lines">
+<article class="olpe-one" id="olpe-n-1"><h3 class="olpe-who"><span class="olpe-num">1</span>Sa Horty Pim</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">They measure our height with Christmas wreaths ...</span> <span class="olpe-beat" style="--i:1">against a primed cedar post ...</span> <span class="olpe-beat" style="--i:2">every Eid al-Adha ...</span> <span class="olpe-beat" style="--i:3">no secret</span></p></article>
+<article class="olpe-one" id="olpe-n-2"><h3 class="olpe-who"><span class="olpe-num">2</span>Frosty Mane</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">The hair is always cold ...</span> <span class="olpe-beat" style="--i:1">nobody knows why ...</span> <span class="olpe-beat" style="--i:2">at picnics they set the potato salad on our head ...</span></p></article>
+<article class="olpe-one" id="olpe-n-3"><h3 class="olpe-who"><span class="olpe-num">3</span>Nimble Fluffhead</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We can get through any fence ...</span> <span class="olpe-beat" style="--i:1">the head gets there a day later ...</span> <span class="olpe-beat" style="--i:2">the head stops to look at things ...</span></p></article>
+<article class="olpe-one" id="olpe-n-4"><h3 class="olpe-who"><span class="olpe-num">4</span>Quick Feet</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">The feet came home last night ...</span> <span class="olpe-beat" style="--i:1">they would not say where they had been ...</span> <span class="olpe-beat" style="--i:2">there is sand in the bed ...</span></p></article>
+<article class="olpe-one" id="olpe-n-5"><h3 class="olpe-who"><span class="olpe-num">5</span>Tummy Walin</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We went on the silent retreat ...</span> <span class="olpe-beat" style="--i:1">the tummy gave a talk ...</span> <span class="olpe-beat" style="--i:2">forty minutes ...</span> <span class="olpe-beat" style="--i:3">there were questions after ...</span></p></article>
+<article class="olpe-one" id="olpe-n-6"><h3 class="olpe-who"><span class="olpe-num">6</span>Ell Whirring</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">The whirring is us ...</span> <span class="olpe-beat" style="--i:1">we went to the doctor about it ...</span> <span class="olpe-beat" style="--i:2">the doctor asked us to wait out in the car ...</span></p></article>
+<article class="olpe-one" id="olpe-n-7"><h3 class="olpe-who"><span class="olpe-num">7</span>Shoulder Hand</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We tried to clap at the school play ...</span> <span class="olpe-beat" style="--i:1">the hands could not reach each other ...</span> <span class="olpe-beat" style="--i:2">we just nodded real hard ...</span></p></article>
+<article class="olpe-one" id="olpe-n-8"><h3 class="olpe-who"><span class="olpe-num">8</span>Derrick Gif</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">A derrick is for heavy lifting ...</span> <span class="olpe-beat" style="--i:1">we threw our back out on a muffin ...</span> <span class="olpe-beat" style="--i:2">it was a big muffin ...</span></p></article>
+<article class="olpe-one" id="olpe-n-9"><h3 class="olpe-who"><span class="olpe-num">9</span>Berry Bones</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We bruise easy ...</span> <span class="olpe-beat" style="--i:1">it is the berry in the bones ...</span> <span class="olpe-beat" style="--i:2">we sat on a white couch once and bought a couch ...</span></p></article>
+<article class="olpe-one" id="olpe-n-10"><h3 class="olpe-who"><span class="olpe-num">10</span>Wound Privat</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">The wound is private ...</span> <span class="olpe-beat" style="--i:1">we will only say it was a rake ...</span> <span class="olpe-beat" style="--i:2">and that we stand through church now ...</span></p></article>
+    </div>
+  </section>
+  <section class="olpe-group" id="olpe-g-2" aria-labelledby="olpe-gt-2">
+    <div class="olpe-group-head"><h2 class="olpe-group-title" id="olpe-gt-2">The job</h2><a class="olpe-up" href="/one-line-per-each#olpe-map">All the groups <span aria-hidden="true">&uarr;</span></a></div>
+    <div class="olpe-group-lines">
+<article class="olpe-one" id="olpe-n-11"><h3 class="olpe-who"><span class="olpe-num">11</span>Parasol Gun</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">They gave us the gun for the door job ...</span> <span class="olpe-beat" style="--i:1">it opens up into a parasol ...</span> <span class="olpe-beat" style="--i:2">nobody is scared but nobody is sunburned ...</span></p></article>
+<article class="olpe-one" id="olpe-n-12"><h3 class="olpe-who"><span class="olpe-num">12</span>Goon Ox’Brien</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">It got too cold to be scary outside ...</span> <span class="olpe-beat" style="--i:1">we went in ...</span> <span class="olpe-beat" style="--i:2">now we are just a big person standing in a kitchen ...</span></p></article>
+<article class="olpe-one" id="olpe-n-13"><h3 class="olpe-who"><span class="olpe-num">13</span>Troll Tearz</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We are supposed to scare the goats ...</span> <span class="olpe-beat" style="--i:1">the goats said something about our weight ...</span> <span class="olpe-beat" style="--i:2">we cried till supper ...</span></p></article>
+<article class="olpe-one" id="olpe-n-14"><h3 class="olpe-who"><span class="olpe-num">14</span>Cow Wall</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">They needed a fence ...</span> <span class="olpe-beat" style="--i:1">all they had was us ...</span> <span class="olpe-beat" style="--i:2">we stand very crooked ...</span> <span class="olpe-beat" style="--i:3">the moo's booing gives it away ...</span></p></article>
+<article class="olpe-one" id="olpe-n-15"><h3 class="olpe-who"><span class="olpe-num">15</span>Finch Coats</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We whistle while we sew ...</span> <span class="olpe-beat" style="--i:1">the finches correct the whistling ...</span> <span class="olpe-beat" style="--i:2">the finches do not pay and they have notes ...</span></p></article>
+<article class="olpe-one" id="olpe-n-16"><h3 class="olpe-who"><span class="olpe-num">16</span>Sod Hopper</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We were told to work the soil ...</span> <span class="olpe-beat" style="--i:1">we asked the soil what it needed ...</span> <span class="olpe-beat" style="--i:2">the soil has not gotten back to us ...</span></p></article>
+<article class="olpe-one" id="olpe-n-17"><h3 class="olpe-who"><span class="olpe-num">17</span>Emmett Fire(d)</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We still go in every morning ...</span> <span class="olpe-beat" style="--i:1">nobody has said anything ...</span> <span class="olpe-beat" style="--i:2">we bring our own chair ...</span></p></article>
+<article class="olpe-one" id="olpe-n-18"><h3 class="olpe-who"><span class="olpe-num">18</span>What Wendall Doing</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">Still nothing ...</span> <span class="olpe-beat" style="--i:1">start making a sandwich ...</span> <span class="olpe-beat" style="--i:2">the brainstorming is going a lot better now</span></p></article>
+    </div>
+  </section>
+  <section class="olpe-group" id="olpe-g-3" aria-labelledby="olpe-gt-3">
+    <div class="olpe-group-head"><h2 class="olpe-group-title" id="olpe-gt-3">The name</h2><a class="olpe-up" href="/one-line-per-each#olpe-map">All the groups <span aria-hidden="true">&uarr;</span></a></div>
+    <div class="olpe-group-lines">
+<article class="olpe-one" id="olpe-n-19"><h3 class="olpe-who"><span class="olpe-num">19</span>Boogy Kess Jee Jee</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">The name takes so long to say ...</span> <span class="olpe-beat" style="--i:1">by the time they finish calling us in for supper ...</span> <span class="olpe-beat" style="--i:2">it is breakfast ...</span></p></article>
+<article class="olpe-one" id="olpe-n-20"><h3 class="olpe-who"><span class="olpe-num">20</span>Storm'Song Wah!</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We tried whispering the name at the library ...</span> <span class="olpe-beat" style="--i:1">the books came off the shelves ...</span> <span class="olpe-beat" style="--i:2">we are allowed back in the spring ...</span></p></article>
+<article class="olpe-one" id="olpe-n-21"><h3 class="olpe-who"><span class="olpe-num">21</span>Mister Blue’Grade</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We polish the apostrophe on Sundays ...</span> <span class="olpe-beat" style="--i:1">company is not allowed to touch it ...</span> <span class="olpe-beat" style="--i:2">there has not been company ...</span></p></article>
+<article class="olpe-one" id="olpe-n-22"><h3 class="olpe-who"><span class="olpe-num">22</span>Doen Chano</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">They ask if we are done ...</span> <span class="olpe-beat" style="--i:1">we are Doen ...</span> <span class="olpe-beat" style="--i:2">mostly we are just tired ...</span></p></article>
+<article class="olpe-one" id="olpe-n-23"><h3 class="olpe-who"><span class="olpe-num">23</span>Tobias Fold</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We fold ...</span> <span class="olpe-beat" style="--i:1">laundry ...</span> <span class="olpe-beat" style="--i:2">lawn chairs ...</span> <span class="olpe-beat" style="--i:3">the minute anybody raises a voice ...</span></p></article>
+<article class="olpe-one" id="olpe-n-24"><h3 class="olpe-who"><span class="olpe-num">24</span>Coo Hey Tellus</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We coo ...</span> <span class="olpe-beat" style="--i:1">then we say hey ...</span> <span class="olpe-beat" style="--i:2">nobody tells us anything ...</span></p></article>
+<article class="olpe-one" id="olpe-n-25"><h3 class="olpe-who"><span class="olpe-num">25</span>Seraphina Everdim</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">Every room we walk into gets a little darker ...</span> <span class="olpe-beat" style="--i:1">nobody says anything ...</span> <span class="olpe-beat" style="--i:2">they all just go find a lamp ...</span></p></article>
+    </div>
+  </section>
+  <section class="olpe-group" id="olpe-g-4" aria-labelledby="olpe-gt-4">
+    <div class="olpe-group-head"><h2 class="olpe-group-title" id="olpe-gt-4">The family</h2><a class="olpe-up" href="/one-line-per-each#olpe-map">All the groups <span aria-hidden="true">&uarr;</span></a></div>
+    <div class="olpe-group-lines">
+<article class="olpe-one" id="olpe-n-26"><h3 class="olpe-who"><span class="olpe-num">26</span>Reginald Regina</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">Grandfather left us the mustache comb ...</span> <span class="olpe-beat" style="--i:1">Grandmother left us the mustache ...</span></p></article>
+<article class="olpe-one" id="olpe-n-27"><h3 class="olpe-who"><span class="olpe-num">27</span>Watery Manure</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">Grandpa’s manure won ribbons ...</span> <span class="olpe-beat" style="--i:1">ours runs ...</span> <span class="olpe-beat" style="--i:2">the tomatoes are polite about it ...</span></p></article>
+<article class="olpe-one" id="olpe-n-28"><h3 class="olpe-who"><span class="olpe-num">28</span>Mr. Blue Grade</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We got a blue grade in school once ...</span> <span class="olpe-beat" style="--i:1">nobody knew what it meant ...</span> <span class="olpe-beat" style="--i:2">our mother put it on the icebox just in case ...</span></p></article>
+<article class="olpe-one" id="olpe-n-29"><h3 class="olpe-who"><span class="olpe-num">29</span>Basil Alpha'Bet</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We bet the house we could say the alphabet ...</span> <span class="olpe-beat" style="--i:1">we live with our sister now ...</span> <span class="olpe-beat" style="--i:2">it was the part after P ...</span></p></article>
+<article class="olpe-one" id="olpe-n-30"><h3 class="olpe-who"><span class="olpe-num">30</span>Blind Spot</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We are in every family picture ...</span> <span class="olpe-beat" style="--i:1">right behind the tall uncle ...</span> <span class="olpe-beat" style="--i:2">that is our elbow ...</span></p></article>
+<article class="olpe-one" id="olpe-n-31"><h3 class="olpe-who"><span class="olpe-num">31</span>Flavio Taterworth</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We had the family portrait done ...</span> <span class="olpe-beat" style="--i:1">it is us and the four potatoes ...</span> <span class="olpe-beat" style="--i:2">one of them blinked ...</span></p></article>
+    </div>
+  </section>
+  <section class="olpe-group" id="olpe-g-5" aria-labelledby="olpe-gt-5">
+    <div class="olpe-group-head"><h2 class="olpe-group-title" id="olpe-gt-5">The table</h2><a class="olpe-up" href="/one-line-per-each#olpe-map">All the groups <span aria-hidden="true">&uarr;</span></a></div>
+    <div class="olpe-group-lines">
+<article class="olpe-one" id="olpe-n-32"><h3 class="olpe-who"><span class="olpe-num">32</span>Amoeba Cloud</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We are one cell ...</span> <span class="olpe-beat" style="--i:1">they still sat us at the good table ...</span> <span class="olpe-beat" style="--i:2">we used the wrong fork with our whole body ...</span></p></article>
+<article class="olpe-one" id="olpe-n-33"><h3 class="olpe-who"><span class="olpe-num">33</span>Roy Witheredspoon</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">The spoon was fine when we got it ...</span> <span class="olpe-beat" style="--i:1">we do not know what we did ...</span> <span class="olpe-beat" style="--i:2">the soup goes right back in the bowl ...</span></p></article>
+<article class="olpe-one" id="olpe-n-34"><h3 class="olpe-who"><span class="olpe-num">34</span>Ezekiel Thundersoup</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We give the weather at supper ...</span> <span class="olpe-beat" style="--i:1">it is always soup ...</span> <span class="olpe-beat" style="--i:2">sometimes with a low rumble ...</span> <span class="olpe-beat" style="--i:3">the rumble is us ...</span></p></article>
+<article class="olpe-one" id="olpe-n-35"><h3 class="olpe-who"><span class="olpe-num">35</span>Rad Sensus</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We took a vote on lunch ...</span> <span class="olpe-beat" style="--i:1">it was only us voting and we lost</span></p></article>
+    </div>
+  </section>
+  <section class="olpe-group" id="olpe-g-6" aria-labelledby="olpe-gt-6">
+    <div class="olpe-group-head"><h2 class="olpe-group-title" id="olpe-gt-6">The house</h2><a class="olpe-up" href="/one-line-per-each#olpe-map">All the groups <span aria-hidden="true">&uarr;</span></a></div>
+    <div class="olpe-group-lines">
+<article class="olpe-one" id="olpe-n-36"><h3 class="olpe-who"><span class="olpe-num">36</span>Camp Piller</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We do have a house ...</span> <span class="olpe-beat" style="--i:1">it is right there ...</span> <span class="olpe-beat" style="--i:2">we wave at it from the sleeping bag ...</span></p></article>
+<article class="olpe-one" id="olpe-n-37"><h3 class="olpe-who"><span class="olpe-num">37</span>Worst Bidet</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">There was a parade for the household fixtures ...</span> <span class="olpe-beat" style="--i:1">we were put at the very back ...</span> <span class="olpe-beat" style="--i:2">behind the plunger ...</span></p></article>
+<article class="olpe-one" id="olpe-n-38"><h3 class="olpe-who"><span class="olpe-num">38</span>Céleste Theory</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We have a theory about where the other sock goes ...</span> <span class="olpe-beat" style="--i:1">we have had it forty years ...</span> <span class="olpe-beat" style="--i:2">the sock has not come forward ...</span></p></article>
+    </div>
+  </section>
+  <section class="olpe-group" id="olpe-g-7" aria-labelledby="olpe-gt-7">
+    <div class="olpe-group-head"><h2 class="olpe-group-title" id="olpe-gt-7">Other people</h2><a class="olpe-up" href="/one-line-per-each#olpe-map">All the groups <span aria-hidden="true">&uarr;</span></a></div>
+    <div class="olpe-group-lines">
+<article class="olpe-one" id="olpe-n-39"><h3 class="olpe-who"><span class="olpe-num">39</span>Misery Libaux</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">Misery loves company ...</span> <span class="olpe-beat" style="--i:1">we put out chairs and a cheese plate ...</span> <span class="olpe-beat" style="--i:2">company called and said maybe next week ...</span></p></article>
+<article class="olpe-one" id="olpe-n-40"><h3 class="olpe-who"><span class="olpe-num">40</span>Purr Hapzz</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We said we would curl and sleep on it ...</span> <span class="olpe-beat" style="--i:1">we're still "glowing emerald green" and on it</span></p></article>
+<article class="olpe-one" id="olpe-n-41"><h3 class="olpe-who"><span class="olpe-num">41</span>Backside Dia</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">Nobody knows our face ...</span> <span class="olpe-beat" style="--i:1">we are always the one leaving ...</span> <span class="olpe-beat" style="--i:2">people wave at the back of us and say there goes Dia ...</span></p></article>
+<article class="olpe-one" id="olpe-n-42"><h3 class="olpe-who"><span class="olpe-num">42</span>Choke Liora</h3><p class="olpe-line"><span class="olpe-beat" style="--i:0">We choke ...</span> <span class="olpe-beat" style="--i:1">not on food ...</span> <span class="olpe-beat" style="--i:2">on the one line we had in the school play ...</span> <span class="olpe-beat" style="--i:3">the line was hello ...</span></p></article>
+    </div>
+  </section>
+  <section class="olpe-group" id="olpe-g-8" aria-labelledby="olpe-gt-8">
+    <div class="olpe-group-head"><h2 class="olpe-group-title" id="olpe-gt-8">Two voices</h2><a class="olpe-up" href="/one-line-per-each#olpe-map">All the groups <span aria-hidden="true">&uarr;</span></a></div>
+    <div class="olpe-group-lines">
+<article class="olpe-one" id="olpe-n-43"><h3 class="olpe-who"><span class="olpe-num">43</span>Pump Purple Stick Figure</h3><p class="olpe-line">All of our visitors will follow us with their Eyes today, so Ears, Nose, Tongue, Skin, be prepared.</p><div class="olpe-answer"><h3 class="olpe-who olpe-second">Hope and Grace</h3><p class="olpe-line">Why did you leave Wings out of the game?</p></div></article>
+<article class="olpe-one" id="olpe-n-44"><h3 class="olpe-who"><span class="olpe-num">44</span>Secret Smile</h3><p class="olpe-line">When this art gets out there, we will never have to work another day in our life.</p><div class="olpe-answer"><h3 class="olpe-who olpe-second">Prairie Mountain</h3><p class="olpe-line">But isn't it the work itself that provides joy and groundedness?</p></div></article>
+<article class="olpe-one" id="olpe-n-45"><h3 class="olpe-who"><span class="olpe-num">45</span>Inside Out</h3><p class="olpe-line">Steady the ground.</p><div class="olpe-answer"><h3 class="olpe-who olpe-second">Faith Judge</h3><p class="olpe-line">Did you mean study the ground?</p></div></article>
+    </div>
+  </section>
+  </div>
+</div>
+</section>
+
+</main>
+<footer class="pp-foot"><section class="pp-foot-band pp-weekly" aria-labelledby="pp-weekly-h"><h2 class="pp-weekly-h" id="pp-weekly-h">One line a week&nbsp;...</h2><p class="pp-weekly-sample">A gull clacked its beak twice and pretended to have said something.</p><a class="pp-weekly-from" href="/words/2025-variety/chapter-five-the-bitter-coast/">From Chapter Five: The Bitter Coast <span class="arr" aria-hidden="true">&rarr;</span></a><p class="pp-weekly-line">Leave your address and one line from the writings arrives each week. Nothing else is sent, and you can stop any time.</p><div class="pp-weekly-turn"><form class="pp-weekly-form" action="https://app.kit.com/forms/10271261/subscriptions" method="post" novalidate><label class="pp-weekly-vh" for="pp-weekly-box">Your email address</label><input class="pp-weekly-box" id="pp-weekly-box" type="email" name="email_address" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="Your email address" aria-describedby="pp-weekly-note"><button class="pp-weekly-send" type="submit">Send me one</button></form><p class="pp-weekly-note" id="pp-weekly-note" role="alert"></p></div></section><nav class="pp-foot-band pp-foot-words" aria-label="Main, again"><a href="/writings">Read</a><a href="/look">Look</a><a href="/listen">Listen</a><a href="/walks">Tour</a><button type="button" data-find-open aria-haspopup="dialog">Find</button></nav><nav class="pp-foot-band pp-foot-rooms" aria-label="Side rooms"><span class="pp-foot-lead">Side rooms&nbsp;...</span><a href="/worst-braque">Worst Braque</a><a href="/decent-best-of">Decent Best Of</a><a href="/tongue-fill">Tongue Fill</a><a href="/hollow-cheek">Hollow Cheek</a><a href="/shelter-of-tomorrows-pathetic-overconfidence">Shelter of Tomorrow&rsquo;s Pathetic Overconfidence</a><a href="/after-dark">After Dark ...</a></nav><nav class="pp-foot-band pp-foot-plain" aria-label="About Paraploo"><a href="/welcome">Welcome</a><a href="/bienvenue" lang="fr" hreflang="fr">Français</a><a href="/about">About</a><a href="/faq">Questions</a><a href="/the-book">The Book</a><a href="/every-room">Every room</a><span class="pp-push"><a href="mailto:hello@paraploo.com">hello@paraploo.com</a><span>Twin Cities, Minnesota</span></span></nav><div class="pp-foot-band pp-foot-last"><span class="pp-ring"><span class="pp-ring-lead">Neighbor sites&nbsp;...</span><a class="pp-ring-icon" href="https://webring.xxiivv.com/#paraploo" target="_blank" rel="noopener" title="A ring of hand-made websites." aria-label="XXIIVV webring, opens in a new tab"><svg viewBox="0 0 300 300" width="28" height="28" focusable="false" aria-hidden="true"><path d="M201.962 210a60 60 0 10-103.924-60l-50 86.603M98.038 210a60 60 0 10103.924-60l-50-86.603M150 120a60 60 0 100 120h100"/></svg></a><span class="pp-ring-set"><a href="https://hotlinewebring.club/paraploo/previous" target="_blank" rel="noopener" title="A ring of hand-made websites. This goes to the one before." aria-label="Previous site in the Hotline Webring, opens in a new tab">&larr;</a>&nbsp;<span>Hotline Webring</span>&nbsp;<a href="https://hotlinewebring.club/paraploo/next" target="_blank" rel="noopener" title="A ring of hand-made websites. This goes to the next one." aria-label="Next site in the Hotline Webring, opens in a new tab">&rarr;</a></span><span class="pp-ring-set"><a href="https://xn--sr8hvo.ws/previous" target="_blank" rel="noopener" title="A ring of hand-made websites. This goes to the one before." aria-label="Previous site in the IndieWeb Webring, opens in a new tab">&larr;</a>&nbsp;<a href="https://xn--sr8hvo.ws/" target="_blank" rel="noopener" title="A ring of hand-made websites." aria-label="IndieWeb Webring, opens in a new tab">IndieWeb Webring</a>&nbsp;<a href="https://xn--sr8hvo.ws/next" target="_blank" rel="noopener" title="A ring of hand-made websites. This goes to the next one." aria-label="Next site in the IndieWeb Webring, opens in a new tab">&rarr;</a></span><span class="pp-ring-set"><a href="https://literring.neocities.org/?action=previous" target="_blank" rel="noopener" title="A ring of hand-made websites. This goes to the one before." aria-label="Previous site in the LiterRing, opens in a new tab">&larr;</a>&nbsp;<a href="https://literring.neocities.org/" target="_blank" rel="noopener" title="A ring of hand-made websites." aria-label="LiterRing, opens in a new tab">LiterRing</a>&nbsp;<a href="https://literring.neocities.org/?action=next" target="_blank" rel="noopener" title="A ring of hand-made websites. This goes to the next one." aria-label="Next site in the LiterRing, opens in a new tab">&rarr;</a></span></span><span><a href="/privacy">Your privacy</a>&nbsp;&middot;&nbsp;<a href="/legal-notice">Legal notice</a></span><span class="pp-push">&copy; 2026 Paraploo.</span></div></footer>
+<script src="/rooms.js" defer></script>
+</body>
+</html>
