@@ -28,7 +28,7 @@
   }
   function seen() { try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
   function mark() { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} }
-  function isHome() { var p = location.pathname; return p === '/' || p === '/' || p === ''; }
+  function isHome() { var p = location.pathname; return p === '/home' || p === '/home/' || p === '/home.html'; }
 
   var CSS =
     '.pp-door{position:fixed;inset:0;z-index:2147483000;pointer-events:none;}' +
