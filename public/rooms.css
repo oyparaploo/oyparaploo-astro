@@ -1087,6 +1087,22 @@ html[data-theme="dark"] { --pic-mat: #221a14; --pic-mat-on: #2c2119; --col-seat:
 .yr-foot-back:hover span { transform: translateX(-5px); }
 @media (max-width: 640px) { .yr { padding-top: 24px; } .yr-foot { margin-top: 48px; padding-bottom: 48px; } }
 
+/* ==========================================================================
+   The Read page (SITE-ORDER\READ-PAGE-BUILD, December 23, 2026; Reach: "yes" on HTML DOCS\PREVIEWS\READ-SMALLER-WORD-WHOLE-2026-12-23):
+   the big word at 75 percent of its size, more room above it, and in Dark a darker brown, softer lettering and no hairline
+   along the top of the brown. The Read page only (body.pp-read); Look, Listen and every other page are as they were.
+   ========================================================================== */
+.pp-read .lob-band h1 { font-size: clamp(63px, 9.75vw, 126px); }
+@media (min-width: 900px) { .pp-read .lob-band { padding-top: 84px; } }
+html[data-theme="dark"] body.pp-read { --ink: #a89f90; --ink-title: initial; --ink-soft: #958c7d; --ink-faint: #8a8173; color: var(--ink); }
+html[data-theme="dark"] .pp-read .lob-band { background: #211817; }
+html[data-theme="dark"] .pp-read .pp-head:not(.has-panel), html[data-theme="dark"] .pp-read .pp-line { border-bottom-color: transparent; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) body.pp-read { --ink: #a89f90; --ink-title: initial; --ink-soft: #958c7d; --ink-faint: #8a8173; color: var(--ink); }
+  html:not([data-theme="light"]) .pp-read .lob-band { background: #211817; }
+  html:not([data-theme="light"]) .pp-read .pp-head:not(.has-panel), html:not([data-theme="light"]) .pp-read .pp-line { border-bottom-color: transparent; }
+}
+
 /* harmony 11: on phones these links are 44 pixels tall to the finger, with a little room between; nothing changes on a computer */
 @media (max-width: 600px) {
   .er-list a { display: inline-flex; align-items: center; min-height: 44px; } .er-list li { margin-bottom: 4px; }
