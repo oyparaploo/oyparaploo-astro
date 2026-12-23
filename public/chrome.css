@@ -860,6 +860,11 @@ html:root:root body .theme-choice[data-active="true"]:active { background: trans
   html:root:root body .theme-strip .theme-date-full { display: none; }
   html:root:root body .theme-strip .theme-date-short { display: inline; }
 }
+/* Phones (Reach, December 23, 2026; SITE-ORDER\PHONE-DATE-BUILD): no date beside Light and Dark, where it broke onto two lines.
+   The home page and the Index, which carry home-always-dark and do not show those two buttons, keep it. */
+@media (max-width: 700px) {
+  html:root:root:not(:has(#home-always-dark)) body .theme-strip .theme-date-short { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   html:root:root body .theme-choice { transition: none; }
 }
