@@ -65,7 +65,6 @@
 <meta property="og:url" content="https://paraploo.com/site-index">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/hung-electric.css">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500&display=swap" rel="stylesheet">
 <style>
 .pp-catalog #pp-main{background:#0a0c0f;color:#b9b5ab}
 .ct{max-width:1000px;margin:0 auto;padding:96px 24px 96px;font-family:Inter,system-ui,sans-serif;color:#b9b5ab}
@@ -157,53 +156,93 @@
 /* Rules and details against the grain (Reach, December 20, 2026: "we're losing the rule lines", "maybe the category words need
    to stand out a little bit more", then "confirm"): lines between rows 22 percent (was 12), lines under the letters and between
    shelves 45 (was 35); the details in small capitals the lighter cream #ddd8cc; strip heights whole pixels, 42 and 64. */
-/* The film tint, in place of the amber wash (Reach, December 20, 2026: "confirm"), after Werwulf. The page is black and white,
-   leaning blue-black in the dark (#0a0c0f) and cream in the light (words #b9b5ab, as light as before; the name that rises
-   #ddd8cc). Over it soft, uneven patches of the film's own colours drift into one another: a muddy yellow, a slate blue, a
-   grey-green, a warmer grey; some stretches nearly bare, others clearly washed, at the strongest about half the amber's colour
-   strength. It takes the colour only, never the lightness (blend: colour), so every word stays as easy to read as without it
-   (Reach: "Above all, make sure all the content on the index is easy for the visitor to read"). A fine, still grain of nearly
-   see-through specks lies over the whole page: the dirt of the print on the ground, about two hundredths of lightness on the
-   words. Both scroll with the page; the site's top bar and the pinned row each carry their own still patch. Tiles:
-   wash/make-film-tint.py. The Index no longer shares the home page's warm grey. */
-html[data-theme="dark"]{--ink:#b9b5ab;--ink-soft:#a5a29a;--ink-faint:#96938c;--accent:#ddd8cc;--ground:#0a0c0f}
-html{position:relative;background:#0a0c0f}
-.ct-wash{position:absolute;left:0;top:0;right:0;bottom:0;z-index:30;pointer-events:none;mix-blend-mode:color;background-image:var(--ct-wash);background-repeat:repeat;background-size:1600px 2000px}
-.ct-wash-in{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;mix-blend-mode:color;background-image:var(--ct-wash);background-size:1600px 2000px;background-position:0 0}
-.ct-grain,.ct-grain-in{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;background-image:var(--ct-grain);background-repeat:repeat;background-size:256px 256px}
-.ct-grain{z-index:31}
-/* The rule line under the site's top bar (Reach, December 20, 2026: "not rough but also not smooth, and go from a burnt orange
-   on the right to a black and white gradient", then "confirm"): in place of the bar's plain grey line, on the Index only. A dusty
-   burnt orange (#94583a) at the right edge fading evenly to a neutral grey at the left; 2 pixels tall, wavering a little in
-   strength like ink on a print, clean edges. It rides with the bar, above the tint, so its colour stays its own. Tile:
-   wash/make-head-rule.py. */
-.pp-head{border-bottom-color:transparent}
-/* Then (Reach, December 20, 2026: the orange to begin under the word Read, "a less obvious look", then "confirm"): grey (#585858)
-   from the left edge to the start of Read, measured on every screen width, then warming evenly to a drained rust-grey (#76594b,
-   as light as the grey) at the right edge; the waver at half strength (wash/head-rule-waver.png). */
-.ct-head-rule{position:absolute;left:0;right:0;bottom:-1px;height:2px;z-index:2;pointer-events:none;background-image:var(--ct-head-waver),linear-gradient(to right,#585858 0,#585858 var(--ct-read,40%),#76594b 100%);background-size:100% 2px,100% 2px;background-repeat:no-repeat}
-@media (max-width:640px){.ct-wash,.ct-wash-in{background-size:800px 1000px}}
-/* Burnt orange patches (Reach, December 20, 2026: "patches of more obvious burnt orange? Not very many, but here and there",
-   "No stronger than the burnt orange that's in the rule line", then "confirm"): about one every three screens down the page,
-   in fixed places moving between left, middle and right without a pattern, the same on every visit; soft, uneven, no edge; at
-   the centre exactly the rule line's rust (#76594b), fading to nothing; colour only, never lightness (blend: colour), so words
-   stay as light and as easy to read. They scroll with the page, under the top bar and the pinned row, under the grain. */
-.ct-ember{position:absolute;left:0;top:0;right:0;bottom:0;z-index:30;pointer-events:none;mix-blend-mode:color;overflow:hidden}
-.ct-ember i{position:absolute;display:block}
-/* Then (Reach, December 20, 2026: "Maybe the type shouldn't be very affected", "Only a teeny bit", then "confirm"): the warmth
-   moves to the ground. The same patches lie behind the words, lines and strips (z-index -1, the page's own ground carried by
-   the html alone), in plain rust at a fifth (opacity .2), so the near-black warms a fifth of the way to #76594b at a patch's
-   centre; over the type only a trace stays, the colour layer at opacity .1 (a fifth of the half strength before). */
-body.pp-catalog,body.pp-catalog .pp-room-main{background:transparent}
-.ct-ember-ground{position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;overflow:hidden}
-.ct-ember-ground i{position:absolute;display:block;opacity:.2}
-.ct-ember i{opacity:.1}
+</style>
+<style>
+/* The Index as Reach approved it ("That looks magnificent now", then "lock it", INDEX-AND-TOPS-BUILD, December 23, 2026).
+   It stands after the page's older rules in page.py and wins over them. */
+/* The Index in the family's own clothes: the site's ground, inks and headline face, the full width of the page, Light and Dark */
+html, .pp-catalog #pp-main { background: var(--ground); }
+body.pp-catalog, body.pp-catalog .pp-room-main { background: var(--ground); }
+.ct { max-width: none; padding: 0 var(--pp-edge) 96px; color: var(--ink); }
+.ct a, .ct-pin a, .ct-pin button, .ct-pin-abc a, .ct-pin-list a, .ct-pin-grid a, .ct-pin-grid span { color: var(--ink); }
+.ct-shelf { padding: 96px 0; }
+#writings { padding-top: 64px; }
+#writings { margin-top: 0; }
+#writings::before, #writings .ct-rib { display: none; }
+.ct-shelf + .ct-shelf::before { background: var(--line); }
+.ct-rib { background-color: var(--ground); }
+.ct-h { font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: clamp(36px, 5.2vw, 68px); line-height: 1.05; color: var(--ink-title, var(--ink)); margin-bottom: 28px; }
+.ct-h2 { font-size: clamp(28px, 2.9vw, 40px); }
+.ct-abc a, .ct-abc span { font-size: 18px; font-weight: 500; min-width: 34px; text-align: left; }
+.ct-letter { font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 500; letter-spacing: normal; line-height: 1.35; margin: 40px 0 0; padding: 18px 0 0; border-bottom: 0; border-top: 1px solid var(--line); color: var(--ink); }
+.ct-rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; padding-top: 6px; }
+.ct-rows a { display: block; padding: 11px 0; border-bottom: 0; }
+.ct-t { display: block; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 22px; line-height: 1.2; color: var(--ink-title, var(--ink)); text-wrap: balance; overflow-wrap: anywhere; }
+.ct-s { display: block; margin: 5px 0 0; font-size: 16px; font-weight: 500; letter-spacing: normal; text-transform: none; line-height: 1.4; white-space: normal; text-align: left; color: var(--ink-soft); }
+.ct-top, .ct-top a { font-size: 18px; }
+.ct-next { border-top-color: var(--line); }
+.ct-pin { background: var(--ground); border-bottom-color: var(--line); color: var(--ink); }
+.ct-pin-in, .ct-pin-list, .ct-pin-grid { max-width: none; padding-left: var(--pp-edge); padding-right: var(--pp-edge); }
+.ct-pin-list a { letter-spacing: normal; }
+.ct-pin-arrow { color: var(--ink); }
+@media (max-width: 1000px) { .ct-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .ct { padding: 0 var(--pp-edge) 72px; } .ct-shelf { padding: 48px 0 118px; } .ct-rows { grid-template-columns: minmax(0, 1fr); } .ct-rows a { padding: 12px 0; } .ct-t { font-size: 20px; } .ct-s { font-size: 16px; } }
+/* The Index opens as an open menu does (Reach, December 23, 2026): the word, the arrow and its line in the first row, the seven kinds of work
+   in the second, a hairline under each. Sizes, spaces and the arrow are the menu's own (menu-line.css). */
+.ix-top { padding: 20px var(--pp-edge) 0; background: var(--ground); }
+.ix-one { display: flex; align-items: baseline; gap: 17px; padding: 0 0 16px; border-bottom: 1px solid var(--pp-line); }
+.ix-one h1 { display: flex; flex: none; align-items: baseline; width: 281px; margin: 0; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 44px; line-height: 1.05; color: var(--ink-title, var(--ink)); white-space: nowrap; }
+.ix-arr { position: relative; flex: none; align-self: stretch; width: 56px; margin-left: auto; }
+.ix-arr::before { content: ""; position: absolute; left: 0; top: 30px; width: 100%; height: 2px; background: currentColor; }
+.ix-arr::after { content: ""; position: absolute; right: 1px; top: 26px; width: 8px; height: 8px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
+.ix-line { margin: 0; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: clamp(20px, 1.68vw, 24px); line-height: 1.2; color: var(--ink); }
+.pp-catalog .ix-top .ct-jump { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; margin: 0; padding: 18px 0 16px; border: 0; border-bottom: 1px solid var(--pp-line); }
+.pp-catalog .ix-top .ct-jump a { font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: 22px; line-height: 1.18; color: var(--ink-title, var(--ink)); text-decoration: none; }
+.pp-catalog .ix-top .ct-jump a:is(:hover, :focus-visible) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+html body.pp-catalog .pp-head:not(.none):not(.none) { border-bottom-color: var(--pp-line); }
+.pp-catalog .pp-line { display: none; }
+.ix-arr { animation: ix-over 0.9s cubic-bezier(0.45, 0, 0.2, 1) 0.35s backwards; }
+.ix-line { animation: ix-in 0.5s ease-out 0.9s backwards; }
+@keyframes ix-over { from { transform: translateX(var(--go)); } to { transform: none; } }
+@keyframes ix-in { from { opacity: 0; } to { opacity: 1; } }
+.ix-one { --go: -84px; }
+@media (prefers-reduced-motion: reduce) { .ix-arr, .ix-line { animation: none; } }
+html.pp-still :is(.ix-arr, .ix-line) { animation: none; }
+@media (max-width: 899px) { .ix-one { display: block; } .ix-one h1 { width: auto; justify-content: flex-start; gap: 17px; } .ix-arr { margin-left: 0; animation: none; } .ix-line { margin-top: 10px; } .pp-catalog .ix-top .ct-jump { display: grid; grid-template-columns: repeat(2, max-content); justify-content: start; gap: 4px 48px; } .pp-catalog .ix-top .ct-jump a { padding: 8px 0; } }
+/* The Index's own writing, whole, under the two top rows: one block, broken only at its two pauses (Reach, December 23, 2026) */
+.ix-piece { padding: 34px 24px 60px; --say: var(--ink-faint); --whole: var(--ink); }
+.ix-piece h2 { margin: 0 0 14px; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: clamp(32px, 3.2vw, 60px); line-height: 1.1; color: var(--whole); }
+.ix-piece b { font-weight: inherit; color: var(--whole); }
+.ix-piece p { margin: 0; font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: clamp(22px, 1.95vw, 38px); line-height: 1.32; color: var(--say); text-wrap: pretty; }
+.ix-piece p + p { margin-top: .5em; }
+.ix-piece .p { white-space: nowrap; }
+@media (max-width: 899px) { .ix-piece { padding: 26px 16px 36px; } .ix-piece p { font-size: 21px; } }
+html[data-theme="dark"] .ix-piece b { color: #bfb5a4; }
+/* The pinned row, plainer to a stranger (Reach, December 23, 2026: "Does it need to be a little more obvious that top is there", and "somebody might not
+   know that the full seven categories appear when you click on that word with the triangle"). "Top" is a button like Light, Dark and No motion.
+   From 900 pixels up the seven names always show, the letters under them, and nothing has to be opened. Below that the name is a button too. */
+.ct-pin .ct-pin-top, .ct-pin #ct-pin-shelf, .ct-pin #ct-pin-one { position: relative; box-sizing: border-box; height: 32px; border: 1px solid var(--ink); border-radius: 5px; padding: 0 12px; font: 600 16px/1 Inter, system-ui, sans-serif; letter-spacing: normal; color: var(--ink); background: transparent; text-decoration: none; white-space: nowrap; }
+.ct-pin .ct-pin-top { position: absolute; top: 6px; right: var(--pp-edge); display: inline-flex; align-items: center; }
+.ct-pin .ct-pin-top::after, .ct-pin #ct-pin-shelf::after, .ct-pin #ct-pin-one::after { content: ""; position: absolute; inset: -7px -4px; }
+@media (hover: hover) { .ct-pin .ct-pin-top:hover, .ct-pin #ct-pin-shelf:hover { background: var(--ink); color: var(--ground); } }
+.ct-pin .ct-pin-in { padding-right: calc(var(--pp-edge) + 96px); }
+.ct-pin #ct-pin-one .ct-pin-arrow { width: 24px; height: 30px; }
+@media (min-width: 900px) {
+  .ct-pin.on { display: flex; flex-direction: column; }
+  .ct-pin #ct-pin-shelf { display: none; }
+  .ct-pin .ct-pin-list { order: 0; display: flex; flex-wrap: nowrap; gap: 0 32px; margin: 0; padding-top: 0; padding-bottom: 0; }
+  .ct-pin .ct-pin-list a { padding: 0; line-height: 44px; font-size: 18px; font-weight: 500; }
+  .ct-pin .ct-pin-in { order: 1; align-self: stretch; margin: 0; box-sizing: border-box; height: 36px; padding-right: var(--pp-edge); }
+  .ct-pin:not(.has-az) .ct-pin-in { display: none; }
+  .ct-pin .ct-pin-abc { margin-left: 0; }
+  .ct-pin .ct-pin-abc a { height: 34px; justify-content: flex-start; min-width: 30px; font-size: 16px; font-weight: 500; }
+}
 </style>
 </head>
 <body class="pp-room pp-catalog">
 <a class="pp-skip" href="#pp-main">Skip to the page</a>
 <div class="theme-strip"><span class="theme-date"><span class="sun-moon" aria-hidden="true"><svg class="sm-sun" viewBox="0 0 24 24" width="22" height="22" focusable="false" stroke-width="1.2"><circle cx="12" cy="12" r="4.2"/><path d="M12 5.4L12 1.2M8.7 6.28L7.5 4.21M6.28 8.7L2.65 6.6M5.4 12L3 12M6.28 15.3L2.65 17.4M8.7 17.72L7.5 19.79M12 18.6L12 22.8M15.3 17.72L16.5 19.79M17.72 15.3L21.35 17.4M18.6 12L21 12M17.72 8.7L21.35 6.6M15.3 6.28L16.5 4.21"/></svg><svg class="sm-moon" viewBox="0 0 24 24" width="22" height="22" focusable="false" stroke-width="1.2"><path d="M11.76 3.5A8.51 8.51 0 1 0 20.18 15.28A7.33 7.33 0 0 1 11.76 3.5Z"/></svg></span><span class="theme-date-full"></span><span class="theme-date-short"></span></span><span class="theme-controls"><button type="button" class="theme-choice" data-theme-choice="light">Light</button><span class="theme-dot"> &middot; </span><button type="button" class="theme-choice" data-theme-choice="dark">Dark</button><span class="still-rule" aria-hidden="true"></span><button type="button" class="still-choice" aria-pressed="false">No motion</button></span></div>
-<header class="pp-head" id="pp-head"><div class="pp-head-row"><a class="pp-mark" href="/home">Paraploo</a><nav class="pp-words" aria-label="Main"><span class="pp-word"><a href="/writings" data-line="Stories, poems, plays, essays and letters, with the funny lines first." data-panel="read">Read</a></span><span class="pp-word"><a href="/look" data-line="Pen drawings, found things placed and photographed, collage, photographs and films." data-panel="look">Look</a></span><span class="pp-word"><a href="/listen" data-line="Favorite songs, experimental sound, and writings to read out loud." data-panel="listen">Listen</a></span><span class="pp-word"><a href="/walks" data-line="Guided tours through the writings and the pictures. Each one says how long it takes." data-panel="tour">Tour</a></span><span class="pp-word"><a href="/site-index" aria-current="page" data-line="Every work on the site, listed A to Z.">Index</a></span></nav><button class="pp-find-btn" type="button" data-find-open aria-haspopup="dialog" data-line="Search, or let Paraploo choose something for you."><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6"/><path d="M13.2 13.2 18 18"/></svg> Find</button></div><p class="pp-line" id="pp-line" aria-hidden="true"></p><span class="ct-wash-in" aria-hidden="true"></span><span class="ct-grain-in" aria-hidden="true"></span><span class="ct-head-rule" aria-hidden="true"></span></header>
+<header class="pp-head" id="pp-head"><div class="pp-head-row"><a class="pp-mark" href="/home">Paraploo</a><nav class="pp-words" aria-label="Main"><span class="pp-word"><a href="/writings" data-line="Stories, poems, plays, essays and letters, with the funny lines first." data-panel="read">Read</a></span><span class="pp-word"><a href="/look" data-line="Pen drawings, found things placed and photographed, collage, photographs and films." data-panel="look">Look</a></span><span class="pp-word"><a href="/listen" data-line="Favorite songs, experimental sound, and writings to read out loud." data-panel="listen">Listen</a></span><span class="pp-word"><a href="/walks" data-line="Guided tours through the writings and the pictures. Each one says how long it takes." data-panel="tour">Tour</a></span><span class="pp-word"><a href="/site-index" aria-current="page" data-line="Every work on the site, listed A to Z.">Index</a></span></nav><button class="pp-find-btn" type="button" data-find-open aria-haspopup="dialog" data-line="Search, or let Paraploo choose something for you."><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6"/><path d="M13.2 13.2 18 18"/></svg> Find</button></div><p class="pp-line" id="pp-line" aria-hidden="true"></p></header>
 <main class="pp-room-main" id="pp-main"><style id="home-word-band">
 /* The word band under the footer (Fable's fix, December 18, 2026): on the live site its styles are added by the build, so the
    preview did not have them and the page could slide sideways. These are the live site's own values, copied. */
@@ -215,71 +254,7 @@ body.pp-catalog,body.pp-catalog .pp-room-main{background:transparent}
 .pp-band-set i{font-style:normal}
 @media (prefers-reduced-motion:reduce){.pp-band-set span,.pp-band-set span:hover,.pp-band-set span.is-lit{transition:none}}
 html.pp-still .pp-band-set span,html.pp-still .pp-band-set span:hover,html.pp-still .pp-band-set span.is-lit{transition:none}
-</style>
-<style id="home-always-dark">
-/* The home page is dark in Light and in Dark (Fable's fix, December 18, 2026): the page itself is always dark, so its menu bar,
-   top strip and footer stay dark with it. The Light and Dark buttons are not shown here, because pressing them would change nothing
-   on this page; the visitor's own choice is kept untouched for every other page. No motion stays. */
-.theme-strip .theme-choice,.theme-strip .theme-dot,.theme-strip .still-rule{display:none !important}
-</style>
-<script>
-(function(){var h=document.documentElement;function dark(){if(h.getAttribute('data-theme')!=='dark')h.setAttribute('data-theme','dark');}
-dark();if(window.MutationObserver)new MutationObserver(dark).observe(h,{attributes:true,attributeFilter:['data-theme']});})();
-</script><div class="ct-pin" id="ct-pin" aria-label="Shelves and letters"><div class="ct-pin-in"><button type="button" id="ct-pin-shelf" aria-expanded="false" aria-controls="ct-pin-list">Kinds of Work ▾</button><nav class="ct-pin-abc" id="ct-pin-abc" aria-label="Letters"></nav><button type="button" id="ct-pin-az" aria-expanded="false" aria-controls="ct-pin-grid">A to Z ▾</button><button type="button" id="ct-pin-one" aria-expanded="false" aria-controls="ct-pin-list ct-pin-grid"><span class="t">Kinds of Work</span><span class="ct-pin-arrow" aria-hidden="true"><svg width="16" height="9" viewBox="0 0 16 9" focusable="false"><path d="M1 1l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div><nav class="ct-pin-grid" id="ct-pin-grid" aria-label="Letters"></nav><nav class="ct-pin-list" id="ct-pin-list" aria-label="Kinds of Work"><a href="#writings">Writings</a><a href="#drawings">Drawings</a><a href="#placings">Placings</a><a href="#collage">Collage</a><a href="#films">Films</a><a href="#recordings">Recordings</a><a href="#tours">Tours</a></nav><span class="ct-wash-in" aria-hidden="true"></span><span class="ct-grain-in" aria-hidden="true"></span></div><div class="ct" id="ct"><h1>Index</h1><nav class="ct-jump" aria-label="Shelves"><a href="#writings">Writings</a><a href="#drawings">Drawings</a><a href="#placings">Placings</a><a href="#collage">Collage</a><a href="#films">Films</a><a href="#recordings">Recordings</a><a href="#tours">Tours</a></nav><style>
-/* The seven names at the top as the home page's wall of names (Reach, December 19, 2026: "confirm"), copied from
-   HOME-SPINE-WHOLE-2026-12-17\section-wall.html and set in the page's one colour, no tints. The names grow together until the
-   row meets the right edge (on a phone each row fills the width, the last row at its own size); every name rests quiet at 75 (was 58; Reach, December 20, 2026, against the film grain: "confirm")
-   percent; one at a time brightens to the wall's final level (93 percent, the page's colour made lighter, #ddd8cc, a faint
-   glow), rising 0.8 seconds, holding 0.6, falling back 1.4, the next only once the first is back at rest. Pointing lights a
-   name fully, no underline. Off with No motion and with less motion. Regular weight and 0.08em letter spacing as ruled. */
-.ct-jump.is-rows{display:block}
-.ct-jump .cj-row{display:flex;flex-wrap:nowrap;white-space:nowrap;align-items:baseline;column-gap:1.37em;margin:0 0 6px}
-.ct-jump .cj-row:last-child{margin-bottom:0}
-.ct-jump .cj-row a{font-size:inherit}
-.ct-jump a{color:#b9b5ab;opacity:.75;text-decoration:none;transition:opacity 1.4s ease-out,color 1.4s ease-out,text-shadow 1.4s ease-out}
-.ct-jump a.is-tw{color:#ddd8cc;opacity:.93;text-shadow:0 0 4px color-mix(in srgb,currentColor 22%,transparent);transition:opacity .8s ease-in-out,color .8s ease-in-out,text-shadow .8s ease-in-out}
-.ct-jump a:hover,.ct-jump a:focus-visible{color:#ddd8cc;opacity:1;text-decoration:none}
-.ct-jump a:focus-visible{outline:2px solid #b9b5ab;outline-offset:4px}
-@media (max-width:600px){.ct-jump .cj-row{column-gap:1.125em;margin-bottom:4px}}
-@media (prefers-reduced-motion:reduce){.ct-jump a{transition:none}}
-html.pp-still .ct-jump a{transition:none}
-</style>
-<script>
-{
-const wall=document.querySelector('.ct-jump');
-if(wall){
-const names=[...wall.querySelectorAll('a')];
-const CAPS=[1.15,1.25,1.4];
-function plain(){wall.classList.remove('is-rows');names.forEach(n=>wall.appendChild(n));[...wall.querySelectorAll('.cj-row')].forEach(r=>r.remove());}
-function rows(){plain();const C=wall.clientWidth;if(C<200)return;
-  const base=parseFloat(getComputedStyle(names[0]).fontSize),gap=(innerWidth<=600?1.125:1.37)*base;
-  const w=names.map(n=>n.getBoundingClientRect().width),n=names.length;
-  const L=(i,j)=>{let s=0;for(let k=i;k<j;k++)s+=w[k];return s+gap*(j-i-1);};
-  let pick=null;
-  for(const cap of CAPS){const best=new Array(n+1).fill(1e18),from=new Array(n+1).fill(-1);best[0]=0;
-    for(let j=1;j<=n;j++)for(let i=j-1;i>=0;i--){const l=L(i,j);if(l>C)break;if(best[i]>=1e18)continue;const last=j===n,g=C/l;
-      if(!last&&g>cap)continue;const c=best[i]+(last?(l<C*0.4?2:0):(g-1)*(g-1)*100);if(c<best[j]){best[j]=c;from[j]=i;}}
-    if(best[n]<1e18){pick=from;break;}}
-  if(!pick)return;
-  const cuts=[];let j=n;while(j>0){cuts.unshift([pick[j],j]);j=pick[j];}
-  wall.classList.add('is-rows');
-  /* one difference from the home page's wall: when all seven fit on one row, that row too meets the right edge */
-  const one=cuts.length===1&&C/L(0,n)<=CAPS[CAPS.length-1];
-  cuts.forEach((c,k)=>{const r=document.createElement('div');r.className='cj-row';for(let i=c[0];i<c[1];i++)r.appendChild(names[i]);wall.appendChild(r);
-    if(k<cuts.length-1||one){r.style.fontSize=(base*C/L(c[0],c[1])).toFixed(2)+'px';const got=names[c[1]-1].getBoundingClientRect().right-names[c[0]].getBoundingClientRect().left;
-      if(got>0)r.style.fontSize=(parseFloat(r.style.fontSize)*C/got).toFixed(2)+'px';}
-    else r.style.fontSize=base+'px';});}
-let lastW=0,t=null;function go(){if(innerWidth===lastW)return;lastW=innerWidth;rows();}
-go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{lastW=0;go();});
-addEventListener('load',()=>{lastW=0;go();});addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(go,150);});
-let seen=false;if('IntersectionObserver' in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting;}).observe(wall);else seen=true;
-const calm=()=>document.documentElement.classList.contains('pp-still')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-/* one at a time: a name rises (0.8 seconds), holds (0.6), falls back (1.4), and only then does the next name begin */
-let was=null;(function one(){if(!seen||calm()||document.hidden){setTimeout(one,800);return;}
-  let n=null;for(let k=0;k<8&&(!n||n===was);k++)n=names[Math.floor(Math.random()*names.length)];
-  was=n;n.classList.add('is-tw');setTimeout(()=>{n.classList.remove('is-tw');setTimeout(one,1500);},1400);})();
-}}
-</script><section class="ct-shelf" id="writings" aria-labelledby="writings-h"><span class="ct-rib" aria-hidden="true" data-strip="/site-index-art/strip-writings.webp"></span><h2 class="ct-h" id="writings-h">Writings</h2>
+</style><div class="ct-pin" id="ct-pin" aria-label="Shelves and letters"><div class="ct-pin-in"><button type="button" id="ct-pin-shelf" aria-expanded="false" aria-controls="ct-pin-list">Kinds of Work ▾</button><nav class="ct-pin-abc" id="ct-pin-abc" aria-label="Letters"></nav><button type="button" id="ct-pin-az" aria-expanded="false" aria-controls="ct-pin-grid">A to Z ▾</button><button type="button" id="ct-pin-one" aria-expanded="false" aria-controls="ct-pin-list ct-pin-grid"><span class="t">Kinds of Work</span><span class="ct-pin-arrow" aria-hidden="true"><svg width="16" height="9" viewBox="0 0 16 9" focusable="false"><path d="M1 1l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div><nav class="ct-pin-grid" id="ct-pin-grid" aria-label="Letters"></nav><nav class="ct-pin-list" id="ct-pin-list" aria-label="Kinds of Work"><a href="#writings">Writings</a><a href="#drawings">Drawings</a><a href="#placings">Placings</a><a href="#collage">Collage</a><a href="#films">Films</a><a href="#recordings">Recordings</a><a href="#tours">Tours</a></nav><a class="ct-pin-top" href="#ct" aria-label="Back to the top of the Index">Top ↑</a></div><section class="ix-top" id="ct"><div class="ix-one"><h1>Index<span class="ix-arr" aria-hidden="true"></span></h1><p class="ix-line">Nothing left out. Far as we know.</p></div><nav class="ct-jump" aria-label="Shelves"><a href="#writings">Writings</a><a href="#drawings">Drawings</a><a href="#placings">Placings</a><a href="#collage">Collage</a><a href="#films">Films</a><a href="#recordings">Recordings</a><a href="#tours">Tours</a></nav></section><div class="ix-piece"><h2>A–Z of Us</h2><p>Skehp jik oahk sayek ... <b>from alpha to omega</b> bends ... und and ... <b>alfalfa to rutabaga</b> hinges. Night Brrd first whisper and hello ... Clum daye ... flirty fake fur, nothing pierced ... Slightly elevated sah doom da seksea notes for vows ... Goodbye stories, and jokes for sweets. Toots Stare's stairway to crushed milestones. Sayek oahk jik skehp ... <b>The A through Z of us</b>.</p><p>Light, punchy, and easy to drop and break. Ahee ahkin saye fah playe ... asa gahh fehlay ... Tailored. Who is it, Fors? <b>Alphabetical checkouts</b>, and <b>whole kit and caboodle</b> bundles. <b>From executive bottom feeders to top-tier field workers</b> ... sea see sun ah luff <span class="p">( pause )</span></p><p>Mother Earth's dirt-and-worm-stained words ... <b>Soup to nuts</b>, and every syllable treated with Whipped Cream ... Ja leh doetea ahna light. Tiny <b>lock, stock and barrel</b> charms. <b>From front to back</b>, everything recapped from memory.</p></div><div class="ct"><section class="ct-shelf" id="writings" aria-labelledby="writings-h"><span class="ct-rib" aria-hidden="true" data-strip="/site-index-art/strip-writings.webp"></span><h2 class="ct-h" id="writings-h">Writings</h2>
 <nav class="ct-abc" aria-label="Writings by letter"><a href="#writings-num">#</a><a href="#writings-a">A</a><a href="#writings-b">B</a><a href="#writings-c">C</a><a href="#writings-d">D</a><a href="#writings-e">E</a><a href="#writings-f">F</a><a href="#writings-g">G</a><a href="#writings-h">H</a><a href="#writings-i">I</a><a href="#writings-j">J</a><a href="#writings-k">K</a><a href="#writings-l">L</a><a href="#writings-m">M</a><a href="#writings-n">N</a><a href="#writings-o">O</a><a href="#writings-p">P</a><a href="#writings-q">Q</a><a href="#writings-r">R</a><a href="#writings-s">S</a><a href="#writings-t">T</a><a href="#writings-u">U</a><a href="#writings-v">V</a><a href="#writings-w">W</a><a href="#writings-x">X</a><a href="#writings-y">Y</a><a href="#writings-z">Z</a></nav>
 <h3 class="ct-letter" id="writings-num">#</h3><ul class="ct-rows">
 <li><a href="/words/2025-variety/342-meters-a-phosphorescent-tide-songs-of-displacement-from-block-j-tent-47/"><span class="ct-t">342 Meters</span><span class="ct-s"><span class="ct-p">Story&nbsp;·</span> <span class="ct-p">2025&nbsp;·</span> <span class="ct-p">37 minutes</span></span></a></li>
@@ -2459,16 +2434,7 @@ let was=null;(function one(){if(!seen||calm()||document.hidden){setTimeout(one,8
 <p class="ct-top"><a href="#ct">Back to the shelves ↑</a></p></section><div class="ct-next"><span>Looking for a room instead of a work?</span><a href="/every-room">Every room&nbsp;&rarr;</a></div></div></main>
 <footer class="pp-foot"><nav class="pp-foot-band pp-foot-words" aria-label="Main, again"><a href="/writings">Read</a><a href="/look">Look</a><a href="/listen">Listen</a><a href="/walks">Tour</a><a href="/site-index" aria-current="page">Index</a><button type="button" data-find-open aria-haspopup="dialog">Find</button></nav><nav class="pp-foot-band pp-foot-rooms" aria-label="Side rooms"><span class="pp-foot-lead">Side rooms<svg class="pp-lead-arrow" viewBox="0 0 48 20" width="48" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10H45M36.5 2 45 10 36.5 18"/></svg></span><a href="/worst-braque">Worst Braque</a><a href="/decent-best-of">Decent Best Of</a><a href="/tongue-fill">Tongue Fill</a><a href="/hollow-cheek">Hollow Cheek</a><span class="pp-foot-break" aria-hidden="true"></span><a href="/shelter-of-tomorrows-pathetic-overconfidence">Shelter of Tomorrow&rsquo;s Pathetic Overconfidence</a><a href="/after-dark">After Dark</a></nav><nav class="pp-foot-band pp-foot-plain" aria-label="About Paraploo"><a href="/bienvenue" lang="fr" hreflang="fr">Français</a><a href="/about">About</a><a href="/faq">Questions</a><a href="/the-book">The Book</a><span class="pp-push"><a href="mailto:hello@paraploo.com">hello@paraploo.com</a><span>Twin Cities, Minnesota</span></span></nav><div class="pp-foot-band pp-foot-last"><span class="pp-ring"><span class="pp-ring-lead">Neighbor sites&nbsp;...</span><a class="pp-ring-icon" href="https://webring.xxiivv.com/#paraploo" target="_blank" rel="noopener" title="A ring of hand-made websites." aria-label="XXIIVV webring, opens in a new tab"><svg viewBox="0 0 300 300" width="28" height="28" focusable="false" aria-hidden="true"><path d="M201.962 210a60 60 0 10-103.924-60l-50 86.603M98.038 210a60 60 0 10103.924-60l-50-86.603M150 120a60 60 0 100 120h100"/></svg></a><span class="pp-ring-set"><a href="https://hotlinewebring.club/paraploo/previous" target="_blank" rel="noopener" title="A ring of hand-made websites. This goes to the one before." aria-label="Previous site in the Hotline Webring, opens in a new tab">&larr;</a>&nbsp;<span>Hotline Webring</span>&nbsp;<a href="https://hotlinewebring.club/paraploo/next" target="_blank" rel="noopener" title="A ring of hand-made websites. This goes to the next one." aria-label="Next site in the Hotline Webring, opens in a new tab">&rarr;</a></span><span class="pp-ring-set"><a href="https://xn--sr8hvo.ws/previous" target="_blank" rel="noopener" title="A ring of hand-made websites. This goes to the one before." aria-label="Previous site in the IndieWeb Webring, opens in a new tab">&larr;</a>&nbsp;<a href="https://xn--sr8hvo.ws/" target="_blank" rel="noopener" title="A ring of hand-made websites." aria-label="IndieWeb Webring, opens in a new tab">IndieWeb Webring</a>&nbsp;<a href="https://xn--sr8hvo.ws/next" target="_blank" rel="noopener" title="A ring of hand-made websites. This goes to the next one." aria-label="Next site in the IndieWeb Webring, opens in a new tab">&rarr;</a></span><span class="pp-ring-set"><a href="https://literring.neocities.org/?action=previous" target="_blank" rel="noopener" title="A ring of hand-made websites. This goes to the one before." aria-label="Previous site in the LiterRing, opens in a new tab">&larr;</a>&nbsp;<a href="https://literring.neocities.org/" target="_blank" rel="noopener" title="A ring of hand-made websites." aria-label="LiterRing, opens in a new tab">LiterRing</a>&nbsp;<a href="https://literring.neocities.org/?action=next" target="_blank" rel="noopener" title="A ring of hand-made websites. This goes to the next one." aria-label="Next site in the LiterRing, opens in a new tab">&rarr;</a></span></span><span><a href="/privacy">Your privacy</a>&nbsp;&middot;&nbsp;<a href="/legal-notice">Legal notice</a></span><span class="pp-push">&copy; 2026 Paraploo.</span></div></footer>
 <script src="/rooms.js" defer></script>
-<div class="ct-wash" aria-hidden="true"></div><div class="ct-ember-ground" aria-hidden="true"></div><div class="ct-ember" aria-hidden="true"></div><div class="ct-grain" aria-hidden="true"></div>
 <script>{
-/* the film tint and its grain, found beside the page */
-document.documentElement.style.setProperty('--ct-wash','url("'+new URL('/site-index-art/film-tint.webp',location.href).href+'")');
-document.documentElement.style.setProperty('--ct-head-waver','url("'+new URL('/site-index-art/head-rule-waver.png',location.href).href+'")');
-/* the rule's orange begins under the start of Read, on every screen width */
-(function(){const h=document.getElementById('pp-head'),r=h&&h.querySelector('.pp-words a');if(!r)return;
- function m(){h.style.setProperty('--ct-read',Math.round(r.getBoundingClientRect().left-h.getBoundingClientRect().left)+'px')}
- m();addEventListener('resize',m);addEventListener('load',m);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(m)})();
-document.documentElement.style.setProperty('--ct-grain','url("'+new URL('/site-index-art/film-grain.png',location.href).href+'")');
 const D={"writings": {"name": "Writings", "letters": ["#", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]}, "drawings": {"name": "Drawings", "letters": ["A", "B", "C", "D", "F", "G", "H", "I", "L", "M", "O", "P", "S", "T", "W"]}, "placings": {"name": "Placings", "letters": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L", "M", "N", "O", "P", "R", "S", "T", "U", "W"]}, "collage": {"name": "Collage", "letters": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "R", "S", "T", "U", "V", "W", "Y"]}, "films": {"name": "Films", "letters": []}, "recordings": {"name": "Recordings", "letters": []}, "tours": {"name": "Tours", "letters": []}};
 const bar=document.getElementById('ct-pin'),btn=document.getElementById('ct-pin-shelf'),abc=document.getElementById('ct-pin-abc'),
  list=document.getElementById('ct-pin-list'),top=document.querySelector('.ct-jump'),head=document.getElementById('pp-head'),
@@ -2493,34 +2459,34 @@ function draw(id){if(id===cur)return;cur=id;list.querySelectorAll('a').forEach(a
  abc.innerHTML=D[id].letters.map(L=>'<a href="#'+id+'-'+(L==='#'?'num':L.toLowerCase())+'">'+L+'</a>').join('');slid();
  const L=D[id].letters;bar.classList.toggle('has-az',L.length>0);if(!L.length)bar.classList.remove('open-az');
  grid.innerHTML=ABC.map(x=>L.includes(x)?'<a href="#'+id+'-'+(x==='#'?'num':x.toLowerCase())+'">'+x+'</a>':'<span aria-hidden="true">'+x+'</span>').join('')}
-const hides=!!document.querySelector('script[src*="nav.js"]');const phone=matchMedia('(max-width:640px)');
-function go(hash,now){const el=document.getElementById(hash.slice(1));if(!el)return;
+const hides=!!document.querySelector('script[src*="nav.js"]'),wide=matchMedia('(min-width:900px)'),more=()=>wide.matches?36:0;const phone=matchMedia('(max-width:640px)');
+function go(hash,now){if(hash==='#ct'){scrollTo({top:0,behavior:now||calm.matches||document.documentElement.classList.contains('pp-still')?'auto':'smooth'});return}const el=document.getElementById(hash.slice(1));if(!el)return;
  /* A jump to a shelf lands with its whole picture strip showing, 40 pixels below the pinned row (Reach, December 19, 2026:
     "confirm"); every other jump lands as before. The pinned row (45 with its line) sits under the site's top bar, and the
     site's own nav.js hides that bar on the way down and brings it back on the way up, so the landing counts the bar as it will
     be once the page arrives. */
- const rib=el.classList.contains('ct-shelf')?el.querySelector('.ct-rib'):null;let y;
- if(rib){const base=rib.getBoundingClientRect().top+scrollY-85,down=base>scrollY+4&&base>140;y=base-(head?((hides&&down)?0:head.offsetHeight):0)}
+ const shelf=el.classList.contains('ct-shelf'),strip=shelf?el.querySelector('.ct-rib'):null,rib=strip&&strip.offsetHeight?strip:null;let y;
+ if(shelf){const base=(rib?rib.getBoundingClientRect().top-85-more():el.querySelector('.ct-h').getBoundingClientRect().top-140-more())+scrollY,down=base>scrollY+4&&base>140;y=base-(head?((hides&&down)?0:head.offsetHeight):0)}
  else if(phone.matches&&el.classList.contains('ct-letter')&&el.nextElementSibling){
   /* On a phone a letter jump tucks the letter's heading behind the pinned row, so the letter shows once, in the row
      ("Drawings · M"), and the first title sits right under the row (Reach, December 20, 2026: "confirm"). */
   const base=el.nextElementSibling.getBoundingClientRect().top+scrollY,down=base>scrollY+4;
   y=base-((head?((hides&&down)?0:head.offsetHeight):0)+45)}
- else y=el.getBoundingClientRect().top+scrollY-(hb()+52);
+ else{const base=el.getBoundingClientRect().top+scrollY,down=base>scrollY+4;y=base-((head?((hides&&down)?0:head.offsetHeight):0)+52+more())}
  scrollTo({top:Math.max(0,y),behavior:now||calm.matches||document.documentElement.classList.contains('pp-still')?'auto':'smooth'})}
 const end=document.querySelector('.ct-next');
 /* The pinned row goes away once the end of the list ("Looking for a room instead of a work?") reaches it, so it never covers
    the footer; it comes back on the way up (Reach, December 20, 2026: "confirm"). At once, no slide. */
-function tick(){place();const show=top.getBoundingClientRect().bottom<hb()&&(!end||end.getBoundingClientRect().top>hb()+45);bar.classList.toggle('on',show);
+function tick(){place();const show=top.getBoundingClientRect().bottom<hb()&&(!end||end.getBoundingClientRect().top>hb()+45+more());bar.classList.toggle('on',show);
  if(!show)shut()
- const line=hb()+(phone.matches?45:60);let id=ids[0];for(const k of ids){const s=document.getElementById(k),r=s&&(s.querySelector('.ct-rib')||s);if(r&&r.getBoundingClientRect().top<=hb()+100)id=k}draw(id);mark(id,line)}
+ const line=hb()+(phone.matches?45:60+more());let id=ids[0];for(const k of ids){const s=document.getElementById(k),r=s&&(s.querySelector('.ct-rib')||s);if(r&&r.getBoundingClientRect().top<=hb()+100+more())id=k}draw(id);mark(id,line)}
 btn.addEventListener('click',()=>{bar.classList.remove('open-az');az.setAttribute('aria-expanded','false');const o=bar.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false')});
 one.addEventListener('click',()=>{const o=!bar.classList.contains('open-all');shut();if(o){bar.classList.add('open-all');one.setAttribute('aria-expanded','true')}});
 az.addEventListener('click',()=>{bar.classList.remove('open');btn.setAttribute('aria-expanded','false');const o=bar.classList.toggle('open-az');az.setAttribute('aria-expanded',o?'true':'false')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(bar.classList.contains('open')||bar.classList.contains('open-az')||bar.classList.contains('open-all'))){const f=bar.classList.contains('open-all')?one:bar.classList.contains('open-az')?az:btn;shut();f.focus()}});
-document.addEventListener('click',e=>{const a=e.target.closest('.ct a[href^="#"],.ct-pin a[href^="#"]');if(!a)return;e.preventDefault();
+document.addEventListener('click',e=>{const a=e.target.closest('.ct a[href^="#"],.ct-jump a[href^="#"],.ct-pin a[href^="#"]');if(!a)return;e.preventDefault();
  shut();go(a.getAttribute('href'))});
-addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);if(head)head.addEventListener('transitionend',tick);tick();
 /* an address ending in a shelf's name lands the same way, at once */
 function land(){const s=location.hash&&document.getElementById(location.hash.slice(1));if(s&&s.classList.contains('ct-shelf'))setTimeout(()=>{go(location.hash,true);tick()},0)}
 addEventListener('load',land);addEventListener('hashchange',land);
@@ -2528,24 +2494,6 @@ addEventListener('load',land);addEventListener('hashchange',land);
 {/* The picture strips stand still: each gets its picture, nothing more. */
 document.querySelectorAll('.ct-rib').forEach(el=>{el.style.backgroundImage='url("'+new URL(el.dataset.strip,location.href).href+'")'});
 }
-{/* The burnt orange patches: placed from a fixed seed, so the same places on every visit; laid again when the page's
-    height or the screen's width changes. */
-const box=document.querySelector('.ct-ember'),gbox=document.querySelector('.ct-ember-ground');
-function rnd(s){return function(){s=(s+0x6D2B79F5)|0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
-const C='118,89,75';
-/* each patch drawn whole; its strength is set by the layer it sits in (see .ct-ember i and .ct-ember-ground i) */
-function lobe(x,y,w,h,a){return 'radial-gradient('+w+'px '+h+'px at '+x+'px '+y+'px,rgba('+C+','+a+') 0,rgba('+C+','+(a*.55).toFixed(3)+') 45%,rgba('+C+',0) 100%)'}
-let last='';
-function lay(){if(!box)return;const W=document.documentElement.clientWidth,H=document.documentElement.scrollHeight,vh=innerHeight,ph=W<=640;
- const key=W+'|'+H+'|'+vh;if(key===last)return;last=key;
- const r=rnd(20261220),step=vh*3,n=Math.max(1,Math.floor(H/step)),pw=ph?Math.min(W*.85,330):520,phh=ph?240:360;let px=-1,html='';
- for(let i=0;i<n;i++){const y=(i+.25+r()*.5)*step;let f;do{f=.12+r()*.76}while(px>=0&&Math.abs(f-px)<.25);px=f;
-  const cx=f*W,w=pw*(.85+r()*.3),h=phh*(.85+r()*.3),g=[lobe(w,h,w*.5,h*.45,1)];
-  for(let k=0;k<2;k++){g.push(lobe(w+(r()-.5)*w*.6,h+(r()-.5)*h*.5,w*(.22+r()*.16),h*(.22+r()*.16),.6+r()*.35))}
-  html+='<i style="left:'+Math.round(cx-w)+'px;top:'+Math.round(y-h)+'px;width:'+Math.round(w*2)+'px;height:'+Math.round(h*2)+'px;background:'+g.join(',')+'"></i>'}
- box.innerHTML=html;if(gbox)gbox.innerHTML=html}
-lay();addEventListener('load',lay);addEventListener('resize',lay);if(window.ResizeObserver)new ResizeObserver(lay).observe(document.body);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lay);
-}</script>
+</script>
 </body>
 </html>

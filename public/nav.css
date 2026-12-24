@@ -278,3 +278,19 @@ html[data-theme="dark"] { --foot-pool: linear-gradient(100deg, rgba(190, 30, 80,
 @media (max-width: 600px) { .pp-scatter { padding: 48px 24px 56px; } .pp-scatter img { max-width: 120px; max-height: 120px; } }
 /* the makeover's footer (SITE-ORDER\MAKEOVER-BUILD, December 22, 2026) */
 .pp-foot .pp-foot-rooms .pp-foot-lead{font-style:italic;color:var(--ink-soft)}.pp-lead-arrow{flex:none;margin-left:16px}.pp-foot .pp-foot-rooms a{position:relative}.pp-foot .pp-foot-rooms a::before{content:"";position:absolute;left:-18px;top:50%;height:24px;margin-top:-12px;width:2px;background:var(--ink-faint);opacity:.8}@media (min-width:1000px){.pp-foot-break{flex:0 0 100%;height:0}.pp-foot .pp-foot-rooms{padding-left:calc(var(--pp-edge) + 214px);row-gap:3px}.pp-foot .pp-foot-rooms .pp-foot-lead{position:absolute;left:var(--pp-edge);top:26px}.pp-foot .pp-foot-rooms .pp-foot-lead+a::before,.pp-foot .pp-foot-rooms .pp-foot-break+a::before{display:none}}@media (max-width:999px){.pp-foot-break{display:none}.pp-foot .pp-foot-rooms{clip-path:inset(0 0 0 calc(var(--pp-edge) - 4px))}.pp-foot .pp-foot-rooms .pp-foot-lead{flex:0 0 100%}.pp-lead-arrow{transform:rotate(90deg);margin-left:4px;width:34px}}@media (max-width:640px){.pp-foot .pp-foot-rooms a::before{left:-14px}}
+/* The menu's top line (Reach, December 23, 2026): larger, and beside a longer arrow. When a menu opens, the arrow moves smoothly across from
+   its word and stops at the line it points to, with the same space before the line as it had after the word. The arrow is twice the
+   length it was (56 pixels) and never changes length. The same spot in every menu. Still with No motion. */
+.pp-panel .pn-top { justify-content: flex-start; flex-wrap: nowrap; gap: 17px; }
+.pp-words .pp-panel a.pn-word { display: flex; flex: none; align-items: baseline; width: 281px; }
+.pp-panel .pn-word .pp-arr { position: relative; flex: none; align-self: stretch; width: 56px; margin-left: auto; font-size: 0; }
+.pp-panel .pn-word .pp-arr::before { content: ""; position: absolute; left: 0; top: 30px; width: 100%; height: 2px; background: currentColor; }
+.pp-panel .pn-word .pp-arr::after { content: ""; position: absolute; right: 1px; top: 26px; width: 8px; height: 8px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
+.pp-panel .pn-line { font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: clamp(20px, 1.68vw, 24px); line-height: 1.2; }
+#pp-panel-read { --go: -88px; } #pp-panel-look { --go: -96px; } #pp-panel-listen { --go: -71px; } #pp-panel-tour { --go: -106px; }
+.pp-panel.is-open .pn-word .pp-arr { animation: pn-arrow-over 0.9s cubic-bezier(0.45, 0, 0.2, 1) 0.15s backwards; }
+.pp-panel.is-open .pn-line { animation: pn-line-in 0.5s ease-out 0.7s backwards; }
+@keyframes pn-arrow-over { from { transform: translateX(var(--go)); } to { transform: none; } }
+@keyframes pn-line-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pp-panel.is-open :is(.pn-word .pp-arr, .pn-line) { animation: none; } }
+html.pp-still .pp-panel.is-open :is(.pn-word .pp-arr, .pn-line) { animation: none; }

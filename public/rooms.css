@@ -1088,19 +1088,31 @@ html[data-theme="dark"] { --pic-mat: #221a14; --pic-mat-on: #2c2119; --col-seat:
 @media (max-width: 640px) { .yr { padding-top: 24px; } .yr-foot { margin-top: 48px; padding-bottom: 48px; } }
 
 /* ==========================================================================
-   The Read page (SITE-ORDER\READ-PAGE-BUILD, December 23, 2026; Reach: "yes" on HTML DOCS\PREVIEWS\READ-SMALLER-WORD-WHOLE-2026-12-23):
-   the big word at 75 percent of its size, more room above it, and in Dark a darker brown, softer lettering and no hairline
-   along the top of the brown. The Read page only (body.pp-read); Look, Listen and every other page are as they were.
+   The tops alike (SITE-ORDER\INDEX-AND-TOPS-BUILD, December 23, 2026; Reach: "yes", page by page). Read, Look, Listen, Tour and Every room
+   open alike: the big word at the Read page's size with the same room above it, one height (Read's own; Tour is one line taller), and in Dark
+   the darker brown, the softer lettering and no hairline along the top of the brown. The Index takes the lettering. (In place of the Read
+   page's own rules of READ-PAGE-BUILD, the same day.)
    ========================================================================== */
-.pp-read .lob-band h1 { font-size: clamp(63px, 9.75vw, 126px); }
+:is(.pp-read, .pp-look, .pp-listen, .pp-tour, .pp-every-room) .lob-band h1 { font-size: clamp(63px, 9.75vw, 126px); }
 @media (min-width: 900px) { .pp-read .lob-band { padding-top: 84px; } }
-html[data-theme="dark"] body.pp-read { --ink: #a89f90; --ink-title: initial; --ink-soft: #958c7d; --ink-faint: #8a8173; color: var(--ink); }
-html[data-theme="dark"] .pp-read .lob-band { background: #211817; }
-html[data-theme="dark"] .pp-read .pp-head:not(.has-panel), html[data-theme="dark"] .pp-read .pp-line { border-bottom-color: transparent; }
+@media (min-width: 901px) {
+  /* the least height is what Read's word and its two lines come to: 347 pixels from 1334 wide up, a little less below */
+  :is(.pp-look, .pp-listen, .pp-tour, .pp-every-room) .lob-band { box-sizing: border-box; min-height: calc(142px + 0.95 * clamp(63px, 9.75vw, 126px) + 2.36 * clamp(24px, 2.7vw, 36px)); padding-top: 84px; }
+  :is(.pp-look, .pp-listen, .pp-tour) .lob-band :is(.rd-say, .lk-say) { align-self: start; }
+  /* Look (Reach: "B"): its newest picture, whole and uncropped, fills the band from top to bottom, its name beside it. The two
+     !important lines stand because rooms.js writes a height and a widest width on every picture. */
+  .pp-look .lob-band { position: relative; }
+  .pp-look .lk-new { position: absolute; top: 0; bottom: 0; left: calc(50% + 36px); right: var(--pp-edge); align-self: stretch; justify-self: stretch; display: flex; align-items: flex-end; gap: 22px; margin: 0; padding: 0; border: 0; }
+  .pp-look .lk-new img { flex: 0 1 auto; min-width: 0; width: auto; height: 100% !important; max-width: calc(100% - 105px) !important; }
+  .pp-look .lob-band .lk-new-name { flex: 1 1 0; min-width: 0; margin: 0 0 44px; }
+}
+html[data-theme="dark"] body:is(.pp-read, .pp-look, .pp-listen, .pp-tour, .pp-every-room, .pp-catalog) { --ink: #a89f90; --ink-title: initial; --ink-soft: #958c7d; --ink-faint: #8a8173; color: var(--ink); }
+html[data-theme="dark"] :is(.pp-read, .pp-look, .pp-listen, .pp-tour, .pp-every-room) .lob-band { background: #211817; }
+html[data-theme="dark"] :is(.pp-read, .pp-look, .pp-listen, .pp-tour, .pp-every-room) :is(.pp-head:not(.has-panel), .pp-line) { border-bottom-color: transparent; }
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) body.pp-read { --ink: #a89f90; --ink-title: initial; --ink-soft: #958c7d; --ink-faint: #8a8173; color: var(--ink); }
-  html:not([data-theme="light"]) .pp-read .lob-band { background: #211817; }
-  html:not([data-theme="light"]) .pp-read .pp-head:not(.has-panel), html:not([data-theme="light"]) .pp-read .pp-line { border-bottom-color: transparent; }
+  html:not([data-theme="light"]) body:is(.pp-read, .pp-look, .pp-listen, .pp-tour, .pp-every-room, .pp-catalog) { --ink: #a89f90; --ink-title: initial; --ink-soft: #958c7d; --ink-faint: #8a8173; color: var(--ink); }
+  html:not([data-theme="light"]) :is(.pp-read, .pp-look, .pp-listen, .pp-tour, .pp-every-room) .lob-band { background: #211817; }
+  html:not([data-theme="light"]) :is(.pp-read, .pp-look, .pp-listen, .pp-tour, .pp-every-room) :is(.pp-head:not(.has-panel), .pp-line) { border-bottom-color: transparent; }
 }
 
 /* harmony 11: on phones these links are 44 pixels tall to the finger, with a little room between; nothing changes on a computer */
