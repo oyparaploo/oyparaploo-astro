@@ -58,7 +58,7 @@
       var a = f.querySelector('a.tile, a.stamp'), im = f.querySelector('img'), cap = f.querySelector('figcaption') || a;
       if (!a || !im) return;
       /* a row of Every Title shows the small copy; its larger copies wait in data-srcset */
-      var ss = a.getAttribute('data-srcset') || im.getAttribute('srcset') || '';
+      var ss = a.getAttribute('data-srcset') || im.getAttribute('srcset') || im.getAttribute('data-srcset') || '';
       var it = {
         tile: a,
         srcset: ss,
