@@ -26,6 +26,11 @@
   var back = front === imgs[0] ? imgs[1] : imgs[0];
   var cur = document.getElementById('cat-' + numA.textContent.trim().replace(/^No\. /, '')) || tiles[0];
 
+  var onDemand = /^\/physical\//.test(window.location.pathname);
+  function beside(tile) {
+    var i = tiles.indexOf(tile);
+    [1, tiles.length - 1].forEach(function (d) { var im = new Image(); im.src = full(tiles[(i + d) % tiles.length]); });
+  }
   function full(tile) { return tile.querySelector('img').getAttribute('src').replace(/-600\.webp$/, '.webp'); }
   function num(tile) { return (tile.id || '').replace(/^cat-/, ''); }
 
@@ -44,6 +49,7 @@
       front.classList.remove('is-in'); front.setAttribute('aria-hidden', 'true'); front.setAttribute('alt', '');
       var t = front; front = back; back = t;
       sync();
+      if (onDemand) beside(tile);
     };
     if (back.getAttribute('src') === src && back.complete && back.naturalWidth) { swap(); return; }
     back.onload = function () { back.onload = null; swap(); };
@@ -104,9 +110,10 @@
   imgs.forEach(function (im) { im.addEventListener('load', function () { setTimeout(sync, 0); }); });
   window.addEventListener('resize', sync); window.addEventListener('load', sync); sync();
 
-  /* The first thirty large pictures, fetched quietly once the page has arrived, so pointing changes at once. */
+  /* The first thirty large pictures, fetched quietly once the page has arrived, so pointing changes at once.
+     Not on Placings (picture weight, December 24, 2026): there only the picture shown and the one on each side of it. */
   var warm = function () {
-    if (!wide.matches) return;
+    if (!wide.matches || onDemand) return;
     tiles.slice(0, 30).forEach(function (t, i) { setTimeout(function () { var im = new Image(); im.src = full(t); }, i * 60); });
   };
   if (document.readyState === 'complete') setTimeout(warm, 300); else window.addEventListener('load', function () { setTimeout(warm, 300); });
