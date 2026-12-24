@@ -26,7 +26,8 @@
   var back = front === imgs[0] ? imgs[1] : imgs[0];
   var cur = document.getElementById('cat-' + numA.textContent.trim().replace(/^No\. /, '')) || tiles[0];
 
-  var onDemand = /^\/physical\//.test(window.location.pathname);
+  /* Every gallery, not only Placings (picture weight, December 24, 2026): the thirty-picture warm-up below is off. */
+  var onDemand = true;
   function beside(tile) {
     var i = tiles.indexOf(tile);
     [1, tiles.length - 1].forEach(function (d) { var im = new Image(); im.src = full(tiles[(i + d) % tiles.length]); });
