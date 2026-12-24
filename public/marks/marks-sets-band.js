@@ -12,6 +12,14 @@
   var link = band.querySelector('.pm-pic-link');
   var pointer = window.matchMedia('(hover: hover) and (min-width: 701px)');
   var current = 0;
+  /* Picture weight, December 24, 2026: only the drawing showing and the next one are fetched. A drawing pointed at
+     before it has arrived waits for its picture; the one before it stays until then. */
+  function fetchPic(i) { var im = pics[i % pics.length]; if (im && window.paraplooGive) window.paraplooGive(im); }
+  function whenHere(im, then) {
+    if (!im || (im.complete && (im.currentSrc || '').indexOf('data:') !== 0)) { then(); return; }
+    im.addEventListener('load', then, { once: true });
+    im.addEventListener('error', then, { once: true });
+  }
   function show(i) {
     if (i === current && band.classList.contains('is-pointing')) return;
     current = i;
@@ -19,9 +27,15 @@
     for (var k = 0; k < choices.length; k++) {
       var on = k === i;
       choices[k].classList.toggle('is-on', on);
-      if (pics[k]) pics[k].classList.toggle('is-on', on);
-      if (hazes[k]) hazes[k].classList.toggle('is-on', on);
     }
+    fetchPic(i); fetchPic(i + 1);
+    whenHere(pics[i], function () {
+      if (current !== i) return;
+      for (var k = 0; k < choices.length; k++) {
+        if (pics[k]) pics[k].classList.toggle('is-on', k === i);
+        if (hazes[k]) hazes[k].classList.toggle('is-on', k === i);
+      }
+    });
     var c = choices[i];
     if (num) { num.textContent = (/^\d{5}$/.test(String(c.getAttribute('data-num-words'))) ? 'No. ' + c.getAttribute('data-num-words') : c.getAttribute('data-num-words')); num.setAttribute('href', c.getAttribute('href')); }
     if (link) link.setAttribute('href', c.getAttribute('href'));

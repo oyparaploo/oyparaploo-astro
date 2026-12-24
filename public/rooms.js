@@ -24,11 +24,11 @@
     return w || img.naturalWidth;
   }
   function fit(img) {
-    if (!img.naturalWidth) return;
+    if (!img.naturalWidth || (img.currentSrc || '').indexOf('data:') === 0) return;   /* a held-back picture is measured when it comes */
     img.style.maxWidth = 'min(100%, ' + (dots(img) / (window.devicePixelRatio || 1)).toFixed(1) + 'px)';
     if (img.getAttribute('height')) img.style.height = 'auto';
   }
-  function fitAll() { $$('img', main).forEach(function (img) { if (img.complete) fit(img); else img.addEventListener('load', function () { fit(img); }, { once: true }); }); }
+  function fitAll() { $$('img', main).forEach(function (img) { if (img.complete) fit(img); if (!img.ppFits) { img.ppFits = true; img.addEventListener('load', function () { fit(img); }); } }); }
   fitAll();
   window.addEventListener('resize', fitAll);
 

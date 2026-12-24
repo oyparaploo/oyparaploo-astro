@@ -30,9 +30,16 @@
   var onDemand = true;
   function beside(tile) {
     var i = tiles.indexOf(tile);
-    [1, tiles.length - 1].forEach(function (d) { var im = new Image(); im.src = full(tiles[(i + d) % tiles.length]); });
+    [1, tiles.length - 1].forEach(function (d) { var im = new Image(); address(im, tiles[(i + d) % tiles.length]); });
   }
-  function full(tile) { return tile.querySelector('img').getAttribute('src').replace(/-600\.webp$/, '.webp'); }
+  /* A small picture held back until it is near (marks/hold-back.js) keeps its address in data-src. */
+  function full(tile) { var im = tile.querySelector('img'); return (im.getAttribute('data-src') || im.getAttribute('src')).replace(/-600\.webp$/, '.webp'); }
+  /* Where the page offers the smaller copies, the large picture takes the one that fits its place. */
+  function address(im, tile) {
+    var small = tile.querySelector('img'), set = small.getAttribute('data-srcset') || small.getAttribute('srcset');
+    if (set) { im.sizes = '(min-width: 1024px) 50vw, 100vw'; im.srcset = set; }
+    im.setAttribute('src', full(tile));
+  }
   function num(tile) { return (tile.id || '').replace(/^cat-/, ''); }
 
   function show(tile) {
@@ -54,7 +61,7 @@
     };
     if (back.getAttribute('src') === src && back.complete && back.naturalWidth) { swap(); return; }
     back.onload = function () { back.onload = null; swap(); };
-    back.setAttribute('src', src);
+    address(back, tile);
     if (back.complete && back.naturalWidth) { back.onload = null; swap(); }
   }
 
