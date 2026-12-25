@@ -19,7 +19,7 @@
       '<span class="work-tile-catnum">' + (/^\d{5}$/.test(String(p[1])) ? 'No. ' + p[1] : p[1]) + '</span>';
     out.push(p[0] === here
       ? '<span class="work-tile work-tile-here" aria-current="page">' + pic + '</span>'
-      : '<a class="work-tile" href="' + d.b + p[0] + '">' + pic + '</a>');
+      : '<a class="work-tile" tabindex="-1" href="' + d.b + p[0] + '">' + pic + '</a>');
   }
   all.insertAdjacentHTML('beforebegin', out.join('\n      ') + '\n      ');
   document.addEventListener('DOMContentLoaded', function () {
