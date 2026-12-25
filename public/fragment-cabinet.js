@@ -12,7 +12,7 @@
   D.forEach(function (d) {
     var li = document.createElement('li'), a = document.createElement('a'), o = B + 'overview/' + d.tone;
     a.className = 'fc-drawer'; a.href = HERE + '#' + d.tone;
-    a.innerHTML = '<img class="fc-ov" alt="" decoding="async" src="' + B + 'overview/' + d.tone + '.webp" srcset="' + o + '-320.webp 320w, ' + (d.ow > 640 ? o + '-640.webp 640w, ' : '') + o + '.webp ' + d.ow + 'w" sizes="' + SIZES + '" width="' + d.ow + '" height="' + d.oh + '">' +
+    a.innerHTML = '<img class="fc-ov" alt="" decoding="async" src="' + B + 'overview/' + d.tone + '.webp" srcset="' + o + '-320.webp 320w, ' + (d.ow > 400 ? o + '-400.webp 400w, ' : '') + (d.ow > 640 ? o + '-640.webp 640w, ' : '') + o + '.webp ' + d.ow + 'w" sizes="' + SIZES + '" width="' + d.ow + '" height="' + d.oh + '">' +
       '<span class="fc-label">' + d.label + '</span><span class="fc-count">' + fmt(d.n) + '</span>';
     li.appendChild(a); list.appendChild(li);
   });
