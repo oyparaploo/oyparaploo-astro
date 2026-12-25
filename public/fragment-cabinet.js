@@ -8,10 +8,11 @@
       btn = document.querySelector('.bc-more-btn'), foot = document.querySelector('.fc-foot'),
       live = document.querySelector('.bc-live'), back = document.querySelector('.fc-back-link');
   function fmt(n) { return n.toLocaleString('en-US'); }
+  var SIZES = '(max-width: 600px) calc((100vw - 56px) / 3), (max-width: 900px) calc((100vw - 48px) / 3), (max-width: 1240px) calc((100vw - 100px) / 5), 224px';
   D.forEach(function (d) {
-    var li = document.createElement('li'), a = document.createElement('a');
+    var li = document.createElement('li'), a = document.createElement('a'), o = B + 'overview/' + d.tone;
     a.className = 'fc-drawer'; a.href = HERE + '#' + d.tone;
-    a.innerHTML = '<img class="fc-ov" alt="" decoding="async" src="' + B + 'overview/' + d.tone + '.webp" width="' + d.ow + '" height="' + d.oh + '">' +
+    a.innerHTML = '<img class="fc-ov" alt="" decoding="async" src="' + B + 'overview/' + d.tone + '.webp" srcset="' + o + '-320.webp 320w, ' + (d.ow > 640 ? o + '-640.webp 640w, ' : '') + o + '.webp ' + d.ow + 'w" sizes="' + SIZES + '" width="' + d.ow + '" height="' + d.oh + '">' +
       '<span class="fc-label">' + d.label + '</span><span class="fc-count">' + fmt(d.n) + '</span>';
     li.appendChild(a); list.appendChild(li);
   });
