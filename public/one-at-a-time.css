@@ -1,0 +1,79 @@
+/* The torn collage pieces, one at a time (preview, December 28, 2026).
+   The staging is 0003-ONE-STAGE.html's: its ground, its big words, and an entrance for each piece that suits what the piece is.
+   One stage holds still in the window. Scrolling, Next, the arrow keys or a swipe brings the next piece on, and only one is ever there.
+   Nothing is added to a piece: no shadow, no glow, no frame. Never cropped, and never larger than its own pixels. */
+.ot { --stage: #0d0907; --say: #bcb3a3; --foot: 64px; --n: 24; --step: 70svh; --lid: 0px; --above: 0px; --lift: 0px; --gut: var(--pp-edge, 24px); position: relative; background: var(--stage); color: var(--say); margin-top: 14px; }
+.ot figure { margin: 0; }
+.ot-say { margin: 0; font-family: 'Libre Franklin', 'Inter', sans-serif; font-weight: 500; font-size: clamp(30px, 3.9vw, 56px); line-height: 1.14; letter-spacing: -.01em; text-wrap: balance; color: var(--say); }
+.ot-name { font: 400 18px/1.35 'Inter', sans-serif; color: var(--say); }
+.ot-next { display: none; }
+
+/* Without its script the page is a plain column of pieces, one under another. */
+.ot:not(.is-stage) { padding: 48px var(--gut) 80px; }
+.ot:not(.is-stage) .ot-one { padding: 90px 0 0; }
+.ot:not(.is-stage) .ot-one img { display: block; max-width: 100%; max-height: 88vh; width: auto; height: auto; margin: 0 auto 18px; }
+
+/* The stage */
+.ot.is-stage { height: calc(100svh + (var(--n) - 1) * var(--step)); }
+.ot.is-stage .ot-hold { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+.ot.is-stage .ot-say { position: absolute; z-index: 2; left: clamp(22px, 5vw, 72px); top: clamp(40px, 9svh, 96px); width: min(9.6em, 44vw); opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+.ot.is-stage.at-first .ot-say { opacity: 1; }
+.ot.is-stage .ot-one { position: absolute; inset: 0; pointer-events: none; }
+/* --ar is the piece's own shape; --hi how much of the stage's height it may take, --wi how much of the width; --cap its own pixels on this screen */
+.ot.is-stage .ot-one img { --high: calc((100svh - var(--foot) - var(--lid)) * var(--hi, .95)); position: absolute; display: block; max-width: none !important; max-height: none;
+  --w: min(calc(var(--wi, 90) * 1vw), calc(var(--high) * var(--ar)), var(--cap, 99999px)); width: var(--w); height: auto; aspect-ratio: var(--ar);
+  left: clamp(calc(var(--w) / 2), calc(var(--x, 50) * 1%), calc(100% - var(--w) / 2)); top: calc(var(--lid) + (100svh - var(--foot) - var(--lid)) * .5); translate: -50% -50%; opacity: 0; transition: opacity .28s ease; }
+.ot.is-stage .stands img { top: auto; bottom: var(--foot); translate: -50% 0; }
+.ot.is-stage .hangs img { top: var(--lid); translate: -50% 0; }
+.ot.is-stage .ot-one.on img { opacity: 1; }
+.ot.is-stage .ot-name { position: absolute; left: var(--gut); bottom: 0; height: var(--foot); display: flex; align-items: center; max-width: calc(100% - 150px); opacity: 0; transition: opacity .28s ease; }
+.ot.is-stage .ot-one.on .ot-name { opacity: 1; }
+.ot.is-stage .ot-next { position: absolute; z-index: 3; right: var(--gut); bottom: 0; height: var(--foot); display: inline-flex; align-items: center; gap: 8px; padding: 0 0 0 24px; border: 0; background: none; color: var(--say); font: 600 18px/1 'Inter', sans-serif; cursor: pointer; }
+.ot-next:focus-visible { outline: 2px solid var(--say); outline-offset: -8px; border-radius: 5px; }
+.ot.at-last .ot-next { visibility: hidden; }
+.ot-mark { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
+
+/* --lid is the header's height while it shows over the stage: the piece makes room, so the header never covers it.
+   The first piece shares the stage with the words, and stands whole above the fold while the header is still showing. */
+.ot.is-stage .ot-one.first img { --high: calc((100svh - var(--foot) - var(--lift)) * var(--hi, .95)); }
+.ot.is-stage .ot-one.first img { bottom: calc(var(--foot) + var(--above, 0px)); }
+.ot.is-stage .ot-one.first .ot-name, .ot.is-stage.at-first .ot-next { bottom: var(--above, 0px); }
+
+/* The entrances */
+@keyframes ot-walk { 0% { opacity: 0; transform: translate(46%, 0) rotate(0); } 10% { opacity: 1; } 16% { transform: translate(38%, -3%) rotate(-2.2deg); } 32% { transform: translate(29%, 0) rotate(1.4deg); } 48% { transform: translate(20%, -3%) rotate(-2.2deg); } 64% { transform: translate(11%, 0) rotate(1.4deg); } 82% { transform: translate(4%, -2.4%) rotate(-1.6deg); } 100% { opacity: 1; transform: none; } }
+@keyframes ot-walk-right { 0% { opacity: 0; transform: translate(-46%, 0) rotate(0); } 10% { opacity: 1; } 16% { transform: translate(-38%, -3%) rotate(2.2deg); } 32% { transform: translate(-29%, 0) rotate(-1.4deg); } 48% { transform: translate(-20%, -3%) rotate(2.2deg); } 64% { transform: translate(-11%, 0) rotate(-1.4deg); } 82% { transform: translate(-4%, -2.4%) rotate(1.6deg); } 100% { opacity: 1; transform: none; } }
+@keyframes ot-rise { from { opacity: 0; transform: translateY(26%); } 45% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes ot-lower { 0% { opacity: 0; transform: translateY(-70%) rotate(-5deg); } 14% { opacity: 1; } 68% { transform: translateY(0) rotate(2.2deg); } 85% { transform: translateY(0) rotate(-1deg); } 100% { opacity: 1; transform: none; } }
+@keyframes ot-roll { 0% { opacity: 0; transform: translateX(-75%) rotate(-215deg); } 14% { opacity: 1; } 82% { transform: translateX(2%) rotate(7deg); } 100% { opacity: 1; transform: none; } }
+@keyframes ot-setdown { 0% { opacity: 0; transform: translateY(-46%) rotate(2.5deg); } 18% { opacity: 1; } 62% { transform: translateY(0) rotate(1.4deg); } 78% { transform: translateY(-1.6%) rotate(-.6deg); } 100% { opacity: 1; transform: none; } }
+@keyframes ot-reach-left { 0% { opacity: 0; transform: translateX(58%); } 16% { opacity: 1; } 78% { transform: translateX(-2.5%); } 100% { opacity: 1; transform: none; } }
+@keyframes ot-reach-right { 0% { opacity: 0; transform: translateX(-58%); } 16% { opacity: 1; } 78% { transform: translateX(2.5%); } 100% { opacity: 1; transform: none; } }
+@keyframes ot-turn { 0% { opacity: 0; transform: rotate(-24deg) scale(.86); } 30% { opacity: 1; } 78% { transform: rotate(2.4deg) scale(1); } 100% { opacity: 1; transform: none; } }
+@keyframes ot-wobble { 0% { opacity: 0; transform: translateY(18%) rotate(-7deg); } 26% { opacity: 1; transform: translateY(0) rotate(5deg); } 48% { transform: rotate(-3.4deg); } 68% { transform: rotate(2deg); } 85% { transform: rotate(-.9deg); } 100% { opacity: 1; transform: none; } }
+@keyframes ot-fly { 0% { opacity: 0; transform: translate(60%, -46%) rotate(14deg); } 14% { opacity: 1; } 60% { transform: translate(6%, 5%) rotate(-4deg); } 100% { opacity: 1; transform: none; } }
+.ot-one.on.in img { animation: var(--come, ot-rise) var(--for, 1.2s) cubic-bezier(.25, .65, .25, 1) both; transform-origin: var(--from, 50% 100%); }
+.walks { --come: ot-walk; --for: 1.7s; } .walks-right { --come: ot-walk-right; --for: 1.7s; } .rises { --come: ot-rise; --for: 1s; }
+.lowered { --come: ot-lower; --for: 1.6s; --from: 50% -40%; } .rolls { --come: ot-roll; --for: 1.5s; --from: 50% 50%; } .set-down { --come: ot-setdown; --for: 1.1s; }
+.reaches { --come: ot-reach-left; } .reaches-right { --come: ot-reach-right; } .turns { --come: ot-turn; --from: 50% 50%; } .wobbles { --come: ot-wobble; --for: 1.5s; } .flies { --come: ot-fly; --for: 1.4s; --from: 50% 50%; }
+.ot-one.walks.on.in img, .ot-one.walks-right.on.in img { animation-timing-function: linear; }
+
+/* The phone: the whole width goes to the piece, and one swipe brings one piece */
+@media (max-width: 760px) {
+  .ot { --foot: 60px; }
+  .ot.is-stage .ot-one img { width: min(calc(var(--pw, 98) * 1vw), calc(var(--high) * var(--ar)), var(--cap, 99999px)); left: calc(var(--px, 50) * 1%); }
+  .ot.is-stage .stands img { bottom: auto; top: calc(var(--lid) + (100svh - var(--foot) - var(--lid)) * .52); translate: -50% -50%; }
+  .ot.is-stage .ot-say { left: 22px; top: 26px; width: calc(100% - 44px); font-size: clamp(30px, 8.6vw, 40px); }
+  .ot.is-stage .ot-one.first img { --high: calc((100svh - var(--foot) - var(--lift) - 84px) * var(--hi, .95)); top: auto; bottom: calc(var(--foot) + var(--above, 0px) + 1svh); translate: -50% 0; }
+  .ot-name { font-size: 17px; }
+  /* three wide pieces are turned a quarter on the phone, so they stand as tall as the screen lets them */
+  .ot.is-stage .ot-one.turned img, .ot.is-stage .ot-one.turned.on.in img { rotate: 90deg; width: min(calc(98vw * var(--ar)), var(--high), var(--cap, 99999px)); left: 50%; transform-origin: 50% 50%; }
+}
+@media (pointer: coarse) {
+  .ot { --step: 55svh; }
+  html:has(.ot.is-stage) { scroll-snap-type: y proximity; }
+  .ot-mark { scroll-snap-align: start; scroll-snap-stop: always; }
+  .ot-mark:first-child { scroll-snap-align: none; }
+  .theme-strip { scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) { .ot *, .ot.is-stage .ot-one img { animation: none !important; transition: none !important; } }
+html.pp-still .ot *, html.pp-still .ot.is-stage .ot-one img { animation: none !important; transition: none !important; }
