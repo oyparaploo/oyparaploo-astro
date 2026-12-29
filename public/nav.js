@@ -54,6 +54,8 @@
     function openFind() {
       lastFocus = document.activeElement; lineOff();
       find.classList.add('is-open'); h.classList.add('find-locked'); find.scrollTop = 0; find.focus();
+      var box = $('.find-search input', find);   /* the seven fixes, item 6 (December 28, 2026): the cursor in the box, on a mouse or trackpad; a touch screen keeps its keyboard down until the box is tapped */
+      if (box && matchMedia('(hover: hover) and (pointer: fine)').matches) box.focus({ preventScroll: true });
     }
     function closeFind() {
       if (!find.classList.contains('is-open')) return;
@@ -206,4 +208,59 @@
     marks();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+/* Next remembers the list (the seven fixes, item 5, SITE-ORDER\SEVEN-FIXES-BUILD, December 28, 2026). A writing opened from a
+   list of writings (Start here, Newest, a shelf, a subject page: any nav.rows or nav.gl-list) keeps that list for the visit; at
+   the foot of a writing whose address is in the kept list, Previous and Next point to its neighbours in that list. A writing
+   opened any other way keeps the year folder's Previous and Next, and the kept list is let go. */
+(function () {
+  var KEY = 'pp-list';
+  function norm(u) {
+    try {
+      var p = new URL(u, location.href);
+      if (p.origin !== location.origin) return '';
+      return p.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/+$/, '');
+    } catch (e) { return ''; }
+  }
+  function isWriting(p) { return /^\/words\/[^\/]+\/[^\/]+$/.test(p); }
+  function nameOf(a) {
+    var n = a.querySelector('.row-name, .gl-w-name');
+    var s = (n || a).textContent || '';
+    return s.replace(/\s+/g, ' ').replace(/\s*\u2192\s*$/, '').trim();
+  }
+  function keep(v) { try { if (v) sessionStorage.setItem(KEY, JSON.stringify(v)); else sessionStorage.removeItem(KEY); } catch (e) {} }
+  function kept() { try { var v = sessionStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || a.closest('.wp-seq-link')) return;           /* Previous and Next themselves carry the list on */
+    var to = norm(a.href);
+    if (!isWriting(to)) return;
+    var list = a.closest('nav.rows, nav.gl-list');
+    if (!list) { keep(null); return; }
+    var items = [], seen = {};
+    Array.prototype.forEach.call(list.querySelectorAll('a[href]'), function (x) {
+      var p = norm(x.href);
+      if (isWriting(p) && !seen[p]) { seen[p] = 1; items.push([p, nameOf(x)]); }
+    });
+    if (items.length > 1) keep({ from: norm(location.href), items: items }); else keep(null);
+  }, true);
+  function apply() {
+    var next = document.querySelector('a.wp-seq-link.wp-next'), prev = document.querySelector('a.wp-seq-link.wp-prev');
+    if (!next && !prev) return;
+    var v = kept();
+    if (!v || !v.items || !v.items.length) return;
+    var here = norm(location.href), i = -1, k;
+    for (k = 0; k < v.items.length; k++) if (v.items[k][0] === here) { i = k; break; }
+    if (i < 0) return;
+    function set(a, item) {
+      if (!a || !item) return;
+      a.setAttribute('href', item[0] + '/');
+      var t = a.querySelector('.wp-seq-title');
+      if (t && item[1]) t.textContent = item[1];
+    }
+    if (i + 1 < v.items.length) set(next, v.items[i + 1]);
+    if (i > 0) set(prev, v.items[i - 1]);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
 })();
