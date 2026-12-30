@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<script src="/still.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Darr gah Ditta ( spoken for Whale Island ): a sound-play by Paraploo, spoken and lit phrase by phrase.">
+<title>Darr gah Ditta ( spoken for Whale Island ) · Paraploo</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--btn:#1d2128;--btnh:#262b33;--ico:#c9c1d6;--track:#2a2f38;--played:#8f7fa8;--bg:#101216;--tx:#f3f1ec;--dim:#98a0aa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.6}
+h1,h2{margin:0}
+header{padding:48px 6vw 20px;max-width:1100px}
+h1{font-family:'Lora',serif;font-weight:400;font-size:clamp(1.6rem,1.2rem + 1.2vw,2.5rem);line-height:1.18;letter-spacing:-0.01em}
+/*A*/body{background:linear-gradient(160deg,#080b10 0%,#0a1820 38%,#0b2a30 70%,#0a1d26 100%);background-size:220% 220%;animation:drift 120s ease-in-out infinite alternate}
+@keyframes drift{from{background-position:0% 0%}to{background-position:100% 100%}}
+@media(prefers-reduced-motion:reduce){body{animation:none}}
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still body { animation:none }
+
+/*C*/#rip{position:fixed;left:50%;top:50%;width:40vmin;height:40vmin;margin:-20vmin 0 0 -20vmin;border-radius:50%;pointer-events:none;opacity:0;border:1px solid rgba(170,225,230,.35);box-shadow:0 0 60px rgba(120,200,210,.15),inset 0 0 60px rgba(120,200,210,.08);z-index:1}
+#rip.go{animation:rip 9s ease-out forwards}
+@keyframes rip{0%{transform:scale(.05);opacity:.0}8%{opacity:.7}100%{transform:scale(4.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){#rip{display:none}}
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still #rip { display:none }
+
+.player{position:sticky;top:0;z-index:5;background:transparent;backdrop-filter:blur(8px);padding:12px 6vw}
+.player audio{width:100%;max-width:1100px;display:block}
+.bar{display:flex;align-items:center;gap:14px;max-width:1100px;height:56px;font-size:16px}
+.bar button{width:44px;height:44px;border-radius:50%;border:0;background:var(--btn);color:var(--ico);font-size:11px;line-height:1;cursor:pointer;flex:none;padding:0;display:flex;align-items:center;justify-content:center}
+.bar button:hover{background:var(--btnh)}
+#tm{font-variant-numeric:tabular-nums;color:var(--dim);flex:none;min-width:96px;opacity:.85}
+.bar input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:20px;margin:0;cursor:pointer}
+#seek{flex:1;--p:0%}
+#vi{flex:none;color:var(--dim);opacity:.7;margin-left:10px}
+#vol{width:64px;flex:none;--p:100%;opacity:.8;--played:#5f9c97;--track:#243438}
+.bar input[type=range]::-webkit-slider-runnable-track{height:2px;border-radius:1px;background:linear-gradient(to right,var(--played) var(--p),var(--track) var(--p))}
+.bar input[type=range]::-moz-range-track{height:2px;border-radius:1px;background:var(--track)}
+.bar input[type=range]::-moz-range-progress{height:2px;border-radius:1px;background:var(--played)}
+.bar input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:8px;border-radius:50%;background:var(--played);border:0;margin-top:-3px}
+.bar input[type=range]::-moz-range-thumb{width:8px;height:8px;border-radius:50%;background:var(--played);border:0}
+@media(max-width:700px){#vol,#vi{display:none}}
+.look{padding:56px 6vw}
+#l1{max-width:1100px;font-family:'Lora',serif;font-size:34px;line-height:1.7}
+#l1 .ph{display:inline-block;margin:0 .3em .1em 0;padding:0 .1em;color:var(--tx);opacity:.3;transition:opacity 4s ease,text-shadow 4s ease}
+#l1 .ph.on{opacity:1;text-shadow:0 0 22px var(--c),0 0 6px var(--c);transition:opacity .5s ease,text-shadow .5s ease}
+#l1 .ph.done{opacity:.5}
+#l1 .gap{display:inline-block;width:.7em}
+#l2{max-width:760px;margin:0 auto;text-align:center;font-family:'Lora',serif;font-size:32px;line-height:1.35}
+#l2 .ln{padding:.28em 0;opacity:.18;transition:opacity 3.5s ease,transform .8s;transform:translateY(6px)}
+#l2 .ln.on{opacity:1;transform:none;transition:opacity .6s ease,transform .8s}
+#l2 .ln.done{opacity:.5;transform:none}
+#l2 .ln i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:.7em;vertical-align:middle;box-shadow:0 0 12px var(--c)}
+#l2 .rest{height:2.2em}
+#l2{display:none}
+@media(max-width:700px){#l1{display:none}#l2{display:block;font-size:26px;min-height:60vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* The Still switch: the same calm when the visitor pressed Still. */
+html.pp-still * { transition:none!important }
+
+</style><link rel="stylesheet" href="/nav.css">
+<script src="/nav.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://paraploo.com/#organization",
+      "name": "Paraploo",
+      "alternateName": "Oyparaploo",
+      "url": "https://paraploo.com/",
+      "founder": { "@id": "https://paraploo.com/#person" },
+      "sameAs": [
+        "https://www.youtube.com/@oyparaploo",
+        "https://www.reddit.com/user/oyparaploo/",
+        "https://bsky.app/profile/paraploo.com"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://paraploo.com/#person",
+      "name": "B. W. Otto",
+      "description": "Paraploo is the practice of B. W. Otto, multisensory visual artist in the Twin Cities, Minnesota. Works consist of Writings; Marks (pen drawings); Placings, or placemaking projects, pictures and spoken word of handmade things, and of found things changed or affected with tools; Mosaics and Collages. We call it Wonderful Garbage.",
+      "url": "https://paraploo.com/",
+      "worksFor": { "@id": "https://paraploo.com/#organization" },
+      "sameAs": [
+        "https://www.youtube.com/@oyparaploo",
+        "https://www.reddit.com/user/oyparaploo/",
+        "https://bsky.app/profile/paraploo.com"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paraploo.com/#website",
+      "name": "Paraploo",
+      "url": "https://paraploo.com/",
+      "publisher": { "@id": "https://paraploo.com/#organization" }
+    }
+  ]
+}
+</script>
+<script src="/page-change.js"></script>
+<meta property="og:title" content="Darr gah Ditta ( spoken for Whale Island )">
+<meta property="og:description" content="Darr gah Ditta ( spoken for Whale Island ): a sound-play by Paraploo, spoken and lit phrase by phrase.">
+<meta property="og:image" content="https://media.paraploo.com/site/images/physical/believable/Believable%203%20B-600.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://paraploo.com/spoken-for-whale-island">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://paraploo.com/spoken-for-whale-island">
+</head><body>
+<header><h1>Darr gah Ditta ( spoken for Whale Island )</h1>
+</header>
+<div class="player"><audio id="au" preload="metadata" src="/spoken-audio/whale-island.mp3"></audio>
+<div class="bar"><button id="pp" type="button" aria-label="Play"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor" transform="translate(-.5 0)"/></svg></button><span id="tm">0:00 / 0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Timeline"><svg id="vi" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path id="w1" d="M15.5 9a4 4 0 0 1 0 6"/><path id="w2" d="M18 6.5a8 8 0 0 1 0 11"/><path id="wx" style="display:none" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><input id="vol" type="range" min="0" max="100" value="100" aria-label="Volume" title="Volume"></div></div>
+<div id="rip"></div>
+<section class="look"><div id="l1"></div><div id="l2"></div></section>
+<script>
+var P=[["fu lay toedy", "soft"], ["keh shay swa zeh", "rise"], ["shiska kejay sisca", "rush"], ["bah na kay koe nay", "sing"], ["si va da say", "whisper"], ["un non tay shun un tun un", "growl"], ["stay ehna kar ka nun", "linger"], ["peu ton liber dair", "loud"], ["O", "linger", "long"], ["on nam ahsee", "soft"], ["doan daye flah", "rush"], ["ooo soelay kwish hown", "sing"], ["sot sue peh", "whisper"], ["saat supee", "rise"], ["ealah vet tu", "growl"], ["jehla va sah", "sing"], ["dis onay ven dahh ah", "linger"], ["boe dee boe dee", "rush"], ["low voe la key so", "loud"], ["O", "whisper", "long"], ["so", "soft", "long"], ["deh cah", "rise"], ["der lah kwea", "whisper"], ["darr gah ditta", "growl"], ["koo kwa lahh", "sing"], ["soan stah yee", "loud"], ["koan toan sari eahm", "linger"], ["ja doen ah sah", "rush"], ["tu", "whisper", "long"], ["toan ta dair aye zoan", "rise"], ["dut da fare row da may", "growl"], ["nu shap ooo flahp", "rush"], ["tu toe tahn ehh fless", "sing"], ["da threa nah", "linger"], ["di da doe", "whisper"], ["flix oan sis en oah pay li", "loud"], ["la veesh ooo sah", "soft"], ["ehlay foe low", "sing"], ["eeh plahn ta mun", "growl"], ["soe la fee", "whisper"], ["way se nah dee", "rise"], ["eh see", "rush", "long"], ["blo dah scin di fute", "loud"], ["twa flea doe na flay", "sing"], ["naye zah vere", "soft"], ["se vey onna", "whisper"], ["fore loan tere oon", "linger"], ["leh toe fea", "soft"]];
+var COL={whisper:'#7ec8ff',soft:'#a9e0c1',rise:'#ffb3d1',rush:'#ffa86b',linger:'#c3b1ff',growl:'#d9a066',sing:'#7fe3d0',loud:'#ffffff'};
+var groups=[document.getElementById('l1'),document.getElementById('l2')];
+var els=[[],[]];
+P.forEach(function(p,i){
+ var c=COL[p[1]];
+ var a=document.createElement('span');a.className='ph';a.style.setProperty('--c',c);a.textContent=p[0];groups[0].appendChild(a);els[0].push(a);
+ var b=document.createElement('div');b.className='ln';b.style.setProperty('--c',c);b.appendChild(document.createElement('i'));b.appendChild(document.createTextNode(p[0]));groups[1].appendChild(b);els[1].push(b);
+ if(p[2]){var r=document.createElement('div');r.className='rest';groups[1].appendChild(r);var g=document.createElement('span');g.className='gap';groups[0].appendChild(g);}
+});
+var TM=[[[0, 1.36]], [[3.44, 5.03]], [[6.18, 7.91]], [[8.8, 10.05]], [[13.08, 14.19]], [[15.28, 17.57]], [[18.76, 20.36]], [[20.42, 21.75]], [[24.24, 24.88]], [[25.0, 26.0]], [[26.12, 27.27]], [[28.4, 29.77]], [[33.1, 34.16]], [[34.28, 35.64]], [[35.7, 36.29], [37.29, 37.84]], [[37.9, 38.91]], [[41.2, 42.84]], [[42.9, 44.04]], [[44.22, 45.69]], [[48.48, 48.96]], [[49.25, 49.52]], [[49.64, 50.5]], [[50.62, 51.64]], [[51.7, 53.01]], [[58.49, 59.38]], [[59.44, 60.76]], [[60.82, 62.2]], [[62.26, 63.47]], [[66.59, 67.04]], [[67.1, 68.56]], [[68.62, 70.34]], [[70.4, 71.81]], [[74.3, 75.76]], [[75.82, 76.9]], [[76.96, 77.61]], [[79.24, 81.37]], [[84.11, 85.25]], [[86.26, 87.78]], [[87.84, 89.26]], [[89.38, 90.27]], [[93.36, 94.62]], [[94.68, 95.42]], [[95.6, 97.56]], [[97.62, 99.33]], [[101.74, 102.96]], [[103.02, 103.87]], [[104.88, 106.06]], [[106.18, 107.46]]];
+var au=document.getElementById('au');
+function upd(){
+ var t=au.currentTime,cur=-1,past=-1;
+ for(var i=0;i<TM.length;i++){
+  var on=false,last=TM[i][TM[i].length-1][1];
+  for(var j=0;j<TM[i].length;j++){if(t>=TM[i][j][0]-0.1&&t<=TM[i][j][1]+0.3)on=true}
+  if(on)cur=i;
+  if(t>last+0.3)past=i;
+ }
+ els.forEach(function(arr){arr.forEach(function(e,i){e.classList.toggle('on',i===cur);e.classList.toggle('done',i<=past&&i!==cur)})});
+}
+function loop(){upd();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+au.addEventListener('seeked',upd);
+au.addEventListener('ended',function(){els.forEach(function(a){a.forEach(function(e){e.classList.remove('on');e.classList.add('done')})})});
+
+var pp=document.getElementById('pp'),sk=document.getElementById('seek'),vl=document.getElementById('vol'),tmEl=document.getElementById('tm');
+function fmt(x){x=Math.floor(x||0);return Math.floor(x/60)+':'+('0'+(x%60)).slice(-2)}
+function paint(){var d=au.duration||0,t=au.currentTime||0;tmEl.textContent=fmt(t)+' / '+fmt(d);if(d){sk.value=Math.round(t/d*1000);sk.style.setProperty('--p',(t/d*100)+'%')}}
+pp.addEventListener('click',function(){if(au.paused)au.play();else au.pause()});
+au.addEventListener('play',function(){pp.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx=".6" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" rx=".6" fill="currentColor"/></svg>';pp.setAttribute('aria-label','Pause')});
+au.addEventListener('pause',function(){pp.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor" transform="translate(-.5 0)"/></svg>';pp.setAttribute('aria-label','Play')});
+au.addEventListener('timeupdate',paint);au.addEventListener('loadedmetadata',paint);au.addEventListener('ended',function(){pp.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor" transform="translate(-.5 0)"/></svg>'});
+sk.addEventListener('input',function(){if(au.duration){au.currentTime=sk.value/1000*au.duration;paint();upd()}});
+function vicon(){var v=+vl.value;document.getElementById('w1').style.display=(v>=34)?'':'none';document.getElementById('w2').style.display=(v>=67)?'':'none';document.getElementById('wx').style.display=(v===0)?'':'none'}
+vl.addEventListener('input',function(){au.volume=vl.value/100;vl.style.setProperty('--p',vl.value+'%');vicon()});
+
+
+var rip=document.getElementById('rip'),ripDone=false;
+au.addEventListener('timeupdate',function(){var t=au.currentTime;if(t>=53.05&&t<56&&!ripDone){ripDone=true;rip.classList.remove('go');void rip.offsetWidth;rip.classList.add('go')}if(t<52)ripDone=false});
+</script></body></html>
