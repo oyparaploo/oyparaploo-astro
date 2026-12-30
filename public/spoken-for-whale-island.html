@@ -2,10 +2,17 @@
 <html lang="en"><head><meta charset="utf-8">
 <script src="/still.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Darr gah Ditta ( spoken for Whale Island ): a sound-play by Paraploo, spoken and lit phrase by phrase.">
+<meta name="theme-color" content="#080b10">
+<meta property="og:title" content="Darr gah Ditta ( spoken for Whale Island )">
+<meta property="og:description" content="Darr gah Ditta ( spoken for Whale Island ): a sound-play by Paraploo, spoken and lit phrase by phrase.">
+<meta property="og:image" content="https://paraploo.com/spoken-audio/whale-island-share.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://paraploo.com/spoken-for-whale-island">
+<meta name="twitter:card" content="summary_large_image">
 <title>Darr gah Ditta ( spoken for Whale Island ) · Paraploo</title>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--btn:#1d2128;--btnh:#262b33;--ico:#c9c1d6;--track:#2a2f38;--played:#8f7fa8;--bg:#101216;--tx:#f3f1ec;--dim:#98a0aa}
+:root{color-scheme:dark;--btn:#1d2128;--btnh:#262b33;--ico:#c9c1d6;--track:#2a2f38;--played:#8f7fa8;--bg:#101216;--tx:#f3f1ec;--dim:#98a0aa}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.6}
 h1,h2{margin:0}
@@ -25,13 +32,16 @@ html.pp-still body { animation:none }
 html.pp-still #rip { display:none }
 
 .player{position:sticky;top:0;z-index:5;background:transparent;backdrop-filter:blur(8px);padding:12px 6vw}
+.player::before{content:'';position:absolute;inset:0 0 -28px;z-index:-1;background:linear-gradient(#08131a 62%,rgba(8,19,26,0));opacity:0;transition:opacity .5s ease;pointer-events:none}
+.player.up{backdrop-filter:none}
+.player.up::before{opacity:1}
 .player audio{width:100%;max-width:1100px;display:block}
 .bar{display:flex;align-items:center;gap:14px;max-width:1100px;height:56px;font-size:16px}
 .bar button{width:44px;height:44px;border-radius:50%;border:0;background:var(--btn);color:var(--ico);font-size:11px;line-height:1;cursor:pointer;flex:none;padding:0;display:flex;align-items:center;justify-content:center}
 .bar button:hover{background:var(--btnh)}
 #tm{font-variant-numeric:tabular-nums;color:var(--dim);flex:none;min-width:96px;opacity:.85}
-.bar input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:20px;margin:0;cursor:pointer}
-#seek{flex:1;--p:0%}
+.bar input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:44px;margin:0;cursor:pointer}
+#seek{flex:1;min-width:0;touch-action:none;--p:0%}
 #vi{flex:none;color:var(--dim);opacity:.7;margin-left:10px}
 #vol{width:64px;flex:none;--p:100%;opacity:.8;--played:#5f9c97;--track:#243438}
 .bar input[type=range]::-webkit-slider-runnable-track{height:2px;border-radius:1px;background:linear-gradient(to right,var(--played) var(--p),var(--track) var(--p))}
@@ -101,18 +111,12 @@ html.pp-still * { transition:none!important }
 }
 </script>
 <script src="/page-change.js"></script>
-<meta property="og:title" content="Darr gah Ditta ( spoken for Whale Island )">
-<meta property="og:description" content="Darr gah Ditta ( spoken for Whale Island ): a sound-play by Paraploo, spoken and lit phrase by phrase.">
-<meta property="og:image" content="https://media.paraploo.com/site/images/physical/believable/Believable%203%20B-600.webp">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://paraploo.com/spoken-for-whale-island">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://paraploo.com/spoken-for-whale-island">
 </head><body>
 <header><h1>Darr gah Ditta ( spoken for Whale Island )</h1>
 </header>
-<div class="player"><audio id="au" preload="metadata" src="/spoken-audio/whale-island.mp3"></audio>
-<div class="bar"><button id="pp" type="button" aria-label="Play"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor" transform="translate(-.5 0)"/></svg></button><span id="tm">0:00 / 0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Timeline"><svg id="vi" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path id="w1" d="M15.5 9a4 4 0 0 1 0 6"/><path id="w2" d="M18 6.5a8 8 0 0 1 0 11"/><path id="wx" style="display:none" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><input id="vol" type="range" min="0" max="100" value="100" aria-label="Volume" title="Volume"></div></div>
+<div class="player"><audio id="au" preload="none" src="/spoken-audio/whale-island.mp3"></audio>
+<div class="bar"><button id="pp" type="button" aria-label="Play"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor" transform="translate(-.5 0)"/></svg></button><span id="tm">0:00 / 1:51</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Timeline"><svg id="vi" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path id="w1" d="M15.5 9a4 4 0 0 1 0 6"/><path id="w2" d="M18 6.5a8 8 0 0 1 0 11"/><path id="wx" style="display:none" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><input id="vol" type="range" min="0" max="100" value="100" aria-label="Volume" title="Volume"></div></div>
 <div id="rip"></div>
 <section class="look"><div id="l1"></div><div id="l2"></div></section>
 <script>
@@ -128,29 +132,78 @@ P.forEach(function(p,i){
 });
 var TM=[[[0, 1.36]], [[3.44, 5.03]], [[6.18, 7.91]], [[8.8, 10.05]], [[13.08, 14.19]], [[15.28, 17.57]], [[18.76, 20.36]], [[20.42, 21.75]], [[24.24, 24.88]], [[25.0, 26.0]], [[26.12, 27.27]], [[28.4, 29.77]], [[33.1, 34.16]], [[34.28, 35.64]], [[35.7, 36.29], [37.29, 37.84]], [[37.9, 38.91]], [[41.2, 42.84]], [[42.9, 44.04]], [[44.22, 45.69]], [[48.48, 48.96]], [[49.25, 49.52]], [[49.64, 50.5]], [[50.62, 51.64]], [[51.7, 53.01]], [[58.49, 59.38]], [[59.44, 60.76]], [[60.82, 62.2]], [[62.26, 63.47]], [[66.59, 67.04]], [[67.1, 68.56]], [[68.62, 70.34]], [[70.4, 71.81]], [[74.3, 75.76]], [[75.82, 76.9]], [[76.96, 77.61]], [[79.24, 81.37]], [[84.11, 85.25]], [[86.26, 87.78]], [[87.84, 89.26]], [[89.38, 90.27]], [[93.36, 94.62]], [[94.68, 95.42]], [[95.6, 97.56]], [[97.62, 99.33]], [[101.74, 102.96]], [[103.02, 103.87]], [[104.88, 106.06]], [[106.18, 107.46]]];
 var au=document.getElementById('au');
+/* The whole sound is fetched once and played from that copy, because the site's server cannot start a sound part way through:
+   without this, a jump on the timeline falls back to the beginning. Until the copy is here, Play streams the sound as usual. */
+var LEN=111.38,whole=null,own=false,want=null,again=false;
+function now(){return want!==null?want:au.currentTime}
+function swap(t,go){own=true;want=t;again=go;au.src=whole;au.load()}
+function jump(t){
+ follow=true;
+ if(own&&want===null&&au.readyState>0)au.currentTime=t;
+ else if(own||!whole)want=t;
+ else swap(t,!au.paused);
+ paint();upd();
+}
+au.addEventListener('loadedmetadata',function(){
+ if(!own||want===null)return;
+ var t=want;want=null;if(t)au.currentTime=t;
+ if(again){again=false;start()}
+});
+fetch(au.getAttribute('src')).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
+ whole=URL.createObjectURL(b);
+ if(want!==null)swap(want,!au.paused);else if(au.paused&&!au.currentTime)swap(0,false);
+}).catch(function(){want=null;paint()});
+/* The page keeps the phrase being said in view, and stops doing so once the visitor scrolls away from it. */
+var follow=true,hold=false,bar=document.querySelector('.player');
+function calm(){return window.ppCalm?window.ppCalm():matchMedia('(prefers-reduced-motion:reduce)').matches}
+function keep(i){
+ var e=els[0][i].offsetParent?els[0][i]:els[1][i],b=e.getBoundingClientRect(),h=innerHeight,top=bar.getBoundingClientRect().bottom;
+ if(b.top>=top&&b.bottom<=h)follow=true;
+ if(hold||!follow||(b.top>=top&&b.bottom<=h*.72))return;
+ var y=Math.max(0,scrollY+b.top-Math.max(70+24,h*.36));if(y<140&&b.bottom+scrollY<=h)y=0;
+ scrollTo({top:y,behavior:calm()?'auto':'smooth'});
+}
+/* While the visitor is dragging along the timeline the page stays still; on letting go it moves to that place. */
+function land(){var i=0,t=now();while(i<TM.length-1&&t>TM[i][TM[i].length-1][1]+.3)i++;keep(i)}
+addEventListener('pointerdown',function(e){if(e.target===sk)hold=true});
+['pointerup','pointercancel'].forEach(function(n){addEventListener(n,function(){if(hold){hold=false;follow=true;land()}})});
+['wheel','touchmove'].forEach(function(n){addEventListener(n,function(e){if(e.target!==sk)follow=false},{passive:true})});
+addEventListener('keydown',function(e){if(/^(Page|Home|End|Arrow(Up|Down))/.test(e.key)&&e.target.type!=='range')follow=false});
+var lit=null;
+function under(){bar.classList.toggle('up',scrollY>40&&bar.getBoundingClientRect().top<=0)}
+addEventListener('scroll',under,{passive:true});under();
 function upd(){
- var t=au.currentTime,cur=-1,past=-1;
+ var t=now(),cur=-1,past=-1;
  for(var i=0;i<TM.length;i++){
   var on=false,last=TM[i][TM[i].length-1][1];
   for(var j=0;j<TM[i].length;j++){if(t>=TM[i][j][0]-0.1&&t<=TM[i][j][1]+0.3)on=true}
   if(on)cur=i;
   if(t>last+0.3)past=i;
  }
+ if(lit===cur+','+past)return;
+ lit=cur+','+past;
  els.forEach(function(arr){arr.forEach(function(e,i){e.classList.toggle('on',i===cur);e.classList.toggle('done',i<=past&&i!==cur)})});
+ if(cur>=0&&(!au.paused||want!==null||au.currentTime))keep(cur);
 }
-function loop(){upd();requestAnimationFrame(loop)}
-requestAnimationFrame(loop);
+function loop(){upd();if(!au.paused)requestAnimationFrame(loop)}
+upd();
+au.addEventListener('playing',function(){requestAnimationFrame(loop)});
 au.addEventListener('seeked',upd);
-au.addEventListener('ended',function(){els.forEach(function(a){a.forEach(function(e){e.classList.remove('on');e.classList.add('done')})})});
+au.addEventListener('ended',upd);
 
 var pp=document.getElementById('pp'),sk=document.getElementById('seek'),vl=document.getElementById('vol'),tmEl=document.getElementById('tm');
 function fmt(x){x=Math.floor(x||0);return Math.floor(x/60)+':'+('0'+(x%60)).slice(-2)}
-function paint(){var d=au.duration||0,t=au.currentTime||0;tmEl.textContent=fmt(t)+' / '+fmt(d);if(d){sk.value=Math.round(t/d*1000);sk.style.setProperty('--p',(t/d*100)+'%')}}
-pp.addEventListener('click',function(){if(au.paused)au.play();else au.pause()});
+function paint(){var d=au.duration||LEN,t=now(),s=fmt(t)+' / '+fmt(d);if(tmEl.textContent!==s)tmEl.textContent=s;sk.value=Math.round(t/d*1000);sk.style.setProperty('--p',(t/d*100)+'%');sk.setAttribute('aria-valuetext',fmt(t)+' of '+fmt(d))}
+function start(){var p=au.play();if(p&&p.catch)p.catch(function(){if(au.paused&&!again)au.dispatchEvent(new Event('pause'))})}
+pp.addEventListener('click',function(){if(au.paused){follow=true;lit=null;start()}else au.pause()});
 au.addEventListener('play',function(){pp.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx=".6" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" rx=".6" fill="currentColor"/></svg>';pp.setAttribute('aria-label','Pause')});
 au.addEventListener('pause',function(){pp.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor" transform="translate(-.5 0)"/></svg>';pp.setAttribute('aria-label','Play')});
 au.addEventListener('timeupdate',paint);au.addEventListener('loadedmetadata',paint);au.addEventListener('ended',function(){pp.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor" transform="translate(-.5 0)"/></svg>'});
-sk.addEventListener('input',function(){if(au.duration){au.currentTime=sk.value/1000*au.duration;paint();upd()}});
+sk.addEventListener('input',function(){jump(sk.value/1000*(au.duration||LEN))});
+sk.addEventListener('keydown',function(e){var k={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5}[e.key];if(k){e.preventDefault();follow=true;jump(Math.min(Math.max(now()+k,0),(au.duration||LEN)-.1))}});
+/* Touch: a finger anywhere on the line moves the sound there, not only on the small dot. */
+['touchstart','touchmove'].forEach(function(n){sk.addEventListener(n,function(e){e.preventDefault();var b=sk.getBoundingClientRect(),x=(e.touches[0].clientX-b.left)/b.width;jump(Math.min(Math.max(x,0),.999)*(au.duration||LEN))},{passive:false})});
+if('mediaSession' in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:'Darr gah Ditta ( spoken for Whale Island )',artist:'Paraploo',artwork:[{src:'/spoken-audio/whale-island-share.jpg',sizes:'1200x630',type:'image/jpeg'}]});
 function vicon(){var v=+vl.value;document.getElementById('w1').style.display=(v>=34)?'':'none';document.getElementById('w2').style.display=(v>=67)?'':'none';document.getElementById('wx').style.display=(v===0)?'':'none'}
 vl.addEventListener('input',function(){au.volume=vl.value/100;vl.style.setProperty('--p',vl.value+'%');vicon()});
 
