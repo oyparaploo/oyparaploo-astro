@@ -33,6 +33,10 @@ html[data-theme="dark"] {
 .pp-find-btn { gap: 9px; border: 0; background: none; padding: 0 0 0 34px; margin: 0; cursor: pointer; border-left: 1px solid var(--pp-line); border-radius: 0; }
 .pp-find-btn svg { width: 19px; height: 19px; flex: 0 0 auto; }
 .pp-words a:focus-visible, .pp-find-btn:focus-visible, .pp-mark:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 3px; }
+/* The menu underline (SITE-ORDER/MENU-UNDERLINE-BUILD, December 30, 2026): the section a page stands in, 1 pixel thick, 8 pixels below the word (nav_trails.py marks it). */
+.pp-words a.is-here { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
+/* With no small line above it, a page's band starts right under the header. A page that keeps a small line keeps its strip. */
+.pp-head + .pp-room-main > :is(.in-band, .cs-noir, .ot):first-child { margin-top: 0; }
 .pp-head a:hover, .pp-head a:focus, .pp-head a:visited, .pp-foot a:hover, .pp-foot a:visited, .find a:hover, .find a:visited { color: var(--ink); }
 /* One line under the header when a word is pointed at. Nothing drops down and nothing below moves. */
 .pp-line { position: absolute; left: 0; right: 0; top: 100%; margin: 1px 0 0; background: var(--ground); border-bottom: 1px solid var(--pp-line); padding: 13px var(--pp-edge) 14px; text-align: right; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 18px; line-height: 1.35; letter-spacing: normal; color: var(--ink); opacity: 0; visibility: hidden; transition: opacity 0.18s ease, visibility 0s linear 0.18s; pointer-events: none; }
