@@ -6,7 +6,7 @@ window.BY_COLOUR = [
   "swatch": "#781e1b",
   "groundLight": "#efe4e4",
   "groundDark": "#3c1210",
-  "count": 2529
+  "count": 2506
  },
  {
   "key": "orange",
@@ -14,7 +14,7 @@ window.BY_COLOUR = [
   "swatch": "#c9834a",
   "groundLight": "#f3e4d7",
   "groundDark": "#2b1d12",
-  "count": 3851
+  "count": 3846
  },
  {
   "key": "brown",
@@ -22,7 +22,7 @@ window.BY_COLOUR = [
   "swatch": "#613e21",
   "groundLight": "#eae6e2",
   "groundDark": "#2c1d11",
-  "count": 8076
+  "count": 7951
  },
  {
   "key": "yellow",
@@ -30,7 +30,7 @@ window.BY_COLOUR = [
   "swatch": "#c8ad27",
   "groundLight": "#efe7c0",
   "groundDark": "#251e0b",
-  "count": 1325
+  "count": 1322
  },
  {
   "key": "olive",
@@ -94,7 +94,7 @@ window.BY_COLOUR = [
   "swatch": "#787878",
   "groundLight": "#e7e7e7",
   "groundDark": "#221f1e",
-  "count": 2539
+  "count": 2538
  },
  {
   "key": "bw",
