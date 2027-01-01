@@ -795,8 +795,8 @@ dark();if(window.MutationObserver)new MutationObserver(dark).observe(h,{attribut
 <div class="fr-ground" aria-hidden="true"><img alt=""></div>
 <div class="fr-in">
 <div class="fr-words">
-<p class="fr-say">Most everything here was made by hand or mouse, in the base of a house, garage, yard, in Saint Paul, Minnesota.</p>
-<p class="fr-then">Writings come first, then pictures of physical things and what we visualize in the mind's eye.</p>
+<p class="fr-say">Almost everything was conceived and made in the base of a bungalow, separate garage, and on a hackberry fertile yard.</p>
+<p class="fr-then">Writings come first, then drawings, then camera recordings of physical things. What we assemble in our mind.</p>
 </div>
 <a class="fr-pic"><img alt=""></a>
 </div>
@@ -824,11 +824,11 @@ function fit(){const C=room.querySelector('.fr-words').clientWidth;els.forEach(e
   const m=document.createElement('span');m.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';e.appendChild(m);const t=[];
   for(let i=0;i<N;i++){t[i]=[];for(let j=i+1;j<=N;j++){m.textContent=w.slice(i,j).join(' ');t[i][j]=m.getBoundingClientRect().width;}}e.removeChild(m);
   let best=null;
-  for(let k=2;k<=8&&k<=N;k++){const ways=[];for(let i=0;i<N;i++)for(let j=i+1;j<=N;j++)ways.push(t[i][j]);
+  for(let k=e.classList.contains('fr-say')?3:2;k<=8&&k<=N;k++){const ways=[];for(let i=0;i<N;i++)for(let j=i+1;j<=N;j++)ways.push(t[i][j]);
     /* the split into k lines whose longest and shortest are closest */
     ways.forEach(W=>{if(W<t[0][N]/k*.9||W>t[0][N]/k*1.4)return;const B=[],F=[];for(let r=0;r<=k;r++){B.push(Array(N+1).fill(0));F.push(Array(N+1).fill(-1));}B[0][0]=1e9;
       for(let r=1;r<=k;r++)for(let j=r;j<=N;j++)for(let i=r-1;i<j;i++){if(!B[r-1][i]||t[i][j]>W+.01)continue;const v=Math.min(B[r-1][i],t[i][j]);if(v>B[r][j]){B[r][j]=v;F[r][j]=i;}}
-      if(!B[k][N])return;const spread=W/B[k][N],size=C/W*base;if(spread>1.16||size<17)return;const score=Math.abs(Math.log(size*Math.sqrt(spread)/base))+1.5*Math.log(spread);
+      if(!B[k][N])return;const spread=W/B[k][N],size=C/W*base;if(spread>1.16||size<17||(e.classList.contains('fr-then')&&size>.7*parseFloat(getComputedStyle(room.querySelector('.fr-say .fr-ln')||els[0]).fontSize)))return;const score=Math.abs(Math.log(size*Math.sqrt(spread)/base))+1.5*Math.log(spread);
       if(!best||score<best.score){const cut=[];let j=N;for(let r=k;r>0;r--){const i=F[r][j];cut.unshift([i,j]);j=i;}best={score,cut};}});}
   if(!best)return;e.textContent='';e.classList.add('fr-fit');
   best.cut.forEach(([i,j],at)=>{if(at)e.appendChild(document.createTextNode(' '));const s=document.createElement('span');s.className='fr-ln';s.textContent=w.slice(i,j).join(' ');s.style.fontSize=(base*C/t[i][j]).toFixed(2)+'px';e.appendChild(s);});});}
@@ -1455,6 +1455,23 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setup);else se
 }
 }
 </script>
+
+<style>
+/* The link to Salt of the River Star (January 1, 2027). The whole band is one link. No lines. */
+.spine-six{border-bottom:0}
+.spine-river{box-sizing:border-box;background:#0d0907;color:#bcb3a3;padding:0 var(--edge,24px)}
+.spine-river .rv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);column-gap:52px;align-items:center;max-width:1082px;margin:0 auto;padding:120px 0 128px;color:inherit;text-decoration:none}
+.spine-river .rv-title{display:block;font-family:'Libre Franklin',Inter,system-ui,sans-serif;font-weight:500;font-size:clamp(30px,3.9vw,56px);line-height:1.14;letter-spacing:-0.01em}
+.spine-river .rv-l{display:block;white-space:nowrap}
+.spine-river .rv-say{display:block;margin-top:28px;font-family:Inter,system-ui,sans-serif;font-weight:400;font-size:20px;line-height:1.5}
+.spine-river img{display:block;width:100%;height:auto;background:#1a1410}
+.spine-river .rv:hover .rv-w,.spine-river .rv:focus-visible .rv-w{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:2px}
+.spine-river .rv:focus-visible{outline:2px solid #bcb3a3;outline-offset:8px}
+@media (max-width:900px){.spine-river .rv{grid-template-columns:minmax(0,1fr);row-gap:32px;max-width:600px;margin:0;padding:84px 0 92px}.spine-river img{order:-1}.spine-river .rv-title{font-size:clamp(34px,9vw,48px)}.spine-river .rv-say{margin-top:18px;font-size:18px}}
+</style>
+<section class="spine-river" id="river" aria-label="Salt of the River Star">
+<a class="rv" href="/salt-of-the-river-star"><span class="rv-words"><span class="rv-title"><span class="rv-l rv-w">Salt of the</span> <span class="rv-l"><span class="rv-w">River Star</span>&nbsp;<span aria-hidden="true">&rarr;</span></span></span> <span class="rv-say"><span class="rv-l">One teaspoon of salt</span> <span class="rv-l">spoils five gallons</span> <span class="rv-l">of river water forever.</span></span></span><img src="/salt-of-the-river-star/share.jpg" width="1200" height="914" alt="One of Paraploo’s pen drawings." loading="lazy" decoding="async"></a>
+</section>
 
 <style>
 .spine-tease{box-sizing:border-box;background:#0d0907;color:#bcb3a3;padding:0 var(--edge,24px);border-bottom:1px solid rgba(217,215,206,.2)}
