@@ -768,6 +768,78 @@ html.pp-still .pp-band-set span,html.pp-still .pp-band-set span:hover,html.pp-st
 dark();if(window.MutationObserver)new MutationObserver(dark).observe(h,{attributes:true,attributeFilter:['data-theme']});})();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500&display=swap">
+<style id="first-room-style">
+/* The first screen (December 31, 2026). The picture the visitor walked in through,
+   whole; the ground is the same picture, blurred and dark, fading into the page's black; two of Reach's ruled Welcome sentences. */
+.first-room{position:relative;box-sizing:border-box;overflow:hidden;background:#0d0907;color:#bcb3a3;min-height:calc(100vh - 118px);min-height:calc(100svh - 118px);display:flex;align-items:center}
+.fr-ground{position:absolute;inset:0;overflow:hidden}
+.fr-ground img{position:absolute;left:-60px;top:-60px;width:calc(100% + 120px);height:calc(100% + 120px);max-width:none;object-fit:cover;filter:blur(48px) brightness(var(--fr-b,.35)) saturate(1.2)}
+.fr-ground::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,9,7,0) 58%,rgba(13,9,7,.55) 82%,#0d0907 100%)}
+.fr-in{position:relative;box-sizing:border-box;width:100%;padding:44px var(--edge,24px) 52px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);column-gap:56px;align-items:center}
+.first-room .fr-say{margin:0;font-family:'Libre Franklin',Inter,system-ui,sans-serif;font-weight:500;font-size:clamp(30px,min(3.1vw,5.9vh),58px);line-height:1.15;letter-spacing:-0.01em;color:#bcb3a3;text-align:left;text-wrap:balance}
+.first-room .fr-then{margin:28px 0 0;font-family:Inter,system-ui,sans-serif;font-weight:400;font-size:clamp(19px,min(1.6vw,3vh),26px);line-height:1.42;color:#bcb3a3;text-align:left;text-wrap:balance}
+.fr-fit .fr-ln{display:block;white-space:nowrap}
+.fr-words{max-width:660px}
+.fr-pic{display:block;justify-self:end;line-height:0}
+.fr-pic img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 214px);max-height:calc(100svh - 214px)}
+.fr-pic:focus-visible{outline:2px solid #bcb3a3;outline-offset:6px}
+@media (max-width:900px){
+.first-room{min-height:0}
+.fr-in{grid-template-columns:minmax(0,1fr);row-gap:32px;padding:24px var(--edge,24px) 56px}
+.fr-pic{order:-1;justify-self:center}
+.fr-pic img{max-height:52vh;max-height:52svh}
+.first-room .fr-say{font-size:clamp(28px,4.6vw,40px)}
+.first-room .fr-then{margin-top:20px}}
+</style>
+<section class="first-room" aria-label="What is here">
+<div class="fr-ground" aria-hidden="true"><img alt=""></div>
+<div class="fr-in">
+<div class="fr-words">
+<p class="fr-say">Most everything here was made by hand or mouse, in the base of a house, garage, yard, in Saint Paul, Minnesota.</p>
+<p class="fr-then">Writings come first, then pictures of physical things and what we visualize in the mind's eye.</p>
+</div>
+<a class="fr-pic"><img alt=""></a>
+</div>
+</section>
+<script>
+{
+/* The twenty cover pictures. n: its file on the cover; b: how dark its blurred ground must be for the words to read on it. */
+const P=[{"n": "002", "name": "Just the Colors and Details (Thirty-Seven)", "href": "/digital/just-the-colors-and-details/0037", "w": 2000, "h": 1126, "b": 0.44}, {"n": "080", "name": "Extra Extra (Twenty-Four)", "href": "/digital/extra-extra/volume-six/0006", "w": 2000, "h": 1600, "b": 0.23}, {"n": "050", "name": "DUG-ITY Dig Wonders (One)", "href": "/physical/dug-ity-dig-wonders/0022", "w": 2000, "h": 1333, "b": 0.5}, {"n": "010", "name": "Just the Colors and Details (Five)", "href": "/digital/just-the-colors-and-details/0005", "w": 2000, "h": 1124, "b": 0.45}, {"n": "027", "name": "Ink Pages (Twenty-One)", "href": "/digital/saved-pieces/ink-pages/0009", "w": 2000, "h": 1028, "b": 0.23}, {"n": "077", "name": "Colors Fresh Snow Chair (Thirty-Six)", "href": "/digital/colors-fresh-snow-chair/0011", "w": 2000, "h": 1333, "b": 0.24}, {"n": "004", "name": "Just the Colors and Details (Twenty-Nine)", "href": "/digital/just-the-colors-and-details/0029", "w": 2000, "h": 1124, "b": 0.5}, {"n": "034", "name": "Out and About (Three)", "href": "/digital/saved-pieces/out-and-about/0009", "w": 2000, "h": 1801, "b": 0.26}, {"n": "032", "name": "At Home (Three)", "href": "/digital/saved-pieces/at-home/0011", "w": 2000, "h": 1265, "b": 0.45}, {"n": "007", "name": "Just the Colors and Details (Seventeen)", "href": "/digital/just-the-colors-and-details/0017", "w": 2000, "h": 1125, "b": 0.28}, {"n": "075", "name": "Ga Assortment (Forty-Five)", "href": "/sumi/ga-assortment/0019", "w": 1067, "h": 2000, "b": 0.45}, {"n": "062", "name": "Temporary Frozen Thrill (Six)", "href": "/physical/temporary-frozen-thrill/0089", "w": 2000, "h": 1333, "b": 0.49}, {"n": "003", "name": "Just the Colors and Details (Thirty-Three)", "href": "/digital/just-the-colors-and-details/0033", "w": 2000, "h": 1126, "b": 0.39}, {"n": "076", "name": "Collage Blossom (Three)", "href": "/digital/collage-blossom/0010", "w": 2000, "h": 1333, "b": 0.38}, {"n": "011", "name": "On the Verge (Four Hundred Nine)", "href": "/mosaics-on-the-verge/0409", "w": 2000, "h": 1465, "b": 0.44}, {"n": "085", "name": "Price Of Eggs (Five)", "href": "/digital/bad-beautiful-good/price-of-eggs/0002", "w": 2000, "h": 1326, "b": 0.33}, {"n": "008", "name": "Just the Colors and Details (Thirteen)", "href": "/digital/just-the-colors-and-details/0013", "w": 2000, "h": 1124, "b": 0.45}, {"n": "063", "name": "Above Stones Feugo (One)", "href": "/physical/above-stones-feugo/0005", "w": 2000, "h": 1125, "b": 0.5}, {"n": "006", "name": "Just the Colors and Details (Twenty-One)", "href": "/digital/just-the-colors-and-details/0021", "w": 2000, "h": 1124, "b": 0.38}, {"n": "060", "name": "Rashing to Show These Items (Six)", "href": "/physical/rashing-to-show-these-items/0018", "w": 2000, "h": 1326, "b": 0.28}];
+const AT='https://media.paraploo.com/site/home-cover/',KEY='pp-cover-picture',room=document.querySelector('.first-room');
+/* Which one: the picture clicked on the cover, once the cover leaves its number here; else a different one from last time. */
+let n=null,last=null;
+try{n=new URLSearchParams(location.search).get('picture')||sessionStorage.getItem(KEY);sessionStorage.removeItem(KEY);last=localStorage.getItem('pp-first-picture');}catch(e){}
+let p=P.find(x=>x.n===n);
+if(!p){const rest=P.filter(x=>x.n!==last);p=rest[Math.floor(Math.random()*rest.length)];}
+try{localStorage.setItem('pp-first-picture',p.n);}catch(e){}
+const a=room.querySelector('.fr-pic'),im=a.querySelector('img'),g=room.querySelector('.fr-ground img');
+a.href=p.href;im.width=p.w;im.height=p.h;im.alt=p.name;
+im.src=AT+p.n+(innerWidth<=700&&(window.devicePixelRatio||1)<3?'-1000':'')+'.webp';
+room.style.setProperty('--fr-b',p.b);g.src=AT+p.n+'-1000.webp';
+/* A clean right edge, the way this page's headlines are set: each sentence is split into lines as even as they can be, then every
+   line is sized to end at the column's right edge. No word changes. Where the lines would differ too much, plain balanced lines. */
+const els=[...room.querySelectorAll('.fr-say,.fr-then')];els.forEach(e=>{e.dataset.words=e.textContent;});
+function fit(){const C=room.querySelector('.fr-words').clientWidth;els.forEach(e=>{
+  e.classList.remove('fr-fit');e.textContent=e.dataset.words;const w=e.dataset.words.split(' '),N=w.length,base=parseFloat(getComputedStyle(e).fontSize);
+  const m=document.createElement('span');m.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';e.appendChild(m);const t=[];
+  for(let i=0;i<N;i++){t[i]=[];for(let j=i+1;j<=N;j++){m.textContent=w.slice(i,j).join(' ');t[i][j]=m.getBoundingClientRect().width;}}e.removeChild(m);
+  let best=null;
+  for(let k=2;k<=8&&k<=N;k++){const ways=[];for(let i=0;i<N;i++)for(let j=i+1;j<=N;j++)ways.push(t[i][j]);
+    /* the split into k lines whose longest and shortest are closest */
+    ways.forEach(W=>{if(W<t[0][N]/k*.9||W>t[0][N]/k*1.4)return;const B=[],F=[];for(let r=0;r<=k;r++){B.push(Array(N+1).fill(0));F.push(Array(N+1).fill(-1));}B[0][0]=1e9;
+      for(let r=1;r<=k;r++)for(let j=r;j<=N;j++)for(let i=r-1;i<j;i++){if(!B[r-1][i]||t[i][j]>W+.01)continue;const v=Math.min(B[r-1][i],t[i][j]);if(v>B[r][j]){B[r][j]=v;F[r][j]=i;}}
+      if(!B[k][N])return;const spread=W/B[k][N],size=C/W*base;if(spread>1.16||size<17)return;const score=Math.abs(Math.log(size*Math.sqrt(spread)/base))+1.5*Math.log(spread);
+      if(!best||score<best.score){const cut=[];let j=N;for(let r=k;r>0;r--){const i=F[r][j];cut.unshift([i,j]);j=i;}best={score,cut};}});}
+  if(!best)return;e.textContent='';e.classList.add('fr-fit');
+  best.cut.forEach(([i,j],at)=>{if(at)e.appendChild(document.createTextNode(' '));const s=document.createElement('span');s.className='fr-ln';s.textContent=w.slice(i,j).join(' ');s.style.fontSize=(base*C/t[i][j]).toFixed(2)+'px';e.appendChild(s);});});}
+let lw=0,to;const go=()=>{lw=innerWidth;fit();};
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',go);
+addEventListener('load',go);go();
+addEventListener('resize',()=>{if(innerWidth!==lw){clearTimeout(to);to=setTimeout(go,200);}});
+}
+</script>
+<noscript><style>.fr-pic,.fr-ground{display:none}</style></noscript>
 <style>
 .spine-first{box-sizing:border-box;background:#0d0907;color:#bcb3a3;padding:0 var(--edge,24px);border-bottom:1px solid rgba(217,215,206,.2);min-height:calc(100vh - 118px);min-height:calc(100svh - 118px);display:flex;align-items:center}
 .spine-first .sp-in{width:100%;max-width:1000px;margin:0 auto;padding:40px 0 44px}

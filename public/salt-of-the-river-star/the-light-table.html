@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>The light table in six states</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#141210;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#wait{position:fixed;left:0;right:0;top:50%;text-align:center;font:16px/1.4 Georgia,serif;color:#8d857b}
+</style>
+<meta property="og:title" content="The light table in six states">
+<meta property="og:description" content="Writer and multisensory artist in the Twin Cities, Minnesota. Paraploo holds writing, pen drawings, assemblage, puppetry and photographs.">
+<meta property="og:image" content="https://media.paraploo.com/site/images/physical/believable/Believable%203%20B-600.webp">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<canvas id="c" aria-label="Two pen drawings, 644 and 998. The first is reworked into the second in six parts. In each part the new lines come up over the old, both stand together, then the old lines go."></canvas>
+<div id="wait">Loading the drawings ...</div>
+<script src="lib/show.js"></script>
+<script src="assets/light/map-644-to-998.js"></script>
+<script src="assets/light/map-998-to-644.js"></script>
+<script src="assets/light/paper.js"></script>
+<script>
+// The light table in six states, for the mission page (the same work as 4-light-table-in-six-states.html in
+// PREVIEWS\\THREE-WAYS-OF-CHANGING-2026-12-29; only the folders it reads from and FIRST differ). The drawing stands. Then, one part of the sheet at a time, in six
+// parts: the next drawing's lines come up over the old lines in that part, as on a light table; the two stand together
+// there, lines over lines; then the old lines in that part go, and the state stands still. After six parts the next
+// drawing stands whole. Then six parts back. Nothing moves.
+// The numbers: STAND seconds a whole drawing stands; in each part COME seconds for the new lines to come up, BOTH seconds
+// together, GO seconds for the old lines to go, REST seconds the state stands; STEPS parts; FIRST seconds before the start.
+(function(){
+SHOW.dir='assets/sheet/';
+var S=SHOW,gl=S.gl,STAND=10,COME=2.5,BOTH=2.5,GO=2.5,REST=2,STEPS=6,FIRST=7,STATE=COME+BOTH+GO+REST,HALF=STAND+STEPS*STATE,T={};
+var P=S.program('uniform sampler2D A,B,PAP;uniform highp sampler2D MAP;uniform float T0,T1,KA,KB;const vec2 Z=vec2(1920.,1462.);\n'
+ +'vec2 at(ivec2 q){vec3 m=texelFetch(MAP,clamp(q,ivec2(0),ivec2(Z)-1),0).rgb*255.+.5;float r=floor(m.r),g=floor(m.g),b=floor(m.b);return vec2((r*16.+floor(g/16.))/4095.,(mod(g,16.)*256.+b)/4095.);}\n'
+ +'void main(){vec3 a=pic(A,uv),b=pic(B,uv);if(T1<=0.){o=vec4(a,1.);return;}if(T0>=1.){o=vec4(b,1.);return;}\n'
+ +'vec3 p=max(texture(PAP,uv).rgb,vec3(.3));vec2 q=uv*Z-.5,i=floor(q),f=q-i;ivec2 e=ivec2(i);float sa=0.,sb=0.;\n'
+ // how strongly the old and the new drawing stand at this point: parts done hold only the new, parts to come only the old,
+ // and the part being worked holds the old at KA and the new at KB
+ +'for(int y=0;y<2;y++)for(int x=0;x<2;x++){float w=(x==0?1.-f.x:f.x)*(y==0?1.-f.y:f.y);vec2 t=at(e+ivec2(x,y));'
+ +'sa+=w*(t.x<=T0?0.:t.x<=T1?KA:1.);sb+=w*(t.y<=T0?1.:t.y<=T1?KB:0.);}\n'
+ +'o=vec4(p*exp(sa*log(max(a/p,vec3(.002)))+sb*log(max(b/p,vec3(.002)))),1.);}',['A','B','PAP','MAP','T0','T1','KA','KB']);
+function map(n){return S.bitmap(MAPS[n].m,'image/png').then(function(im){return S.tex(im,true);});}
+Promise.all([S.whole(644),S.whole(998),S.bitmap(PAPER,'image/jpeg').then(function(im){return S.tex(im);}),map('644-to-998'),map('998-to-644')])
+ .then(function(r){T.a=r[0];T.b=r[1];T.p=r[2];T.m1=r[3];T.m2=r[4];S.ready();}).catch(S.fail);
+S.run(function(t){if(!T.m2)return false;var back=t>=HALF,l=back?t-HALF:t,k=0,ka=1,kb=0;
+  if(l>=STAND){var s=(l-STAND)/STATE,u=(s-Math.floor(s))*STATE;k=Math.floor(s)+1;kb=S.ease(u/COME);ka=1-S.ease((u-COME-BOTH)/GO);}
+  S.bind(P,[['A',back?T.b:T.a],['B',back?T.a:T.b],['PAP',T.p],['MAP',back?T.m2:T.m1]]);
+  gl.uniform1f(P.U.T0,k<=1?-1:(k-1)/STEPS);gl.uniform1f(P.U.T1,k<1?0:k>=STEPS?1.0001:k/STEPS);gl.uniform1f(P.U.KA,ka);gl.uniform1f(P.U.KB,kb);S.quad();},2*HALF,STAND-FIRST);
+})();
+</script>
+</body>
+</html>

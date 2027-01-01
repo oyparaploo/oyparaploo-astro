@@ -265,5 +265,9 @@ document.querySelectorAll('.cover').forEach(el=>make(el,+el.dataset.m));
 }
 </script>
 <script>document.querySelectorAll('a.plate,a.way-in').forEach(function(a){a.addEventListener('click',function(){try{sessionStorage.setItem('pp-from-cover','1')}catch(e){}})});</script>
+<script>/* The picture on show when the visitor walks in: the home page opens on it. */
+document.querySelectorAll('a.plate,a.way-in').forEach(function(a){a.addEventListener('click',function(){try{var w=null,most=-1;
+document.querySelectorAll('.plate img').forEach(function(m){var o=+getComputedStyle(m).opacity+(m.classList.contains('on')?.001:0);if(o>most){most=o;w=m;}});
+var n=/\/(\d{3})(?:-1000)?\.webp/.exec(w.getAttribute('src'));if(n)sessionStorage.setItem('pp-cover-picture',n[1]);}catch(e){}})});</script>
 </body>
 </html>
