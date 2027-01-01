@@ -150,6 +150,17 @@ body.mus-room { background: var(--mr-room); }
   scrollbar-width: none;
 }
 .mr-viewport::-webkit-scrollbar { display: none; }
+/* Whole cards only (Reach, December 31, 2026): on a tablet or a computer the row's window holds two, three, four or five whole
+   cards, and the next one begins just past its edge. --mr-n is how many. A phone keeps the edge of the next card in view. */
+@media (min-width: 720px) {
+  .mr-viewport { container-type: inline-size; --mr-n: 2; }
+  .mr-hall .mr-track { gap: var(--mr-pad); --mr-card: calc((100cqw - var(--mr-pad) * (var(--mr-n) + 1)) / var(--mr-n)); }
+}
+@media (min-width: 1200px) { .mr-viewport { --mr-n: 3; } }
+@media (min-width: 1900px) { .mr-viewport { --mr-n: 4; } }
+@media (min-width: 2500px) { .mr-viewport { --mr-n: 5; } }
+/* The tail of a g or a y in a large title is no longer cut off. */
+.mr-hall .mr-title, .mr-stage .mr-song-title { padding-bottom: 0.14em; margin-bottom: -0.14em; }
 .mr-track {
   list-style: none; display: flex; gap: 40px;
   width: max-content; padding: 48px var(--mr-pad);
@@ -310,6 +321,50 @@ body.mus-reading .mr-stage-words { padding-top: 96px; }
 .es-list a:hover .es-t, .es-list a:focus-visible .es-t { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 1000px) { .es-list { columns: 2; } }
 @media (max-width: 640px) { .es-list { columns: 1; } .es-band { padding-top: 40px; } }
+/* The box that narrows the list, and the three ways to sort it (December 31, 2026). The box is the one on Every Title. */
+.es-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px 64px; margin-bottom: 28px; }
+.es-head .es-n { margin-bottom: 0; }
+.es-h { scroll-margin-top: 24px; }
+.es-h:focus { outline: none; }
+.es-band { scroll-margin-top: 0; }
+.es-tools { display: flex; align-items: flex-end; gap: 20px 40px; flex: 0 1 660px; }
+.es-tools[hidden] { display: none; }
+.es-find-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.es-find { flex: 1 1 260px; min-width: 0; width: 100%; box-sizing: border-box; min-height: 48px; margin: 0; padding: 10px 0; font: 500 20px/1.3 'Inter', sans-serif; color: var(--ink); background: transparent; border: 0; border-bottom: 2px solid var(--ink-soft); border-radius: 0; -webkit-appearance: none; appearance: none; }
+.es-find::placeholder { color: var(--ink-soft); opacity: 1; }
+.es-find:focus { border-bottom-color: var(--ink); }
+.es-find:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+.es-sort { display: flex; gap: 24px; flex: 0 0 auto; }
+.es-sort button { min-height: 48px; padding: 10px 2px; font: 500 18px/1.3 'Inter', sans-serif; color: var(--ink-soft); background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; cursor: pointer; }
+.es-sort button:hover { color: var(--ink); }
+.es-sort button[aria-pressed="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+.es-sort button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.es-list li[hidden] { display: none; }
+@media (max-width: 1000px) {
+  .es-head { flex-direction: column; align-items: stretch; gap: 20px; }
+  .es-tools { flex: none; }
+}
+@media (max-width: 640px) { .es-tools { flex-direction: column; align-items: stretch; gap: 10px; } .es-find { flex: none; } .es-sort { gap: 28px; } }
+
+/* The row's last card, down to the whole list (December 31, 2026). */
+.mr-card-all .mr-seat { display: flex; flex-direction: column; justify-content: space-between; }
+.mr-all-words { font-family: 'Archivo', sans-serif; font-weight: 500; font-stretch: 112%; font-size: clamp(28px, 2.5vw, 42px); line-height: 1.08; letter-spacing: var(--cut-spacing); }
+.mr-all-arrow { font-family: 'Inter', sans-serif; font-size: 32px; line-height: 1; }
+
+/* More from this artist, under a song's writing (December 31, 2026). */
+.ma-band { margin-top: 64px; }
+.ma-h { margin: 0 0 18px; font-family: 'Archivo', sans-serif; font-weight: 500; font-stretch: 112%; font-size: 26px; line-height: 1.15; letter-spacing: var(--cut-spacing); color: var(--mr-words); }
+.ma-list { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 40px; }
+.ma-list li { break-inside: avoid; border-top: 1px solid rgba(var(--ink-on-dark-rgb), 0.28); }
+.ma-list a { display: block; padding: 12px 0 13px; text-decoration: none; color: var(--mr-words); }
+.ma-list .es-a { color: var(--mr-soft); }
+.ma-list a:hover .es-t, .ma-list a:focus-visible .es-t { text-decoration: underline; text-underline-offset: 4px; }
+.ma-portrait { margin: 18px 0 0; }
+.ma-portrait a { display: inline-block; padding: 6px 0; font-family: 'Inter', sans-serif; font-size: 20px; line-height: 1.4; color: var(--mr-words); text-decoration: none; }
+.ma-portrait a:hover, .ma-portrait a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+html[data-theme="light"] .ma-list li { border-color: rgba(17,17,17,0.16); }
+@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .ma-list li { border-color: rgba(17,17,17,0.16); } }
+@media (max-width: 640px) { .ma-list { columns: 1; } .ma-band { margin-top: 52px; } .ma-portrait a { font-size: 18px; } }
 /* Item 70: the player in the song page's opening band, under the artist. */
 .sp-player{margin:30px 0 0;max-width:640px}
 .sp-player .mr-embed{margin:0}

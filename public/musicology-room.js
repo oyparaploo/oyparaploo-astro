@@ -146,7 +146,95 @@
     line.addEventListener('pointercancel', release);
   }
 
+  /* Back from a song (December 31, 2026): the row stands where the visitor left it. The place is kept as the card
+     at the row's edge and how far past it the row was, so it holds when the window or the cards have changed. */
+  var KEY = 'mr-row:' + location.pathname;
+  function hrefOf(card) { var a = card.querySelector('a'); return a ? a.getAttribute('href') : ''; }
+  window.addEventListener('pagehide', function () {
+    var list = cards(), at = null;
+    for (var i = 0; i < list.length; i++) { if (startOf(list[i]) <= vp.scrollLeft + 2) at = list[i]; }
+    if (!at) return;
+    try { sessionStorage.setItem(KEY, JSON.stringify({ h: hrefOf(at), past: (vp.scrollLeft - startOf(at)) / at.offsetWidth })); } catch (err) {}
+  });
+  function cameBack() {
+    try { return performance.getEntriesByType('navigation')[0].type === 'back_forward'; } catch (err) { return false; }
+  }
+  if (cameBack()) {
+    try {
+      var kept = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+      if (kept) cards().some(function (card) {
+        if (hrefOf(card) !== kept.h) return false;
+        vp.scrollLeft = clamp(startOf(card) + kept.past * card.offsetWidth, 0, room());
+        return true;
+      });
+    } catch (err) {}
+  }
+
+  /* The last card leads down to the whole list. */
+  var all = hall.querySelector('.mr-card-all a'), band = document.getElementById('every-song');
+  if (all && band) all.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (location.hash !== '#every-song') history.pushState(null, '', '#every-song');
+    band.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
+    var h = document.getElementById('es-h');
+    if (h) h.focus({ preventScroll: true });
+  });
+
   update();
+})();
+
+/* Every song (December 31, 2026): a box that narrows the list as the visitor types, and three ways to sort it.
+   Accents, capitals and apostrophes do not matter. Back from a song, the list stands as the visitor left it. */
+(function () {
+  var band = document.getElementById('every-song');
+  var tools = band && band.querySelector('.es-tools');
+  if (!tools) return;
+  var box = band.querySelector('.es-find'), note = band.querySelector('.es-n'), ol = band.querySelector('.es-list');
+  var ways = Array.prototype.slice.call(band.querySelectorAll('.es-sort button'));
+  var KEY = 'es-list', way = 'newest';
+  function fold(s) {
+    return s.toLowerCase().replace(/\u0153/g, 'oe').replace(/\u00e6/g, 'ae').normalize('NFD')
+      .replace(/[\u0300-\u036f'\u2018\u2019]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+  var rows = Array.prototype.map.call(ol.children, function (li, i) {
+    var t = fold(li.querySelector('.es-t').textContent), a = fold(li.querySelector('.es-a').textContent);
+    return { li: li, i: i, t: t, a: a, all: t + ' ' + a };
+  });
+  var order = new Intl.Collator('en', { numeric: true }).compare;
+  var by = {
+    newest: function (x, y) { return x.i - y.i; },
+    title: function (x, y) { return order(x.t, y.t) || order(x.a, y.a) || x.i - y.i; },
+    artist: function (x, y) { return order(x.a, y.a) || order(x.t, y.t) || x.i - y.i; }
+  };
+  var said = { newest: 'the newest first', title: 'by title', artist: 'by artist' };
+  function narrow() {
+    var typed = box.value.trim(), want = fold(typed).split(' ').filter(Boolean), n = 0;
+    rows.forEach(function (r) {
+      var fits = !typed || (want.length > 0 && want.every(function (w) { return r.all.indexOf(w) !== -1; }));
+      r.li.hidden = !fits;
+      if (fits) n++;
+    });
+    note.textContent = !typed ? rows.length + ' songs, ' + said[way] + '.'
+      : n ? n + (n === 1 ? ' song' : ' songs') + ' of ' + rows.length + ', ' + said[way] + '.'
+      : 'No song or artist here matches \u201c' + typed + '\u201d.';
+  }
+  function sort(to) {
+    way = by[to] ? to : 'newest';
+    ways.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sort') === way ? 'true' : 'false'); });
+    rows.slice().sort(by[way]).forEach(function (r) { ol.appendChild(r.li); });
+  }
+  box.addEventListener('input', narrow);
+  box.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.value) { e.preventDefault(); box.value = ''; narrow(); } });
+  ways.forEach(function (b) { b.addEventListener('click', function () { sort(b.getAttribute('data-sort')); narrow(); }); });
+  tools.hidden = false;
+  window.addEventListener('pagehide', function () {
+    try { sessionStorage.setItem(KEY, JSON.stringify({ way: way, typed: box.value })); } catch (err) {}
+  });
+  try {
+    var nav = performance.getEntriesByType('navigation')[0], kept = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+    if (kept && nav && nav.type === 'back_forward' && (kept.typed || kept.way !== 'newest')) { box.value = kept.typed; sort(kept.way); narrow(); }
+  } catch (err) {}
 })();
 
 /* October 30, 2026 (Reach's ruling): on a story, artist portrait or soundtrack page

@@ -1,0 +1,26 @@
+/* Nordic Noir Nite Cave Fire Light and Darkness, at the top of Werg and Gis Middle Labor (December 31, 2026).
+   One flat dark band, edge to edge: the wall, and under it its title and its own Hold still button, as in the finished wall.
+   The same in Light and Dark, like every picture. The place is held from the first moment, so nothing on the page jumps. */
+.nc { margin: 24px 0 0; background: #050507; color: #d9cfc6; color-scheme: dark; }
+.nc-wall { position: relative; overflow: hidden; height: min(56.25vw, max(380px, calc(100vh - 262px))); height: min(56.25vw, max(380px, calc(100svh - 262px))); }
+.nc-first, .nc-first img, .nc-wall canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.nc-first img { object-fit: cover; }
+.nc-wall canvas { opacity: 0; transition: opacity 1.6s ease; }
+.nc.is-lit .nc-wall canvas { opacity: 1; }
+.nc-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 10px var(--chrome-edge, 24px); font: 500 18px/1.35 'Inter', sans-serif; }
+.nc-foot p { margin: 0; text-wrap: balance; }
+.nc-foot p span { color: #a89a90; font-weight: 400; }
+.nc-foot button { flex: none; min-height: 44px; min-width: 112px; padding: 0 14px; font: inherit; font-size: 16px; color: inherit; background: none; border: 1px solid #6d625c; border-radius: 5px; cursor: pointer; }
+.nc-foot button[hidden] { display: block; visibility: hidden; }   /* its place is kept, so the band never grows when it wakes */
+@media (hover: hover) { .nc-foot button:hover { border-color: #d9cfc6; } }
+.nc-foot button:focus-visible { outline: 2px solid #f0803c; outline-offset: 2px; }
+@media (min-width: 701px) and (max-width: 1023px) { .nc { margin-bottom: 8px; } }
+@media (max-width: 700px) {
+  .nc { margin: 16px 0 32px; }
+  .nc-wall { height: min(125vw, 62vh); height: min(125vw, 62svh); }
+  .nc-foot { flex-wrap: wrap; font-size: 17px; padding: 14px 16px 16px; }
+  .nc-foot p { flex: 1 1 100%; }
+  .nc-foot p span { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .nc-wall canvas { transition: none; } }
+html.pp-still .nc-wall canvas { transition: none; }
