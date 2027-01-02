@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<script src="/still.js"></script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spoken Words · Paraploo</title><meta name="description" content="Fifteen writings, read aloud in different voices. Press play to hear each one."><meta name="robots" content="noindex">
+<script src="/still.js"></script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spoken Words · Paraploo</title><meta name="description" content="Fifteen writings, read aloud in different voices. Press play to hear each one.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,400;112,500&family=Lora:ital,wght@0,400..600;1,400..600&family=Inter:ital,wght@0,400..600;1,400&display=swap" rel="stylesheet">
 <style>:root{--ink:#1c1917; --ink-title: initial;--ink-soft:#4b453e;--ink-faint:#5f5a52;--ground:#faf5ee;--rule:rgba(17,17,17,.18);--head:'Archivo','Inter',sans-serif;--serif:'Lora',Georgia,serif}
 html[data-theme=dark]{--ink:#bcb3a3; --ink-title: initial;--ink-soft:#a69d8d;--ink-faint:#978e7f;--ground:#140e0a;--rule:rgba(217,215,206,.2)}
@@ -10,7 +10,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .i-pause{display:none}.on .i-play{display:none}.on .i-pause{display:block}
 .text[hidden]{display:none}
 .theme{position:fixed;right:16px;bottom:16px;font-size:16px;color:var(--ink-soft);border:1px solid var(--rule);border-radius:999px;padding:4px 12px;background:var(--ground);z-index:9}
-.surprise{margin-top:26px;display:inline-flex;align-items:center;gap:12px;color:var(--ink-soft)}.surprise .ring{width:48px;height:48px}.surprise .ring svg{width:16px;height:16px}.surprise.on .i-play{display:none}
+.surprise{margin-top:26px;display:inline-flex;align-items:center;gap:12px;color:var(--ink-soft)}.surprise .ring{width:48px;height:48px;flex:none}.surprise .ring svg{width:16px;height:16px}.surprise.on .i-play{display:none}
 .surprise:hover,.surprise:focus-visible{color:var(--ink);outline:none}
 #top{text-align:center}h1{font:500 52px/1.05 var(--head);font-stretch:112%;text-wrap:balance}.ribbon{display:flex;height:9px;margin:36px auto 0;max-width:600px}.ribbon i{flex:1;opacity:.7}.wrap{max-width:1000px;margin:0 auto;padding:72px 24px 100px}ol{list-style:none;padding:0;margin-top:48px}
 .room{padding:36px 0 32px;border-top:1px solid var(--ink);display:grid;grid-template-columns:170px 1fr;gap:0 36px;position:relative}.room::before{content:"";position:absolute;left:0;top:-1px;width:170px;height:5px;background:var(--c);opacity:.7}
@@ -123,7 +123,7 @@ var follow=true,hold=false,cur=null;
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 var PLAY='<svg class="i-play" viewBox="0 0 20 20"><path d="M6 3.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 20 20"><path d="M5 3.5h3.6v13H5zM11.4 3.5H15v13h-3.6z"/></svg>';
 /* top */
-document.getElementById('top').innerHTML='<h1>'+esc(SENT)+'</h1><button class="surprise" id="surprise" type="button"><span class="ring">'+PLAY+'</span><span id="sw">Play one for me</span></button><div class="ribbon">'+DATA.map(function(d){return '<i style="background:'+d.c+'"></i>'}).join('')+'</div>';
+document.getElementById('top').innerHTML='<h1>'+esc(SENT)+'</h1><button class="surprise" id="surprise" type="button"><span class="ring">'+PLAY+'</span><span id="sw">Play a random one for me, or surprise me</span></button><div class="ribbon">'+DATA.map(function(d){return '<i style="background:'+d.c+'"></i>'}).join('')+'</div>';
 
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function clip(v,a,b){return Math.max(a,Math.min(b,v))}
@@ -261,8 +261,8 @@ function keep(el,force){var b=el.getClientRects()[0]||el.getBoundingClientRect()
 ['wheel','touchmove'].forEach(function(n){addEventListener(n,function(e){if(!(e.target.closest&&e.target.closest('.track')))follow=false},{passive:true})});
 addEventListener('keydown',function(e){if(/^(Page|Home|End|Arrow(Up|Down))/.test(e.key)&&!(e.target.closest&&e.target.closest('.track')))follow=false});
 document.addEventListener('click',function(e){var b=e.target.closest('#surprise');if(!b)return;var sw=document.getElementById('sw');
- var p=rooms.filter(function(r){return !r.au.paused})[0];if(p){p.au.pause();sw.textContent='Play one for me';return}
- var r=rooms[Math.floor(Math.random()*rooms.length)];r.li.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});r.go();sw.textContent='Play one for me'});
+ var p=rooms.filter(function(r){return !r.au.paused})[0];if(p){p.au.pause();sw.textContent='Play a random one for me, or surprise me';return}
+ var r=rooms[Math.floor(Math.random()*rooms.length)];r.li.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});r.go();sw.textContent='Play a random one for me, or surprise me'});
 var th=document.getElementById('theme');th.addEventListener('click',function(){var d=document.documentElement,now=d.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');d.setAttribute('data-theme',now==='dark'?'light':'dark')});
 
 </script></body></html>
