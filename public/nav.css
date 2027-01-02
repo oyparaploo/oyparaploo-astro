@@ -7,16 +7,16 @@
    ========================================================================== */
 :root {
   --face-head: 'Archivo', 'Inter', sans-serif; --pp-edge: 24px; --pp-line: rgba(28, 25, 23, 0.22);
-  --pp-find-rest: #E4CFC4; --pp-find-1: #D4D0F1; --pp-find-2: #F5DAA3; --pp-find-3: #CCDCC1; --pp-find-4: #F9C8B6; --pp-find-5: #C9DFDE; --pp-find-6: #EDC9DC;
+  --pp-find-rest: #E4CFC4; --pp-find-1: #D4D0F1; --pp-find-2: #F5DAA3; --pp-find-3: #CCDCC1; --pp-find-4: #F9C8B6; --pp-find-5: #C9DFDE; --pp-find-6: #EDC9DC; --pp-find-7: #E5E1BD; --pp-find-8: #C3D6EE;
 }
 html[data-theme="dark"] {
   --pp-line: rgba(188, 179, 163, 0.26);
-  --pp-find-rest: #2b2120; --pp-find-1: #1e1a38; --pp-find-2: #312610; --pp-find-3: #1f281a; --pp-find-4: #2e2225; --pp-find-5: #192928; --pp-find-6: #361828;
+  --pp-find-rest: #2b2120; --pp-find-1: #1e1a38; --pp-find-2: #312610; --pp-find-3: #1f281a; --pp-find-4: #2e2225; --pp-find-5: #192928; --pp-find-6: #361828; --pp-find-7: #2a2910; --pp-find-8: #142538;
 }
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) {
     --pp-line: rgba(188, 179, 163, 0.26);
-    --pp-find-rest: #2b2120; --pp-find-1: #1e1a38; --pp-find-2: #312610; --pp-find-3: #1f281a; --pp-find-4: #2e2225; --pp-find-5: #192928; --pp-find-6: #361828;
+    --pp-find-rest: #2b2120; --pp-find-1: #1e1a38; --pp-find-2: #312610; --pp-find-3: #1f281a; --pp-find-4: #2e2225; --pp-find-5: #192928; --pp-find-6: #361828; --pp-find-7: #2a2910; --pp-find-8: #142538;
   }
 }
 .pp-skip { position: absolute; left: -9999px; }
@@ -46,15 +46,23 @@ a:hover > .pp-arr, a:hover .pp-arr, button:hover .pp-arr { transform: translateX
 
 /* ---------- The trail: where am I (NAVIGATION-WHOLE-2026-11-26; part three, December 1, 2026) ----------
    Under the header on every page below a lobby, each part but the last a link back up (nav_trails.py). */
-.pp-trail { padding: 16px var(--pp-edge) 0; font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.4; font-weight: 500; letter-spacing: normal; text-align: left; text-transform: none; color: var(--ink-soft); background: transparent; }
+.pp-trail { padding: 16px var(--pp-edge) 0; font-family: 'Inter', sans-serif; font-size: 18px; line-height: 1.4; font-weight: 500; letter-spacing: normal; text-align: left; text-transform: none; color: var(--ink-soft); background: transparent; }
 .pp-trail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
 .pp-trail li { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; margin: 0; padding: 0; }
-.pp-trail li + li::before { content: "\203A"; color: var(--ink-faint); font-size: 18px; line-height: 1; }
+.pp-trail li + li::before { content: "\203A"; color: var(--ink-faint); font-size: 20px; line-height: 1; }
 .pp-trail a { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; }
 .pp-trail a:hover { color: var(--ink); }  /* no underline when pointed at (Reach, December 4, 2026: "Most people know you can click on a breadcrumb") */
 .pp-trail a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .pp-trail a:visited { color: var(--ink); }
 .pp-trail [aria-current] { color: var(--ink-soft); }
+/* The way back on every page, as the song pages have it (Reach, January 2, 2027): one arrow, "Back To" and the page one step up, 20 pixels.
+   The steps above it stay in the page for search engines and are not shown. The song pages write theirs out (.mr-back). */
+.pp-trail li:not(:last-child) { display: none; }
+.pp-trail li:last-child::before { content: none; }
+.pp-trail li:last-child:not(.mr-back) a { display: block; padding: 4px 0; font-size: 20px; line-height: 1.4; font-weight: 600; }
+.pp-trail li:last-child:not(.mr-back) a::before { content: "\2190\00a0\00a0" "Back To" "\00a0"; content: "\2190\00a0\00a0" "Back To" "\00a0" / "Back to "; }
+@media (max-width: 1023px) { .pp-trail { padding-bottom: 8px; } }
+.pp-trail:has(+ main > .band:first-child) { padding-top: 10px; padding-bottom: 10px; }
 /* One next step, where a page below a lobby has none (nav_trails.py): the words ruled on Every room and the lobby pages. */
 .pp-next[data-pp-next] { margin: 96px var(--pp-edge) 0; padding: 26px 0 72px; border-top: 1px solid var(--pp-line); text-align: right; font-family: 'Inter', sans-serif; letter-spacing: normal; text-transform: none; clear: both; }
 .pp-next[data-pp-next] .pp-next-small { display: block; font-size: 18px; font-weight: 500; line-height: 1.4; color: var(--ink); margin: 0 0 2px; }
@@ -166,6 +174,17 @@ html.find-locked, html.find-locked body { overflow: hidden; }
 .find-list a:focus-visible { outline: none; }
 .find-list a:focus-visible .find-word { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
 .find-foot { flex: 0 0 auto; display: flex; justify-content: center; padding: 18px 24px 22px; }
+/* Eight lines on one laptop screen (January 2, 2027): a line's height is an eighth of the room between the search and the foot, and its
+   word and sentence are sized to it. Down to a window 600 pixels high; the words grow with the window up to 54 pixels, as before. */
+@media (min-width: 641px) {
+  .find { --row: calc((100vh - 142px) / 8); }
+  .find-top { min-height: 65px; padding: 8px 24px; }
+  .find-foot { padding: 12px 24px 14px; }
+  .find-list a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(var(--row) - 2px); padding: 0 24px; }
+  .find-word { font-size: clamp(22px, min(calc((var(--row) - 34px) * 0.86), 5.6vw), 54px); }
+  .find-promise { margin-top: 2px; line-height: 1.25; }
+}
+@media (min-width: 641px) and (max-height: 760px) { .find-promise { font-size: 16px; } }
 @media (hover: none) { .find-arrow { position: static; display: inline; margin-left: 0.3em; opacity: 1; transform: none; font-size: 0.7em; } }
 
 /* The Still notice, at the foot of the window: the words still.js showed under the strip */
@@ -188,8 +207,9 @@ html.find-locked, html.find-locked body { overflow: hidden; }
   .pp-foot-band { padding: 20px var(--pp-edge); gap: 2px 26px; }
   .pp-foot-words a, .pp-foot-words button { font-size: 28px; }
   .find-search { width: min(240px, 58vw); }
-  .find-word { font-size: clamp(28px, 4.4vh, 38px); }
-  .find-promise { font-size: 16px; }
+  .find-word { font-size: clamp(23px, min(3.6vh, 6.7vw), 38px); }   /* eight lines: each name on one line of a phone (January 2, 2027) */
+  .find-promise { margin-top: 1px; font-size: 16px; line-height: 1.3; text-wrap: balance; }
+  .find-list a { padding: 8px 16px 9px; }
 }
 
 /* Visitors who ask for less motion get none; Still does the same on every device */
@@ -291,7 +311,7 @@ html[data-theme="dark"] { --foot-pool: linear-gradient(100deg, rgba(190, 30, 80,
 .pp-panel .pn-word .pp-arr::before { content: ""; position: absolute; left: 0; top: 30px; width: 100%; height: 2px; background: currentColor; }
 .pp-panel .pn-word .pp-arr::after { content: ""; position: absolute; right: 1px; top: 26px; width: 8px; height: 8px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
 .pp-panel .pn-line { font-family: var(--face-head); font-stretch: 112%; font-weight: 500; letter-spacing: var(--cut-spacing); font-size: clamp(20px, 1.68vw, 24px); line-height: 1.2; }
-#pp-panel-read { --go: -88px; } #pp-panel-look { --go: -96px; } #pp-panel-listen { --go: -71px; } #pp-panel-tour { --go: -106px; }
+#pp-panel-read { --go: -88px; } #pp-panel-look { --go: -96px; } #pp-panel-listen { --go: -71px; }
 .pp-panel.is-open .pn-word .pp-arr { animation: pn-arrow-over 0.9s cubic-bezier(0.45, 0, 0.2, 1) 0.15s backwards; }
 .pp-panel.is-open .pn-line { animation: pn-line-in 0.5s ease-out 0.7s backwards; }
 @keyframes pn-arrow-over { from { transform: translateX(var(--go)); } to { transform: none; } }

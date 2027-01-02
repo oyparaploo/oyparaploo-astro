@@ -38,15 +38,12 @@
   html.classList.add('on-walk');
 
   /* Item 80 (TOUR-BUILD stage 4), and the menu underline (December 30, 2026): a page opened from a tour (?walk= in its address)
-     underlines Tour in the menu, and its small line says only the tour's name, a link back to it, as on the picture stops.
-     Opened any other way it keeps its own. */
+     has no word underlined in the menu (Tour stands in Find since January 2, 2027), and its small line leads back to all the tours and
+     to this one, as on the picture stops. Opened any other way it keeps its own. */
   var ppHead = doc.getElementById('pp-head');
-  var tourWord = ppHead && ppHead.querySelector('.pp-words a[data-panel="tour"]');
-  if (tourWord && q.get('walk')) {
+  if (ppHead && q.get('walk')) {
     var marked = ppHead.querySelectorAll('.pp-words a.is-here');
     for (var m0 = 0; m0 < marked.length; m0++) { marked[m0].classList.remove('is-here'); marked[m0].removeAttribute('aria-current'); }
-    tourWord.classList.add('is-here');
-    tourWord.setAttribute('aria-current', 'true');
     var trail = doc.querySelector('.pp-trail');
     if (!trail) {
       trail = doc.createElement('nav');
@@ -54,7 +51,7 @@
       trail.setAttribute('aria-label', 'Where you are');
       ppHead.parentNode.insertBefore(trail, ppHead.nextSibling);
     }
-    trail.innerHTML = '<ol><li><a href="' + url(W.href) + '">' + esc(W.name) + '</a></li></ol>';
+    trail.innerHTML = '<ol><li><a href="/walks">Tours</a></li><li><a href="' + url(W.href) + '">' + esc(W.name) + '</a></li></ol>';
   }
 
   var out = [];

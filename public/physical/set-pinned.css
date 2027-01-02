@@ -1,7 +1,7 @@
 /* The pinned picture on every gallery page outside Marks (SITE-ORDER\GALLERY-PINNED-BUILD, December 4, 2026; first on
    Placings as SET-PINNED-WHOLE-2026-11-13, from Surface magazine; the whole page ruled by Reach December 4, 2026 as it
    stands in HTML DOCS\PREVIEWS\GALLERY-PINNED-GRAY-WHOLE-2026-12-04).
-   Screens 1,024 pixels wide and wider: nothing above the pictures but the date strip, the header and the path (the
+   Screens 1,024 pixels wide and wider: nothing above the pictures but the date strip, the header, the path and the title (the
    arrival picture, the title and sentence over it, the fact line and the "See them one at a time" button are hidden;
    the title stays in the page for search and screen readers). Left, one picture whole, never cropped, pinned under the
    header while the page scrolls; under it a small Slideshow button at the left and its catalogue number at the right,
@@ -13,9 +13,12 @@
 
 .sp-stage { display: none; }
 .sp-under { display: none; }
-/* The gallery's name, last on its trail, only where the title over the arrival picture is out of view (December 28, 2026). */
-.pp-trail .pp-own { display: none; }
-@media (min-width: 1024px) { .pp-trail .pp-own { display: inline-flex; } }
+/* The gallery's name, as its title above the pictures, only where the title over the arrival picture is out of view (January 2, 2027). */
+.gp-title { display: none; }
+@media (min-width: 1024px) {
+  .gp-title { display: block; margin: 6px 0 0; padding: 0 var(--pp-edge, 24px); font: 500 36px/1.1 'Archivo', 'Inter', sans-serif; font-stretch: 112%; letter-spacing: 0.01em; color: var(--ink); text-wrap: balance; }
+  .gp-title ~ .sp { margin-top: 20px; }
+}
 
 @media (min-width: 1024px) {
   /* Out of view: the arrival and its band (kept for search and screen readers), the fact and the button. */

@@ -331,6 +331,17 @@ html.walk-room[data-theme="light"] .wf-band { background: oklch(from var(--b) 0.
   html.walk-room:not([data-theme="dark"]) .wf-band { background: oklch(from var(--b) 0.92 clamp(0.006, calc(c * 0.5), 0.03) h); }
 }
 }
+
+/* The way back to all the tours stands above a tour's first screen and its picture stops (January 2, 2027; Tour left the top bar for
+   Find, SITE-ORDER\TOP-BAR-AND-BREADCRUMB-BUILD): even room above and below it, and the first screen shorter by its height, so
+   "Begin" still shows. */
+.pp-trail:has(+ main > :is(.wo-first, .ps-screen)) { padding-top: 10px; padding-bottom: 10px; }
+.pp-trail + main > .wo-first { height: calc(100vh - 168px); height: calc(100svh - 168px); min-height: 500px; }
+.pp-trail + main > .ps-screen .ps-pic { max-height: calc(100vh - 330px); max-height: calc(100svh - 330px); }
+@media (max-width: 700px) {
+  .pp-trail + main > .wo-first { height: auto; min-height: calc(100vh - 236px); min-height: calc(100svh - 236px); }
+  .pp-trail + main > .ps-screen .ps-pic { max-height: 64vh; max-height: 64svh; }
+}
 /* Dark, November 20, 2026: the band keeps its hue and goes a little darker, so the softer words stand off it at 7 to 1. Light is unchanged. */
 html[data-theme="dark"] .wband, html[data-theme="dark"] .wf-band { background-color: color-mix(in srgb, var(--b) 62%, black); }
 @media (prefers-color-scheme: dark) {
